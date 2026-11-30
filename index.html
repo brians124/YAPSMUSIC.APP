@@ -929,6 +929,132 @@ body {
 /* Short laptop screens: do not let the hero eat the whole first screen */
 @media (min-width: 768px) and (max-height: 700px) { .hero-carousel { --hero-h: 280px; } }
 
+/* ── HERO CINEMATIC: layered artist wall with depth, light, grain ── */
+.hero-carousel { background:#03060f; isolation:isolate; }
+.hero-drift {
+  position:absolute; inset:0; z-index:0; perspective:1100px; overflow:hidden;
+  filter:saturate(1.2) contrast(1.08);
+  animation:hdIntro 2.2s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes hdIntro { from{opacity:0;transform:scale(1.18);filter:brightness(.2) blur(8px)} to{opacity:1;transform:scale(1);filter:saturate(1.2) contrast(1.08)} }
+.hd-layer {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-evenly;
+  transform:translate3d(calc(var(--px,0)*var(--hd-par,10px)), calc(var(--py,0)*var(--hd-par,10px)), 0);
+  transition:transform .5s ease-out; will-change:transform;
+}
+.hd-far  { --hd-par:-6px;  filter:blur(5px) brightness(.55) saturate(1.3); transform-origin:center; scale:1.25; pointer-events:none; }
+.hd-mid  { --hd-par:-16px; }
+.hd-wall {
+  position:absolute; left:-14%; top:-18%; width:128%; height:136%;
+  display:flex; flex-direction:column; justify-content:space-evenly;
+  transform:rotateY(-16deg) rotateZ(-6deg); transform-origin:70% 50%;
+  animation:hdPush 26s ease-in-out infinite alternate;
+}
+@keyframes hdPush { from{transform:rotateY(-16deg) rotateZ(-6deg) scale(1)} to{transform:rotateY(-10deg) rotateZ(-4deg) scale(1.07)} }
+.hd-near { --hd-par:-34px; pointer-events:none; }
+.hd-row { display:flex; pointer-events:none; }
+.hd-track {
+  display:flex; flex:0 0 auto; width:max-content; pointer-events:auto;
+  animation:hdLeft var(--hd-dur,70s) linear infinite; will-change:transform;
+}
+.hd-far .hd-track { pointer-events:none; }
+.hd-row.hd-rev .hd-track { animation-name:hdRight; }
+@keyframes hdLeft  { from{transform:translate3d(0,0,0)}    to{transform:translate3d(-50%,0,0)} }
+@keyframes hdRight { from{transform:translate3d(-50%,0,0)} to{transform:translate3d(0,0,0)} }
+.hd-row:hover .hd-track { animation-play-state:paused; }
+.hd-tile {
+  flex:0 0 auto; position:relative; overflow:hidden; padding:0; cursor:pointer;
+  width:var(--t,84px); height:var(--t,84px); margin-right:var(--hd-gap,10px);
+  border-radius:16px; background:#101a33; opacity:.92;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+  transition:transform .3s ease, opacity .3s ease, box-shadow .3s ease;
+}
+.hd-tile.hd-round { border-radius:50%; }
+.hd-tile img { width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; }
+.hd-tile::after { content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(155deg, rgba(255,255,255,.22), transparent 38%, rgba(0,0,0,.35)); }
+.hd-tile:hover { transform:scale(1.12); opacity:1; z-index:3;
+  box-shadow:0 0 0 2px var(--accent,#2fe0c8), 0 14px 34px rgba(0,0,0,.7), 0 0 34px color-mix(in srgb,var(--accent,#2fe0c8) 60%, transparent); }
+.hd-tile span {
+  position:absolute; left:0; right:0; bottom:0; padding:18px 6px 7px; text-align:center; z-index:2;
+  font-size:10px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  background:linear-gradient(transparent,rgba(0,0,0,.9)); opacity:0; transition:opacity .2s;
+}
+.hd-tile:hover span { opacity:1; }
+
+/* near layer: tall portraits floating past the camera (depth of field) */
+.hd-fly {
+  position:absolute; left:0; top:var(--y,10%); width:var(--w,120px); height:calc(var(--w,120px)*1.45);
+  margin:0; border-radius:18px; opacity:.95; pointer-events:auto;
+  filter:blur(var(--b,1.5px)) drop-shadow(0 22px 28px rgba(0,0,0,.65));
+  animation:hdFly var(--d,48s) linear infinite; animation-delay:var(--dl,0s);
+  border:1px solid rgba(255,255,255,.22);
+}
+.hd-fly:hover { transform:none; filter:none; animation-play-state:paused; }
+@keyframes hdFly {
+  from { transform:translate3d(calc(var(--hd-w,1200px)*-.18),0,0) rotate(var(--r,-4deg)); }
+  50%  { transform:translate3d(calc(var(--hd-w,1200px)*.5),calc(var(--fy,14px)),0) rotate(calc(var(--r,-4deg)*-1)); }
+  to   { transform:translate3d(calc(var(--hd-w,1200px)*1.1),0,0) rotate(var(--r,-4deg)); }
+}
+
+/* light + atmosphere */
+.hd-beams, .hd-bokeh, .hero-drift-shade, .hd-streak, .hd-grain { position:absolute; inset:0; pointer-events:none; }
+.hd-beams { z-index:1; mix-blend-mode:screen; opacity:.9;
+  background:
+    conic-gradient(from 196deg at 78% -14%, transparent 0 8deg, color-mix(in srgb,var(--accent,#2fe0c8) 38%, transparent) 15deg, transparent 27deg),
+    conic-gradient(from 214deg at 96% -10%, transparent 0 6deg, rgba(255,255,255,.2) 12deg, transparent 22deg);
+  transform-origin:80% -10%; animation:hdSway 11s ease-in-out infinite alternate; }
+@keyframes hdSway { from{transform:rotate(-5deg);opacity:.55} to{transform:rotate(6deg);opacity:1} }
+.hd-bokeh { z-index:1; mix-blend-mode:screen; overflow:hidden; }
+.hd-bokeh i { position:absolute; border-radius:50%; filter:blur(14px); opacity:.5;
+  background:radial-gradient(circle, color-mix(in srgb,var(--accent-light,#7be8ff) 70%, white) 0%, transparent 70%);
+  animation:hdBokeh 16s ease-in-out infinite alternate; }
+.hd-bokeh i:nth-child(1){width:90px;height:90px;left:58%;top:18%}
+.hd-bokeh i:nth-child(2){width:140px;height:140px;left:80%;top:52%;animation-delay:-4s;opacity:.35}
+.hd-bokeh i:nth-child(3){width:60px;height:60px;left:46%;top:66%;animation-delay:-8s}
+.hd-bokeh i:nth-child(4){width:110px;height:110px;left:68%;top:-6%;animation-delay:-2s;opacity:.4}
+.hd-bokeh i:nth-child(5){width:70px;height:70px;left:90%;top:20%;animation-delay:-11s}
+@keyframes hdBokeh { from{transform:translate3d(0,0,0) scale(.85)} to{transform:translate3d(-30px,22px,0) scale(1.2)} }
+.hero-drift-shade { z-index:2;
+  background:
+    linear-gradient(100deg, rgba(3,6,15,.96) 0%, rgba(3,6,15,.82) 34%, rgba(3,6,15,.28) 68%, rgba(3,6,15,.08) 100%),
+    radial-gradient(120% 95% at 62% 45%, transparent 45%, rgba(0,0,0,.78) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.75) 0%, transparent 16%, transparent 80%, rgba(0,0,0,.8) 100%),
+    linear-gradient(135deg, color-mix(in srgb,var(--accent,#2fe0c8) 18%, transparent), rgba(255,70,130,.14));
+  mix-blend-mode:normal; }
+.hd-streak { z-index:2; top:56%; bottom:auto; height:2px; mix-blend-mode:screen;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb,var(--accent-light,#7be8ff) 80%, white), transparent);
+  box-shadow:0 0 22px 4px color-mix(in srgb,var(--accent,#2fe0c8) 55%, transparent);
+  transform:translateX(-80%) scaleX(.6); opacity:0; animation:hdStreak 9s ease-in-out infinite 1.5s; }
+@keyframes hdStreak { 0%{transform:translateX(-90%) scaleX(.5);opacity:0} 12%{opacity:.9} 45%{transform:translateX(10%) scaleX(1);opacity:.7} 70%,100%{transform:translateX(90%) scaleX(.5);opacity:0} }
+.hd-grain { z-index:2; opacity:.09; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:hdGrain .9s steps(5) infinite; }
+@keyframes hdGrain { 0%{background-position:0 0} 20%{background-position:-40px 22px} 40%{background-position:30px -36px} 60%{background-position:-22px -14px} 80%{background-position:44px 30px} 100%{background-position:0 0} }
+
+/* text: cinematic title reveal */
+.hero-carousel .hero-content.hd-content { opacity:0; transform:none; pointer-events:none; transition:opacity .5s ease; }
+.hero-carousel .hero-content.hd-content.hd-on { opacity:1; }
+.hero-carousel .hero-content.hd-content.hd-on .hero-btn { pointer-events:auto; }
+.hd-content > * { opacity:0; }
+.hd-content.hd-on > * { animation:hdRise 1s cubic-bezier(.2,.7,.2,1) both; }
+.hd-content.hd-on > :nth-child(1){animation-delay:.15s} .hd-content.hd-on > :nth-child(2){animation-delay:.3s}
+.hd-content.hd-on > :nth-child(3){animation-delay:.5s} .hd-content.hd-on > :nth-child(4){animation-delay:.7s}
+.hero-dots, .hero-progress { z-index:4; }
+@keyframes hdRise { from{opacity:0;transform:translate3d(0,22px,0)} to{opacity:1;transform:none} }
+@media (max-width:600px) {
+  .hero-drift-shade { background:
+    linear-gradient(100deg, rgba(3,6,15,.93) 0%, rgba(3,6,15,.72) 62%, rgba(3,6,15,.45) 100%),
+    radial-gradient(120% 95% at 60% 45%, transparent 50%, rgba(0,0,0,.7) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.7) 0%, transparent 18%, transparent 78%, rgba(0,0,0,.8) 100%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hd-track,.hd-fly,.hd-wall,.hd-beams,.hd-bokeh i,.hd-streak,.hd-grain,.hero-drift,.hd-content > * { animation:none !important; }
+  .hd-content.hd-on > * { opacity:1; }
+  .hd-streak{opacity:0}
+}
+
 /* AI DJ Floating button on hero */
 .hero-ai-dj-btn {
   position: absolute; bottom: 18px; right: 18px; z-index: 3;
@@ -7950,56 +8076,43 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 
     <!-- HERO CAROUSEL -->
     <div class="hero-carousel" id="heroCarousel">
-      <div class="hero-slides" id="heroSlides">
-        <!-- Slide 1 -->
-        <div class="hero-slide hs-active" id="hs-0">
-          <img fetchpriority="high" decoding="async" class="hero-slide-img" src="images/hero-1.jpg" alt="Your Sound Your Vibe">
-          <div class="hero-content">
-            <div class="hero-tag">Featured</div>
-            <div class="hero-title">Your Sound.<br>Your Vibe.<br><em>Your World.</em></div>
-            <div class="hero-sub">Stream. Discover. Upload.<br>It's all <b>YAPS.</b></div>
-            <button class="hero-btn" onclick="navigate('explore')">Start Journey <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
-          </div>
-        </div>
-        <!-- Slide 2 -->
-        <div class="hero-slide" id="hs-1">
-          <img loading="lazy" decoding="async" class="hero-slide-img" src="images/hero-2.jpg" alt="YAPSMusic Experience">
-          <div class="hero-content">
-            <div class="hero-tag">Premium Sound</div>
-            <div class="hero-title">YAPSMusic.<br>Music to<br><em>The World.</em></div>
-            <div class="hero-sub">Stream. Discover. Share. From Uganda to the world.</div>
-            <button class="hero-btn" onclick="navigate('explore')">Explore Now <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
-          </div>
-        </div>
-        <!-- Slide 3 -->
-        <div class="hero-slide" id="hs-2">
-          <img loading="lazy" decoding="async" class="hero-slide-img" src="images/hero-3.jpg" alt="Express Studio">
-          <div class="hero-content">
-            <div class="hero-tag">Creator Studio</div>
-            <div class="hero-title">Express.<br>Studio.<br><em>Your Community.</em></div>
-            <div class="hero-sub">Upload. Stream. Collaborate with artists.</div>
-            <button class="hero-btn" onclick="openStudio()">Go to Studio <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
-          </div>
-        </div>
-        <!-- Slide 4 -->
-        <div class="hero-slide" id="hs-3">
-          <img loading="lazy" decoding="async" class="hero-slide-img" src="images/hero-4.jpg" alt="Profile & Vibe Exchange">
-          <div class="hero-content">
-            <div class="hero-tag">YAPS AI</div>
-            <div class="hero-title">Vibes: Public.<br>Personal.<br><em>Curated by You.</em></div>
-            <div class="hero-sub">YAPS AI builds your perfect set.</div>
-            <button class="hero-btn" onclick="navigate('ai-dj')">Try YAPS AI <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
-          </div>
-        </div>
+      <!-- Drifting artist field: JS fills #heroSlides with rows of artists moving in opposite directions -->
+      <div class="hero-drift" id="heroSlides"></div>
+      <div class="hd-beams"></div>
+      <div class="hd-bokeh"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-drift-shade"></div>
+      <div class="hd-streak"></div>
+      <div class="hd-grain"></div>
+      <div class="hero-content hd-content hd-on" id="hs-0">
+        <div class="hero-tag">Featured</div>
+        <div class="hero-title">Your Sound.<br>Your Vibe.<br><em>Your World.</em></div>
+        <div class="hero-sub">Stream. Discover. Upload.<br>It's all <b>YAPS.</b></div>
+        <button class="hero-btn" onclick="navigate('explore')">Start Journey <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
       </div>
-      <!-- Dots -->
+      <div class="hero-content hd-content" id="hs-1">
+        <div class="hero-tag">Premium Sound</div>
+        <div class="hero-title">YAPSMusic.<br>Music to<br><em>The World.</em></div>
+        <div class="hero-sub">Stream. Discover. Share. From Uganda to the world.</div>
+        <button class="hero-btn" onclick="navigate('explore')">Explore Now <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
+      </div>
+      <div class="hero-content hd-content" id="hs-2">
+        <div class="hero-tag">Creator Studio</div>
+        <div class="hero-title">Express.<br>Studio.<br><em>Your Community.</em></div>
+        <div class="hero-sub">Upload. Stream. Collaborate with artists.</div>
+        <button class="hero-btn" onclick="openStudio()">Go to Studio <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
+      </div>
+      <div class="hero-content hd-content" id="hs-3">
+        <div class="hero-tag">YAPS AI</div>
+        <div class="hero-title">Vibes: Public.<br>Personal.<br><em>Curated by You.</em></div>
+        <div class="hero-sub">YAPS AI builds your perfect set.</div>
+        <button class="hero-btn" onclick="navigate('ai-dj')">Try YAPS AI <i class="fas fa-chevron-right" style="font-size:10px;"></i></button>
+      </div>
       <div class="hero-dots" id="heroDots">
-        <div class="hero-dot active" onclick="goHeroSlide(0)"></div>
-        <div class="hero-dot" onclick="goHeroSlide(1)"></div>
-        <div class="hero-dot" onclick="goHeroSlide(2)"></div>
-        <div class="hero-dot" onclick="goHeroSlide(3)"></div>
+        <div class="hero-dot active" onclick="goHeroText(0,true)"></div>
+        <div class="hero-dot" onclick="goHeroText(1,true)"></div>
+        <div class="hero-dot" onclick="goHeroText(2,true)"></div>
+        <div class="hero-dot" onclick="goHeroText(3,true)"></div>
       </div>
-      <!-- Progress bar -->
       <div class="hero-progress"><div id="hero-progress-bar"></div></div>
       <!-- AI DJ floating orb -->
       <div class="hero-ai-dj-btn" onclick="navigate('ai-dj')" title="YAPS AI">
@@ -9287,8 +9400,8 @@ a.djx-row{color:inherit;text-decoration:none}
     <section class="page" id="page-studio-intro">
       <div class="stp-wrap">
         <div class="sx">
-<section class="sxh sxs" id="sxSlides" aria-roledescription="carousel" aria-label="YAPS Music Studio highlights"><div class="sxs-s sxs-on" role="group" aria-label="1 of 9"><img class="sxs-img" src="images/studio-hero-art.jpg" alt="" fetchpriority="high" decoding="async" onerror="this.remove()"><div class="sxh-t"><h1><span class="sxh-1">YAPS MUSIC</span><span class="sxh-2">STUDIO</span></h1><p class="sxh-tag">Your creative space. <em>Your sound. Your music.</em></p><p class="sxh-d">Create songs, produce beats, write lyrics and transform your musical ideas into reality using powerful creative tools.</p><button type="button" class="sxh-btn" onclick="var t=document.getElementById('sxTools');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})">Explore Our Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="2 of 9"><img class="sxs-img" src="images/studio-hero-ai.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">AI Song Creator</div><h2 class="sxs-h">Create Songs with AI</h2><p class="sxh-d">Describe your idea, pick a genre and mood, and let AI write and sing it.</p><button type="button" class="sxh-btn" data-go="ai" tabindex="-1">Create Songs <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="3 of 9"><img class="sxs-img" src="images/studio-hero-beat.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Beat Maker</div><h2 class="sxs-h">Make Your Own Beats</h2><p class="sxh-d">Build drum patterns, rhythms and full instrumentals.</p><button type="button" class="sxh-btn" data-go="beat" tabindex="-1">Make Beats <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="4 of 9"><img class="sxs-img" src="images/studio-hero-lyrics.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Lyrics Studio</div><h2 class="sxs-h">Write Lyrics That Hit</h2><p class="sxh-d">Verses, choruses, hooks and bridges, written and polished with AI.</p><button type="button" class="sxh-btn" data-go="lyrics" tabindex="-1">Write Lyrics <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="5 of 9"><img class="sxs-img" src="images/studio-hero-melody.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Melody Creator</div><h2 class="sxs-h">Compose Original Melodies</h2><p class="sxh-d">Generate melodies and musical ideas for any genre or instrument.</p><button type="button" class="sxh-btn" data-go="melody" tabindex="-1">Create Melodies <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="6 of 9"><img class="sxs-img" src="images/studio-hero-remix.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">AI Music Remixer</div><h2 class="sxs-h">Remix Any Song</h2><p class="sxh-d">Change the style, tempo and effects of the music you love.</p><button type="button" class="sxh-btn" data-go="remix" tabindex="-1">Remix Music <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="7 of 9"><img class="sxs-img" src="images/studio-hero-arrange.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Music Arranger</div><h2 class="sxs-h">Arrange Your Track</h2><p class="sxh-d">Lay out intros, verses, choruses and outros on a visual timeline.</p><button type="button" class="sxh-btn" data-go="arrange" tabindex="-1">Arrange Music <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="8 of 9"><img class="sxs-img" src="images/studio-hero-instrument.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Instrument Studio</div><h2 class="sxs-h">Play Every Instrument</h2><p class="sxh-d">Drums, piano, guitar and bass patterns in one place.</p><button type="button" class="sxh-btn" data-go="instrument" tabindex="-1">Open Instruments <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="9 of 9"><img class="sxs-img" src="images/studio-hero-fx.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="sxh-t"><div class="sxs-k">Sound Effects Studio</div><h2 class="sxs-h">Sound Effects and Transitions</h2><p class="sxh-d">Effects, transitions, intros and background audio for songs and videos.</p><button type="button" class="sxh-btn" data-go="fx" tabindex="-1">Create Sound FX <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-dots" id="sxsDots"></div><div class="sxs-bar" aria-hidden="true"><i id="sxsBar"></i></div></section>
-<div class="stc" id="sxTools"><h2 class="stc-h"><span>Studio Tools</span></h2><p class="stc-sub">Powerful tools to create, produce and enhance your music</p><div class="stc-grid"><button type="button" class="stc-c stc-pop" data-go="ai"><span class="stc-pill"><i class="fas fa-star" aria-hidden="true"></i> Popular</span><span class="stc-art"><i class="fas fa-microchip" aria-hidden="true"></i><img src="images/studio-ai.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>AI Song Creator</b><small>Generate complete songs using text prompts, music genres, moods and vocal preferences.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="beat"><span class="stc-art"><i class="fas fa-drum" aria-hidden="true"></i><img src="images/studio-beat.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Beat Maker</b><small>Create custom beats, drum patterns, rhythms and instrumental tracks.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="lyrics"><span class="stc-art"><i class="fas fa-pen-nib" aria-hidden="true"></i><img src="images/studio-lyrics.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Lyrics Studio</b><small>Write, generate and improve song lyrics, including verses, choruses, hooks and bridges.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="melody"><span class="stc-art"><i class="fas fa-music" aria-hidden="true"></i><img src="images/studio-melody.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Melody Creator</b><small>Generate original melodies and musical ideas for different genres and instruments.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="remix"><span class="stc-art"><i class="fas fa-record-vinyl" aria-hidden="true"></i><img src="images/studio-remix.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>AI Music Remixer</b><small>Transform existing music using remix styles, tempo adjustments and audio effects.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="arrange"><span class="stc-art"><i class="fas fa-layer-group" aria-hidden="true"></i><img src="images/studio-arrange.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Music Arranger</b><small>Arrange music into intros, verses, choruses, bridges and outros using a visual timeline.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="instrument"><span class="stc-art"><i class="fas fa-guitar" aria-hidden="true"></i><img src="images/studio-instrument.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Instrument Studio</b><small>Create musical patterns using drums, piano, guitar and bass.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="fx"><span class="stc-art"><i class="fas fa-bullhorn" aria-hidden="true"></i><img src="images/studio-fx.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span><b>Sound Effects Studio</b><small>Generate sound effects, transitions, musical intros and background audio for songs and videos.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button></div></div>
+<section class="sxh sxs" id="sxSlides" aria-roledescription="carousel" aria-label="YAPS Music Studio highlights"><div class="sxs-s sxs-on" role="group" aria-label="1 of 9"><img class="sxs-img" src="images/studio-hero-art.png" alt="" fetchpriority="high" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><h1><span class="sxh-1">YAPS MUSIC</span><span class="sxh-2">STUDIO</span></h1><p class="sxh-tag">Your creative space. <em>Your sound. Your music.</em></p><p class="sxh-d">Create songs, produce beats, write lyrics and transform your musical ideas into reality using powerful creative tools.</p><button type="button" class="sxh-btn" onclick="var t=document.getElementById('sxTools');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})">Explore Our Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="2 of 9"><img class="sxs-img" src="images/studio-hero-ai.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">AI Song Creator</div><h2 class="sxs-h">Create Songs with AI</h2><p class="sxh-d">Describe your idea, pick a genre and mood, and let AI write and sing it.</p><button type="button" class="sxh-btn" data-go="ai" tabindex="-1">Create Songs <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="3 of 9"><img class="sxs-img" src="images/studio-hero-beat.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Beat Maker</div><h2 class="sxs-h">Make Your Own Beats</h2><p class="sxh-d">Build drum patterns, rhythms and full instrumentals.</p><button type="button" class="sxh-btn" data-go="beat" tabindex="-1">Make Beats <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="4 of 9"><img class="sxs-img" src="images/studio-hero-lyrics.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Lyrics Studio</div><h2 class="sxs-h">Write Lyrics That Hit</h2><p class="sxh-d">Verses, choruses, hooks and bridges, written and polished with AI.</p><button type="button" class="sxh-btn" data-go="lyrics" tabindex="-1">Write Lyrics <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="5 of 9"><img class="sxs-img" src="images/studio-hero-melody.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Melody Creator</div><h2 class="sxs-h">Compose Original Melodies</h2><p class="sxh-d">Generate melodies and musical ideas for any genre or instrument.</p><button type="button" class="sxh-btn" data-go="melody" tabindex="-1">Create Melodies <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="6 of 9"><img class="sxs-img" src="images/studio-hero-remix.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">AI Music Remixer</div><h2 class="sxs-h">Remix Any Song</h2><p class="sxh-d">Change the style, tempo and effects of the music you love.</p><button type="button" class="sxh-btn" data-go="remix" tabindex="-1">Remix Music <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="7 of 9"><img class="sxs-img" src="images/studio-hero-arrange.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Music Arranger</div><h2 class="sxs-h">Arrange Your Track</h2><p class="sxh-d">Lay out intros, verses, choruses and outros on a visual timeline.</p><button type="button" class="sxh-btn" data-go="arrange" tabindex="-1">Arrange Music <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="8 of 9"><img class="sxs-img" src="images/studio-hero-instrument.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Instrument Studio</div><h2 class="sxs-h">Play Every Instrument</h2><p class="sxh-d">Drums, piano, guitar and bass patterns in one place.</p><button type="button" class="sxh-btn" data-go="instrument" tabindex="-1">Open Instruments <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-s" role="group" aria-label="9 of 9"><img class="sxs-img" src="images/studio-hero-fx.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><div class="sxh-t"><div class="sxs-k">Sound Effects Studio</div><h2 class="sxs-h">Sound Effects and Transitions</h2><p class="sxh-d">Effects, transitions, intros and background audio for songs and videos.</p><button type="button" class="sxh-btn" data-go="fx" tabindex="-1">Create Sound FX <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div><div class="sxs-dots" id="sxsDots"></div><div class="sxs-bar" aria-hidden="true"><i id="sxsBar"></i></div></section>
+<div class="stc" id="sxTools"><h2 class="stc-h"><span>Studio Tools</span></h2><p class="stc-sub">Powerful tools to create, produce and enhance your music</p><div class="stc-grid"><button type="button" class="stc-c stc-pop" data-go="ai"><span class="stc-pill"><i class="fas fa-star" aria-hidden="true"></i> Popular</span><span class="stc-art"><i class="fas fa-microchip" aria-hidden="true"></i><img src="images/studio-ai.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>AI Song Creator</b><small>Generate complete songs using text prompts, music genres, moods and vocal preferences.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="beat"><span class="stc-art"><i class="fas fa-drum" aria-hidden="true"></i><img src="images/studio-beat.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Beat Maker</b><small>Create custom beats, drum patterns, rhythms and instrumental tracks.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="lyrics"><span class="stc-art"><i class="fas fa-pen-nib" aria-hidden="true"></i><img src="images/studio-lyrics.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Lyrics Studio</b><small>Write, generate and improve song lyrics, including verses, choruses, hooks and bridges.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="melody"><span class="stc-art"><i class="fas fa-music" aria-hidden="true"></i><img src="images/studio-melody.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Melody Creator</b><small>Generate original melodies and musical ideas for different genres and instruments.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="remix"><span class="stc-art"><i class="fas fa-record-vinyl" aria-hidden="true"></i><img src="images/studio-remix.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>AI Music Remixer</b><small>Transform existing music using remix styles, tempo adjustments and audio effects.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="arrange"><span class="stc-art"><i class="fas fa-layer-group" aria-hidden="true"></i><img src="images/studio-arrange.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Music Arranger</b><small>Arrange music into intros, verses, choruses, bridges and outros using a visual timeline.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="instrument"><span class="stc-art"><i class="fas fa-guitar" aria-hidden="true"></i><img src="images/studio-instrument.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Instrument Studio</b><small>Create musical patterns using drums, piano, guitar and bass.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button><button type="button" class="stc-c" data-go="fx"><span class="stc-art"><i class="fas fa-bullhorn" aria-hidden="true"></i><img src="images/studio-fx.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"></span><b>Sound Effects Studio</b><small>Generate sound effects, transitions, musical intros and background audio for songs and videos.</small><span class="stc-open">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></span></button></div></div>
 <details class="stx"><summary><span class="stx-i"><i class="fas fa-microchip" aria-hidden="true"></i></span><span class="stx-t"><b>AI Studio Assistant</b><small>Describe a song and let YAPS AI start it</small></span><i class="fas fa-chevron-right stx-ch" aria-hidden="true"></i></summary><div class="stx-b"><section class="sx-ai"><div class="sx-aih"><span class="sx-ic"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><div><b>AI Studio Assistant</b><small>Describe a song and let YAPS AI start it</small></div></div>
 <div class="sx-row"><input id="sxPrompt" type="text" maxlength="200" placeholder="e.g. A love song in Afrobeat style" aria-label="Describe the song you want"><button type="button" class="sx-go" data-go="assist">Generate</button></div>
 <div class="sx-chips"><button type="button" class="sx-chip" onclick="var i=document.getElementById('sxPrompt');i.value=this.textContent;i.focus()">A love song in Afrobeat style</button><button type="button" class="sx-chip" onclick="var i=document.getElementById('sxPrompt');i.value=this.textContent;i.focus()">Luganda gospel worship</button><button type="button" class="sx-chip" onclick="var i=document.getElementById('sxPrompt');i.value=this.textContent;i.focus()">Bongo Flava party beat</button></div></section></div></details>
@@ -12809,7 +12922,8 @@ function renderHome() {
   renderUgandaTrending();
   updateHomeGreeting();
 
-  // Start hero auto-slide now that slides are in the DOM
+  // Hero: drifting artist field + rotating text
+  renderHeroDrift();
   startHeroAuto();
 }
 
@@ -22954,58 +23068,119 @@ function pwaInstall() {
 
 
 // ══════════════════════════════════════════════════════════
-//  HERO CAROUSEL — pendulum: slides left→right→left, loops
+//  HERO DRIFT — artists float across the hero in opposite directions (no slider)
 // ══════════════════════════════════════════════════════════
-let _heroIdx    = 0;
-let _heroDir    = 1;          // +1 = forward, -1 = reverse
-let _heroTimer  = null;
-const HERO_MS   = 6000;       // ms per slide
-const HERO_COUNT = 4;
+let _hdSig = '';
+function renderHeroDrift() {
+  const stage = document.getElementById('heroSlides');
+  const box   = document.getElementById('heroCarousel');
+  if (!stage || !box || typeof artists === 'undefined' || !artists.length) return;
+  const h = box.clientHeight || 240, w = box.clientWidth || 360;
+  const small = w < 600;
+  const rows  = h >= 260 ? 4 : 3;
+  const gap   = 10;
+  const tile  = Math.round(Math.min(116, Math.max(56, (h * 1.3) / rows - gap)));
+  const sig   = [rows, tile, Math.ceil(w / 150), artists.length].join('|');
+  if (sig === _hdSig && stage.children.length) return;
+  _hdSig = sig;
 
-function goHeroSlide(idx, skipProgress) {
-  const track = document.getElementById('heroSlides');
-  if (!track) return;
-  const slides = track.querySelectorAll('.hero-slide');
-  const total  = slides.length;
-  idx = ((idx % total) + total) % total;
+  // unique photos, shuffled so every visit looks different
+  const seen = new Set();
+  const pool = artists.filter(a => a && a.img && a.name && !seen.has(a.img) && seen.add(a.img));
+  const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
+  shuffle(pool);
 
-  // Move track — slides enter from LEFT (natural translateX)
-  track.style.transform = `translateX(-${idx * 25}%)`;
+  const mkTile = (a, cls) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hd-tile' + (cls ? ' ' + cls : ''); b.tabIndex = -1;
+    b.setAttribute('aria-label', a.name); b.dataset.name = a.name;
+    const img = document.createElement('img');
+    img.src = a.img; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.onerror = () => { b.style.display = 'none'; };
+    const lb = document.createElement('span'); lb.textContent = a.name;
+    b.append(img, lb);
+    return b;
+  };
+  // seamless strip: two identical halves, animated -50%
+  const mkRows = (container, list, nRows, size, durs, clickable, roundMod) => {
+    const need = Math.ceil((w * 1.3) / (size + gap)) + 2;
+    for (let r = 0; r < nRows; r++) {
+      const mine = list.filter((_, i) => i % nRows === r);
+      if (!mine.length) continue;
+      const half = []; while (half.length < need) half.push(...mine);
+      const row = document.createElement('div');
+      row.className = 'hd-row' + (r % 2 ? ' hd-rev' : '');
+      const track = document.createElement('div'); track.className = 'hd-track';
+      const dur = durs[r % durs.length];
+      track.style.setProperty('--hd-dur', dur + 's');
+      track.style.animationDelay = '-' + (Math.random() * dur).toFixed(1) + 's';
+      for (let c = 0; c < 2; c++) half.forEach((a, i) => {
+        const t = mkTile(a, roundMod && (i + r) % 3 === 0 ? 'hd-round' : '');
+        t.style.setProperty('--t', size + 'px');
+        if (!clickable) t.tabIndex = -1;
+        track.appendChild(t);
+      });
+      row.appendChild(track); container.appendChild(row);
+    }
+  };
 
-  // Active class for ken-burns + content fade-in
-  slides.forEach((s, i) => s.classList.toggle('hs-active', i === idx));
+  stage.textContent = '';
+  stage.style.setProperty('--hd-gap', gap + 'px');
+  stage.style.setProperty('--hd-w', w + 'px');
 
-  // Dots
-  document.querySelectorAll('.hero-dot').forEach((d, i) => {
-    d.classList.toggle('active', i === idx);
+  // FAR: big, blurred, dark, slow — gives depth behind everything
+  const far = document.createElement('div'); far.className = 'hd-layer hd-far';
+  mkRows(far, shuffle(pool.slice()), 2, Math.round(tile * 1.9), [150, 180], false, false);
+
+  // MID: tilted perspective wall, rows travelling opposite ways
+  const mid = document.createElement('div'); mid.className = 'hd-layer hd-mid';
+  const wall = document.createElement('div'); wall.className = 'hd-wall';
+  mkRows(wall, pool, rows, tile, [82, 64, 94, 72], true, true);
+  mid.appendChild(wall);
+
+  // NEAR: a few tall portraits drifting past the "camera"
+  const near = document.createElement('div'); near.className = 'hd-layer hd-near';
+  const nFly = small ? 3 : 5;
+  shuffle(pool.slice()).slice(0, nFly).forEach((a, i) => {
+    const t = mkTile(a, 'hd-fly');
+    const wd = Math.round(tile * (1.35 + (i % 3) * 0.22));
+    t.style.setProperty('--w', wd + 'px');
+    t.style.setProperty('--y', (6 + ((i * 37) % 62)) + '%');
+    t.style.setProperty('--b', (1 + (i % 3) * 0.9).toFixed(1) + 'px');
+    t.style.setProperty('--r', ((i % 2 ? 1 : -1) * (3 + i)) + 'deg');
+    t.style.setProperty('--fy', ((i % 2 ? -1 : 1) * 18) + 'px');
+    t.style.setProperty('--d', (46 + i * 9) + 's');
+    t.style.setProperty('--dl', '-' + (i * 11) + 's');
+    near.appendChild(t);
   });
 
-  _heroIdx = idx;
-  if (!skipProgress) _heroProgressStart();
+  stage.append(far, mid, near);
 }
-
+// Hero text: the 4 messages + buttons fade over the continuous artist scene
+let _heroIdx = 0, _heroTimer = null;
+const HERO_MS = 6500, HERO_COUNT = 4;
+function goHeroText(idx, manual) {
+  idx = ((idx % HERO_COUNT) + HERO_COUNT) % HERO_COUNT;
+  document.querySelectorAll('.hd-content').forEach((c, i) => c.classList.toggle('hd-on', i === idx));
+  document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  _heroIdx = idx;
+  _heroProgressStart();
+  if (manual) startHeroAuto();
+}
 function _heroProgressStart() {
   const bar = document.getElementById('hero-progress-bar');
   if (!bar) return;
-  bar.style.transition = 'none';
-  bar.style.width = '0%';
+  bar.style.transition = 'none'; bar.style.width = '0%';
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    bar.style.transition = `width ${HERO_MS}ms linear`;
-    bar.style.width = '100%';
+    bar.style.transition = `width ${HERO_MS}ms linear`; bar.style.width = '100%';
   }));
 }
-
 function startHeroAuto() {
   clearInterval(_heroTimer);
   _heroProgressStart();
-  _heroTimer = setInterval(() => {
-    const next = (_heroIdx + 1) % HERO_COUNT;
-    goHeroSlide(next);
-  }, HERO_MS);
+  _heroTimer = setInterval(() => goHeroText(_heroIdx + 1), HERO_MS);
 }
-
-// Swipe support on hero
-(function() {
+(function () {
   let sx = 0;
   window.addEventListener('load', () => {
     const c = document.getElementById('heroCarousel');
@@ -23013,16 +23188,27 @@ function startHeroAuto() {
     c.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
     c.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 40) {
-        const next = dx < 0
-          ? Math.min(_heroIdx + 1, HERO_COUNT - 1)
-          : Math.max(_heroIdx - 1, 0);
-        goHeroSlide(next);
-        clearInterval(_heroTimer);
-        startHeroAuto();
-      }
+      if (Math.abs(dx) > 40) goHeroText(_heroIdx + (dx < 0 ? 1 : -1), true);
     });
   });
+})();
+(function () {
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('#heroSlides .hd-tile');
+    if (t && t.dataset.name) openArtistProfileByName(t.dataset.name);
+  });
+  // mouse parallax (rAF-throttled)
+  let raf = 0, nx = 0, ny = 0;
+  const apply = () => { raf = 0; const st = document.getElementById('heroSlides'); if (st) { st.style.setProperty('--px', nx.toFixed(3)); st.style.setProperty('--py', ny.toFixed(3)); } };
+  document.addEventListener('pointermove', e => {
+    const box = document.getElementById('heroCarousel'); if (!box) return;
+    const r = box.getBoundingClientRect();
+    if (e.clientY < r.top - 40 || e.clientY > r.bottom + 40) return;
+    nx = ((e.clientX - r.left) / r.width - .5) * 2; ny = ((e.clientY - r.top) / r.height - .5) * 2;
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderHeroDrift, 250); });
 })();
 
 // ── RENDER NEW RELEASES HOME ROW ──
