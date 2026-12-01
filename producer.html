@@ -7,10 +7,10 @@
 (function(){
  var last='';
  /* Phones run the app inside a rotated frame (see boot script). Detect that up front so the outer page never lays out the whole UI. */
- window.__phoneHost=false; /* landscape is now the DEFAULT on phones/small tablets; add ?landscape=0 to opt out */ /* forced-landscape frame is now opt-in only: phones use the responsive layout in any orientation */
+ window.__phoneHost=self===top&&!window.__yapsEmbedded&&!/[?&]landscape=0/.test(location.search)&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=820; /* landscape is the DEFAULT on phones/small tablets; add ?landscape=0 to opt out */
  if(window.__phoneHost)document.documentElement.classList.add('host');
  if(window.__yapsEmbedded)document.documentElement.classList.add('emb');
- var TC={neon:'#050712',ocean:'#050b22',crimson:'#0c0505',emerald:'#04120b',violet:'#0b0716',aurora:'#050814',gold:'#0d0a02',sunset:'#120704',rose:'#12050b',arctic:'#03111a'};
+ var TC={neon:'#050712',ocean:'#050b22',crimson:'#0c0505',emerald:'#04120b',violet:'#0b0716',aurora:'#050814',gold:'#0d0a02',sunset:'#120704',rose:'#12050b',arctic:'#03111a',hotpink:'#14040d',fuchsia:'#12051a',blush:'#170a10',yellow:'#121002'};
  function apply(){
   var t='aurora';
   try{t=localStorage.getItem('yaps_theme')||'aurora'}catch(e){}
@@ -320,6 +320,7 @@ html.host{padding:0;height:100%;overflow:hidden}
 html.host body{height:100%;min-height:0;overflow:hidden}
 html.host body>*:not(#hf){display:none!important}
 html.host #hf{display:block;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+html.host.rot{display:block!important}
 html.host.rot #hf{top:0;left:0;width:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:100vw;transform-origin:0 0;transform:translate(100vw,env(safe-area-inset-top,0px)) rotate(90deg)}
 canvas{touch-action:none;cursor:pointer}.disc{touch-action:none;cursor:grab}
 body.beginner .row2,body.beginner #eqA,body.beginner #eqB,body.beginner .sl:has([data-a=pitch]){display:none!important}
@@ -495,6 +496,10 @@ html[data-theme="gold"]{--bg:#0d0a02;--surface:#171204;--card:#221a06;--card2:#2
 html[data-theme="sunset"]{--bg:#120704;--surface:#1d0d07;--card:#2b140b;--card2:#3a1b0f;--border:#6b3018;--text:#fff3ec;--muted:#f0a98a;--dim:#ba7150;--accent:#ff6b35;--accent-light:#ff9a6b;--accent-lighter:#ffd0bd;--accent-dark:#c9431a;--accent-dim:rgba(255,107,53,.16);--accent-glow:rgba(255,107,53,.5);--s0:#0d0503;--s1:#180a06;--s2:#1d0d07;--s3:#2b140b;--bg-rgb:18,7,4;--surface-rgb:29,13,7;--card-rgb:43,20,11;--card2-rgb:58,27,15;--al-rgb:255,154,107;--pn:rgba(43,20,11,.72);--bd:rgba(255,154,107,.30);--tx:#fff3ec;--mu:#f0a98a;--tx2:#faddcf;--ma:#ff6b35;--ma-l:#ff9a6b;--ma-d:#c9431a;--ma-dd:#5a1e0c;--ma-rgb:255,107,53;--mad-rgb:201,67,26;--cy:#ff9a6b;--cy-rgb:255,154,107;--pu:#ff3d8b;--pu-rgb:255,61,139;--pu-d:#9e2656;--pu-l:#ff81b4;--au:#ff9a6b;--au2:#ffd0bd;--au3:#c9431a;--au-rgb:255,154,107;--hero-g:linear-gradient(180deg,#ff9a6b,#ff6b35 45%,#c9431a);--hero-ink:#ffffff;--logo-g:linear-gradient(180deg,#ffd0bd 0,#ff9a6b 48%,#c9431a 100%)}
 html[data-theme="rose"]{--bg:#12050b;--surface:#1d0a14;--card:#2b1020;--card2:#3a162c;--border:#6b2a4d;--text:#fff0f6;--muted:#f0a0c4;--dim:#b76a91;--accent:#ff5fa2;--accent-light:#ff94c2;--accent-lighter:#ffcfe4;--accent-dark:#c93a7a;--accent-dim:rgba(255,95,162,.16);--accent-glow:rgba(255,95,162,.5);--s0:#0d0408;--s1:#180810;--s2:#1d0a14;--s3:#2b1020;--bg-rgb:18,5,11;--surface-rgb:29,10,20;--card-rgb:43,16,32;--card2-rgb:58,22,44;--al-rgb:255,148,194;--pn:rgba(43,16,32,.72);--bd:rgba(255,148,194,.30);--tx:#fff0f6;--mu:#f0a0c4;--tx2:#fad8e7;--ma:#ff5fa2;--ma-l:#ff94c2;--ma-d:#c93a7a;--ma-dd:#5a1a37;--ma-rgb:255,95,162;--mad-rgb:201,58,122;--cy:#ff94c2;--cy-rgb:255,148,194;--pu:#ffb3d9;--pu-rgb:255,179,217;--pu-d:#9e6f87;--pu-l:#ffcee6;--au:#ff94c2;--au2:#ffcfe4;--au3:#c93a7a;--au-rgb:255,148,194;--hero-g:linear-gradient(180deg,#ff94c2,#ff5fa2 45%,#c93a7a);--hero-ink:#ffffff;--logo-g:linear-gradient(180deg,#ffcfe4 0,#ff94c2 48%,#c93a7a 100%)}
 html[data-theme="arctic"]{--bg:#03111a;--surface:#061c29;--card:#0b2b3d;--card2:#103a52;--border:#1d5a7a;--text:#eafcff;--muted:#86dcf0;--dim:#4699b8;--accent:#38e1ff;--accent-light:#7aeaff;--accent-lighter:#c2f6ff;--accent-dark:#1596b8;--accent-dim:rgba(56,225,255,.16);--accent-glow:rgba(56,225,255,.5);--s0:#020c13;--s1:#051722;--s2:#061c29;--s3:#0b2b3d;--bg-rgb:3,17,26;--surface-rgb:6,28,41;--card-rgb:11,43,61;--card2-rgb:16,58,82;--al-rgb:122,234,255;--pn:rgba(11,43,61,.72);--bd:rgba(122,234,255,.30);--tx:#eafcff;--mu:#86dcf0;--tx2:#ccf2fa;--ma:#38e1ff;--ma-l:#7aeaff;--ma-d:#1596b8;--ma-dd:#094453;--ma-rgb:56,225,255;--mad-rgb:21,150,184;--cy:#7aeaff;--cy-rgb:122,234,255;--pu:#a6fff0;--pu-rgb:166,255,240;--pu-d:#679e95;--pu-l:#c5fff5;--au:#7aeaff;--au2:#c2f6ff;--au3:#1596b8;--au-rgb:122,234,255;--hero-g:linear-gradient(180deg,#7aeaff,#38e1ff 45%,#1596b8);--hero-ink:#ffffff;--logo-g:linear-gradient(180deg,#c2f6ff 0,#7aeaff 48%,#1596b8 100%)}
+html[data-theme="hotpink"]{--bg:#14040d;--surface:#1f0716;--card:#2e0b21;--card2:#3f1030;--border:#7a1f55;--text:#fff0f8;--muted:#ff9fd0;--dim:#8a526e;--accent:#ff2d95;--accent-light:#ff6cb6;--accent-lighter:#ffc2e3;--accent-dark:#c4136b;--accent-dim:rgba(255,45,149,.16);--accent-glow:rgba(255,45,149,.5);--s0:#10030a;--s1:#1e0614;--s2:#1f0716;--s3:#2e0b21;--bg-rgb:20,4,13;--surface-rgb:31,7,22;--card-rgb:46,11,33;--card2-rgb:63,16,48;--al-rgb:255,108,182;--pn:rgba(46,11,33,.72);--bd:rgba(255,108,182,.30);--tx:#fff0f8;--mu:#ff9fd0;--tx2:#ffe8f4;--ma:#ff2d95;--ma-l:#ff6cb6;--ma-d:#c4136b;--ma-dd:#52082d;--ma-rgb:255,45,149;--mad-rgb:196,19,107;--cy:#ff6cb6;--cy-rgb:255,108,182;--pu:#ff8fd0;--pu-rgb:255,143,208;--pu-d:#9e5981;--pu-l:#ffb6e0;--au:#ff6cb6;--au2:#ffc2e3;--au3:#c4136b;--au-rgb:255,108,182;--hero-g:linear-gradient(180deg,#ff6cb6,#ff2d95 45%,#c4136b);--hero-ink:#ffffff;--logo-g:linear-gradient(180deg,#ffc2e3 0,#ff6cb6 48%,#c4136b 100%)}
+html[data-theme="fuchsia"]{--bg:#12051a;--surface:#1c0828;--card:#2a0e3b;--card2:#3a1452;--border:#6e2a94;--text:#fdf0ff;--muted:#e59cf5;--dim:#7c5088;--accent:#e040fb;--accent-light:#ee82ff;--accent-lighter:#f8cfff;--accent-dark:#a416c0;--accent-dim:rgba(224,64,251,.16);--accent-glow:rgba(224,64,251,.5);--s0:#0e0415;--s1:#1b0827;--s2:#1c0828;--s3:#2a0e3b;--bg-rgb:18,5,26;--surface-rgb:28,8,40;--card-rgb:42,14,59;--card2-rgb:58,20,82;--al-rgb:238,130,255;--pn:rgba(42,14,59,.72);--bd:rgba(238,130,255,.30);--tx:#fdf0ff;--mu:#e59cf5;--tx2:#fceaff;--ma:#e040fb;--ma-l:#ee82ff;--ma-d:#a416c0;--ma-dd:#450951;--ma-rgb:224,64,251;--mad-rgb:164,22,192;--cy:#ee82ff;--cy-rgb:238,130,255;--pu:#ff4dc8;--pu-rgb:255,77,200;--pu-d:#9e307c;--pu-l:#ff8bdb;--au:#ee82ff;--au2:#f8cfff;--au3:#a416c0;--au-rgb:238,130,255;--hero-g:linear-gradient(180deg,#ee82ff,#e040fb 45%,#a416c0);--hero-ink:#ffffff;--logo-g:linear-gradient(180deg,#f8cfff 0,#ee82ff 48%,#a416c0 100%)}
+html[data-theme="blush"]{--bg:#170a10;--surface:#231018;--card:#341a26;--card2:#44222f;--border:#7a4560;--text:#fff5f8;--muted:#f2b8cc;--dim:#84616e;--accent:#ffa3c4;--accent-light:#ffc2d8;--accent-lighter:#ffe3ed;--accent-dark:#d9708f;--accent-dim:rgba(255,163,196,.16);--accent-glow:rgba(255,163,196,.5);--s0:#12080d;--s1:#220f18;--s2:#231018;--s3:#341a26;--bg-rgb:23,10,16;--surface-rgb:35,16,24;--card-rgb:52,26,38;--card2-rgb:68,34,47;--al-rgb:255,194,216;--pn:rgba(52,26,38,.72);--bd:rgba(255,194,216,.30);--tx:#fff5f8;--mu:#f2b8cc;--tx2:#fff2f6;--ma:#ffa3c4;--ma-l:#ffc2d8;--ma-d:#d9708f;--ma-dd:#5b2f3c;--ma-rgb:255,163,196;--mad-rgb:217,112,143;--cy:#ffc2d8;--cy-rgb:255,194,216;--pu:#ffd1e0;--pu-rgb:255,209,224;--pu-d:#9e828b;--pu-l:#ffe1eb;--au:#ffc2d8;--au2:#ffe3ed;--au3:#d9708f;--au-rgb:255,194,216;--hero-g:linear-gradient(180deg,#ffc2d8,#ffa3c4 45%,#d9708f);--hero-ink:#2a0f1a;--logo-g:linear-gradient(180deg,#ffe3ed 0,#ffc2d8 48%,#d9708f 100%)}
+html[data-theme="yellow"]{--bg:#121002;--surface:#1c1805;--card:#292307;--card2:#382f0a;--border:#6e5f12;--text:#fffde6;--muted:#f2e27a;--dim:#82793e;--accent:#ffe600;--accent-light:#fff066;--accent-lighter:#fffab8;--accent-dark:#b8a700;--accent-dim:rgba(255,230,0,.16);--accent-glow:rgba(255,230,0,.5);--s0:#0e0d02;--s1:#1b1803;--s2:#1c1805;--s3:#292307;--bg-rgb:18,16,2;--surface-rgb:28,24,5;--card-rgb:41,35,7;--card2-rgb:56,47,10;--al-rgb:255,240,102;--pn:rgba(41,35,7,.72);--bd:rgba(255,240,102,.30);--tx:#fffde6;--mu:#f2e27a;--tx2:#fffcde;--ma:#ffe600;--ma-l:#fff066;--ma-d:#b8a700;--ma-dd:#4d4600;--ma-rgb:255,230,0;--mad-rgb:184,167,0;--cy:#fff066;--cy-rgb:255,240,102;--pu:#fff27a;--pu-rgb:255,242,122;--pu-d:#9e964c;--pu-l:#fff7a9;--au:#fff066;--au2:#fffab8;--au3:#b8a700;--au-rgb:255,240,102;--hero-g:linear-gradient(180deg,#fff066,#ffe600 45%,#b8a700);--hero-ink:#1a1700;--logo-g:linear-gradient(180deg,#fffab8 0,#fff066 48%,#b8a700 100%)}
 
 /* ===== LIGHT MODE (same switch as index.html: Settings > Appearance > Mode). Surfaces go light, tinted by the chosen colour theme; decks keep dark hardware ===== */
 html[data-mode="light"]{color-scheme:light;
@@ -1479,10 +1484,10 @@ html.host body.prodPage>*:not(#hf){display:block}
  <button class="ic" id="navBtn" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow">MENU</button>
  <a class="logo" href="index.html" aria-label="YAPSMusic home" style="text-decoration:none">YAPS<small>MUSIC</small></a>
  <div class="ttl">MUSIC <b>PRODUCER</b><p>Make beats. Record. Arrange. Export. Publish.</p></div><div class="sp"></div>
- <a class="ic" id="djTop" href="studio.html" aria-label="Open the DJ Studio" title="Open the DJ Studio" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center">🎧 DJ STUDIO</a>
+ <a class="ic" id="djTop" href="yapsvirtual.html" aria-label="Open the DJ Studio" title="Open the DJ Studio" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center">🎧 DJ STUDIO</a>
  <a class="ic" id="scTop" href="song-creator.html" aria-label="Open AI Song Creator" style="text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow"> SONG <small style="font-size:9px;letter-spacing:.08em;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:3px;vertical-align:middle">BETA</small></a><button class="ic" id="helpBtn" aria-label="Show tutorial">?</button><button class="ic" id="lmBtn" aria-label="Switch between dark and light mode" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow">LIGHT</button>
  <span class="ic" role="img" aria-label="Profile"><i class="fas fa-user"></i></span><span class="ic" role="img" aria-label="Settings"><i class="fas fa-gear"></i></span></header>
-<nav aria-label="Main" id="mainNav"><div class="sbw"><a class="sidebar-header" id="sbHead" href="index.html?page=profile"><div class="sidebar-header-art" id="sbArt">G</div><div class="sidebar-header-info"><div class="u-name" id="sbName">Guest · Tap to sign in</div><div class="u-plan" id="sbPlan"><i class="fas fa-star"></i> Free plan</div></div><i class="fas fa-chevron-right sidebar-header-caret"></i></a><div id="sidebarScroll"><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-user"></i> <span>Account</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-id-badge"></i> <span>My Profile</span></a><a class="sidebar-item" href="index.html?go=editprofile"><i class="fas fa-user-edit"></i> <span>Edit Profile</span></a><a class="sidebar-item" href="index.html?go=subscription"><i class="fas fa-crown"></i> <span>Subscription</span> <span class="badge" id="subNavBadge" style="margin-left:auto">Free</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-music"></i> <span>Music</span></div><a class="sidebar-item" href="index.html?page=home"><svg class="sb-home-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.5 11h2.4v9h5.4v-6h3.4v6h5.4v-9h2.4z"/></svg> <span>Home</span></a><a class="sidebar-item" href="index.html?page=stream"><i class="fas fa-fire"></i> <span>Trending Songs</span></a><a class="sidebar-item" href="index.html?go=newreleases"><i class="fas fa-star"></i> <span>New Releases</span></a><a class="sidebar-item" href="index.html?page=charts"><i class="fas fa-chart-bar"></i> <span>Top Charts</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-compact-disc"></i> <span>Albums</span></a><a class="sidebar-item" href="index.html?page=artists"><i class="fas fa-users"></i> <span>Artists</span></a><a class="sidebar-item" href="index.html?page=search"><i class="fas fa-th-large"></i> <span>Genres</span></a><a class="sidebar-item" href="index.html?page=podcasts"><i class="fas fa-podcast"></i> <span>Podcasts</span></a><a class="sidebar-item" href="index.html?page=video"><i class="fas fa-video"></i> <span>Videos</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-book"></i> <span>My Library</span></div><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-heart"></i> <span>Liked Songs</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-list"></i> <span>Playlists</span></a><a class="sidebar-item" href="index.html?page=library&amp;go=downloads"><i class="fas fa-download"></i> <span>Downloads</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-history"></i> <span>Recently Played</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-clock"></i> <span>History</span></a><a class="sidebar-item" href="index.html?go=queue"><i class="fas fa-stream"></i> <span>Queue</span></a><a class="sidebar-item" href="index.html?page=device"><i class="fas fa-mobile-alt"></i> <span>On This Device</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-microphone-alt"></i> <span>Creator Hub</span></div><a class="sidebar-item" href="yaps-ai.html"><i class="fas fa-wand-magic-sparkles"></i> <span>YAPS AI</span></a><a class="sidebar-item" href="studio.html"><i class="fas fa-headphones"></i> <span>DJ Studio</span></a><a class="sidebar-item active" href="#" aria-current="page"><i class="fas fa-sliders-h"></i> <span>Music Producer</span></a><a class="sidebar-item" href="beats.html"><i class="fas fa-store"></i> <span>Beat Store</span></a><a class="sidebar-item" href="song-creator.html"><i class="fas fa-music"></i> <span>AI Song Creator</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-upload"></i> <span>Upload Song</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-folder-open"></i> <span>My Uploads</span></a><a class="sidebar-item" href="index.html?page=earnings"><i class="fas fa-coins"></i> <span>Earnings</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-users"></i> <span>Community</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-plus"></i> <span>Following</span></a><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-friends"></i> <span>Followers</span></a><a class="sidebar-item" href="index.html?page=messages"><i class="fas fa-comment-dots"></i> <span>Messages</span> <span class="badge" id="sbMsgBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=notifications"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="badge" id="sbNotifBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=events"><i class="fas fa-calendar-alt"></i> <span>Events</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-cog"></i> <span>Settings</span></div><a class="sidebar-item" href="#" id="sbModeItem"><i class="fas fa-adjust"></i> <span>Dark / Light Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-sliders-h"></i> <span>Audio Quality</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-wifi"></i> <span>Offline Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-database"></i> <span>Data Saver</span></a><a class="sidebar-item" href="index.html?go=language"><i class="fas fa-globe"></i> <span>Language</span></a><a class="sidebar-item" href="index.html?go=privacy"><i class="fas fa-shield-alt"></i> <span>Privacy &amp; Security</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-life-ring"></i> <span>Support</span></div><a class="sidebar-item" href="index.html?go=help"><i class="fas fa-question-circle"></i> <span>Help Center</span></a><a class="sidebar-item" href="index.html?go=report"><i class="fas fa-bug"></i> <span>Report a Problem</span></a><a class="sidebar-item" href="index.html?go=feedback"><i class="fas fa-comment-alt"></i> <span>Send Feedback</span></a><a class="sidebar-item" href="index.html?go=about"><i class="fas fa-info-circle"></i> <span>About YAPSMusic</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-share-alt"></i> <span>Share App</span></a><a class="sidebar-item" href="index.html?go=rate"><i class="fas fa-star-half-alt"></i> <span>Rate App</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-user-plus"></i> <span>Invite Friends</span></a></div></div><div class="sidebar-footer"><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-cog"></i> <span>Settings</span></a><a class="sidebar-item logout-item" href="index.html?go=logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></div></div></nav>
+<nav aria-label="Main" id="mainNav"><div class="sbw"><a class="sidebar-header" id="sbHead" href="index.html?page=profile"><div class="sidebar-header-art" id="sbArt">G</div><div class="sidebar-header-info"><div class="u-name" id="sbName">Guest · Tap to sign in</div><div class="u-plan" id="sbPlan"><i class="fas fa-star"></i> Free plan</div></div><i class="fas fa-chevron-right sidebar-header-caret"></i></a><div id="sidebarScroll"><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-user"></i> <span>Account</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-id-badge"></i> <span>My Profile</span></a><a class="sidebar-item" href="index.html?go=editprofile"><i class="fas fa-user-edit"></i> <span>Edit Profile</span></a><a class="sidebar-item" href="index.html?go=subscription"><i class="fas fa-crown"></i> <span>Subscription</span> <span class="badge" id="subNavBadge" style="margin-left:auto">Free</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-music"></i> <span>Music</span></div><a class="sidebar-item" href="index.html?page=home"><svg class="sb-home-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.5 11h2.4v9h5.4v-6h3.4v6h5.4v-9h2.4z"/></svg> <span>Home</span></a><a class="sidebar-item" href="index.html?page=stream"><i class="fas fa-fire"></i> <span>Trending Songs</span></a><a class="sidebar-item" href="index.html?go=newreleases"><i class="fas fa-star"></i> <span>New Releases</span></a><a class="sidebar-item" href="index.html?page=charts"><i class="fas fa-chart-bar"></i> <span>Top Charts</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-compact-disc"></i> <span>Albums</span></a><a class="sidebar-item" href="index.html?page=artists"><i class="fas fa-users"></i> <span>Artists</span></a><a class="sidebar-item" href="index.html?page=search"><i class="fas fa-th-large"></i> <span>Genres</span></a><a class="sidebar-item" href="index.html?page=podcasts"><i class="fas fa-podcast"></i> <span>Podcasts</span></a><a class="sidebar-item" href="index.html?page=video"><i class="fas fa-video"></i> <span>Videos</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-book"></i> <span>My Library</span></div><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-heart"></i> <span>Liked Songs</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-list"></i> <span>Playlists</span></a><a class="sidebar-item" href="index.html?page=library&amp;go=downloads"><i class="fas fa-download"></i> <span>Downloads</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-history"></i> <span>Recently Played</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-clock"></i> <span>History</span></a><a class="sidebar-item" href="index.html?go=queue"><i class="fas fa-stream"></i> <span>Queue</span></a><a class="sidebar-item" href="index.html?page=device"><i class="fas fa-mobile-alt"></i> <span>On This Device</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-microphone-alt"></i> <span>Creator Hub</span></div><a class="sidebar-item" href="yaps-ai.html"><i class="fas fa-wand-magic-sparkles"></i> <span>YAPS AI</span></a><a class="sidebar-item" href="yapsvirtual.html"><i class="fas fa-headphones"></i> <span>DJ Studio</span></a><a class="sidebar-item active" href="#" aria-current="page"><i class="fas fa-sliders-h"></i> <span>Music Producer</span></a><a class="sidebar-item" href="beats.html"><i class="fas fa-store"></i> <span>Beat Store</span></a><a class="sidebar-item" href="song-creator.html"><i class="fas fa-music"></i> <span>AI Song Creator</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-upload"></i> <span>Upload Song</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-folder-open"></i> <span>My Uploads</span></a><a class="sidebar-item" href="index.html?page=earnings"><i class="fas fa-coins"></i> <span>Earnings</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-users"></i> <span>Community</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-plus"></i> <span>Following</span></a><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-friends"></i> <span>Followers</span></a><a class="sidebar-item" href="index.html?page=messages"><i class="fas fa-comment-dots"></i> <span>Messages</span> <span class="badge" id="sbMsgBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=notifications"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="badge" id="sbNotifBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=events"><i class="fas fa-calendar-alt"></i> <span>Events</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-cog"></i> <span>Settings</span></div><a class="sidebar-item" href="#" id="sbModeItem"><i class="fas fa-adjust"></i> <span>Dark / Light Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-sliders-h"></i> <span>Audio Quality</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-wifi"></i> <span>Offline Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-database"></i> <span>Data Saver</span></a><a class="sidebar-item" href="index.html?go=language"><i class="fas fa-globe"></i> <span>Language</span></a><a class="sidebar-item" href="index.html?go=privacy"><i class="fas fa-shield-alt"></i> <span>Privacy &amp; Security</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-life-ring"></i> <span>Support</span></div><a class="sidebar-item" href="index.html?go=help"><i class="fas fa-question-circle"></i> <span>Help Center</span></a><a class="sidebar-item" href="index.html?go=report"><i class="fas fa-bug"></i> <span>Report a Problem</span></a><a class="sidebar-item" href="index.html?go=feedback"><i class="fas fa-comment-alt"></i> <span>Send Feedback</span></a><a class="sidebar-item" href="index.html?go=about"><i class="fas fa-info-circle"></i> <span>About YAPSMusic</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-share-alt"></i> <span>Share App</span></a><a class="sidebar-item" href="index.html?go=rate"><i class="fas fa-star-half-alt"></i> <span>Rate App</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-user-plus"></i> <span>Invite Friends</span></a></div></div><div class="sidebar-footer"><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-cog"></i> <span>Settings</span></a><a class="sidebar-item logout-item" href="index.html?go=logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></div></div></nav>
 <div id="navScrim"></div>
 <main id="prodMain">
  <div id="ypHost"></div>
@@ -1571,9 +1576,9 @@ html.host body.prodPage>*:not(#hf){display:block}
 <dialog id="tut" aria-label="Quick tutorial"><h2>Producer tour</h2><div id="tutDots" aria-hidden="true"></div><div id="tutT" style="color:var(--cy);font-weight:700"></div><p id="tutB" style="margin:10px 0 14px;font-size:15px"></p><div id="tutNote"></div><div class="drow"><button class="k" id="tutS">Skip</button><button class="k" id="tutP">Back</button><button class="k pl" id="tutN">Next</button></div></dialog><div id="tutRing" aria-hidden="true"></div>
 <button type="button" id="exP" hidden aria-hidden="true" tabindex="-1">Publish</button>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>(function(){var e=document.createElement("script");e.id="sbLib";e.async=true;e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";document.head.appendChild(e)})()</script>
+<script>(function(){if(window.__phoneHost)return;var e=document.createElement("script");e.id="sbLib";e.async=true;e.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";document.head.appendChild(e)})()</script>
 
-<script id="producerShell">
+<script type="text/plain" data-app id="producerShell">
 /* ===== YAPS MUSIC PRODUCER PAGE: engine, shared header + sidebar, publish ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),Math.min(9000,Math.max(2600,1500+String(m).length*55)))};
@@ -1697,7 +1702,7 @@ $('#mainNav .sidebar-item.active').addEventListener('click',e=>e.preventDefault(
  b.addEventListener('click',flip);if(s)s.addEventListener('click',flip);
  const o=window.__themeChanged;window.__themeChanged=function(){if(o)o();sync()};sync()})();
 </script>
-<script id="yapsProducer">
+<script type="text/plain" data-app id="yapsProducer">
 /* ===== YAPS PRODUCER · PHASE 2: MULTITRACK TIMELINE =====
    Additive module. It does NOT create its own AudioContext: it calls the studio's existing init(),
    then routes every track  ->  track gain -> stereo pan -> producer bus -> master (the DJ master,
@@ -2012,7 +2017,7 @@ function setZoom(v){
 function wire(){
  const R=el.Rows;
  el.X.onclick=close;
- el.root.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='prod')return;if(w==='dj'){location.href='studio.html';return}if(w==='ai'){location.href='song-creator.html'}});
+ el.root.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const w=b.dataset.w;if(w==='prod')return;if(w==='dj'){top.location.href='yapsvirtual.html';return}if(w==='ai'){top.location.href='song-creator.html'}});
  el.Name.oninput=()=>{P.name=el.Name.value;P.dirty=true;ui()};
  el.Play.onclick=()=>P.playing?pause():play();el.Stop.onclick=stop;
  el.Bpm.onchange=()=>setTempo(parseFloat(el.Bpm.value));
@@ -2122,7 +2127,7 @@ window.YAPS_PRODUCER={fxBegin:()=>snap(),fxSet,fxEnd,fxGet:id=>{const t=trackOf(
 })();
 </script>
 <style id="liveMicCssPlaceholder"></style>
-<script id="ypDrums">
+<script type="text/plain" data-app id="ypDrums">
 /* ===== YAPS PRODUCER · DRUM MACHINE (additive) =====
    16-step pattern -> rendered offline -> dropped on the timeline as a normal clip (undo, loop, trim, split all work). */
 (function(){'use strict';
@@ -2202,7 +2207,7 @@ new MutationObserver(mount).observe(document.body,{childList:true});mount();
 window.YAPS_DRUMS={load,add,presets:Object.keys(PRE)};
 })();
 </script>
-<script id="ypExport">
+<script type="text/plain" data-app id="ypExport">
 /* ===== YAPS PRODUCER · EXPORT (additive): mixdown WAV + stems ===== */
 (function(){'use strict';
 if(window.YAPS_EXPORT)return;
@@ -2227,7 +2232,7 @@ new MutationObserver(mount).observe(document.body,{childList:true});mount();
 window.YAPS_EXPORT={mix,stems,wav};
 })();
 </script>
-<script id="ypProjects">
+<script type="text/plain" data-app id="ypProjects">
 /* ===== YAPS PRODUCER · PROJECTS + AUTOSAVE (additive). Saved on this device (IndexedDB); audio kept as 16-bit WAV ===== */
 (function(){'use strict';
 if(window.YAPS_PROJECTS)return;
@@ -2284,7 +2289,7 @@ document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&YAPS_P
 window.YAPS_PROJECTS={save,open,list};
 })();
 </script>
-<script id="ypRecord">
+<script type="text/plain" data-app id="ypRecord">
 /* ===== YAPS PRODUCER · RECORD A TAKE (additive): count-in, records the mic while the project plays, adds the take as a clip ===== */
 (function(){'use strict';
 if(window.YAPS_REC)return;
@@ -2343,7 +2348,7 @@ new MutationObserver(mount).observe(document.body,{childList:true});mount();
 window.YAPS_REC={start,stop};
 })();
 </script>
-<script id="ypFx">
+<script type="text/plain" data-app id="ypFx">
 /* ===== YAPS PRODUCER · TRACK EFFECTS PANEL (additive): EQ, compressor, reverb for the selected track ===== */
 (function(){'use strict';
 if(window.YAPS_FX)return;
@@ -2384,7 +2389,7 @@ setInterval(show,500);
 window.YAPS_FX={show};
 })();
 </script>
-<script id="ypKeys">
+<script type="text/plain" data-app id="ypKeys">
 /* ===== YAPS PRODUCER · KEYS / BASS / SYNTH (additive): scale-locked piano roll -> rendered offline -> dropped on the timeline as a clip ===== */
 (function(){'use strict';
 if(window.YAPS_KEYS)return;
@@ -2468,7 +2473,7 @@ new MutationObserver(mount).observe(document.body,{childList:true});mount();
 window.YAPS_KEYS={add,presets:Object.keys(INST)};
 })();
 </script>
-<script id="beatClipJs">
+<script type="text/plain" data-app id="beatClipJs">
 /* ===== YAPS BEAT MAKER + CLIP EXPORT =====
    Additive module. Uses the studio's AudioContext (C), master bus (master), analyser (an) and recorder
    tap (recDest), so the beat is limited, metered and recorded exactly like the decks.
@@ -2702,7 +2707,7 @@ window.YAPS_BM={start,stop,get running(){return run},get state(){return JSON.par
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
-<script id="yapsProdTools">
+<script type="text/plain" data-app id="yapsProdTools">
 (function(){
 const $=id=>document.getElementById(id);
 const say=m=>{try{if(typeof toast==='function')toast(m)}catch(e){}};
@@ -2769,7 +2774,7 @@ function init2(){
 init2();
 })();
 </script>
-<script id="yapsCredits">
+<script type="text/plain" data-app id="yapsCredits">
 /* Producer credits for Publish to YAPS: written into the description and added as searchable tags.
    No new database columns are needed, so publishing keeps working with the current Supabase table. */
 (function(){
@@ -2800,7 +2805,7 @@ $('pgo').addEventListener('click',()=>{try{const n=$('pprod').value.trim();if(n)
 })();
 </script>
 
-<script id="producerGlue">
+<script type="text/plain" data-app id="producerGlue">
 /* ----- publish: render the project to WAV, then reuse the Publish to YAPS form ----- */
 const R={blob:null,mime:'audio/wav',dur:0,cover:'',tracks:[],log:[]};
 const extOf=m=>/wav/.test(m)?'wav':/mp4/.test(m)?'m4a':/ogg/.test(m)?'ogg':'webm';
@@ -2873,4 +2878,42 @@ $('#exP').addEventListener('click',async()=>{
  if(!seen)setTimeout(open,900);
 })();
 </script>
+<div id="rotOv" role="dialog" aria-label="Rotate your phone"><span class="ph" aria-hidden="true">📱</span><div>Turn your phone sideways</div><p>The producer tools need landscape mode.</p><button id="rotOvGo">GO LANDSCAPE</button><button class="q" id="rotOvX">Stay in portrait</button></div>
+<script>
+/* Boot: normal pages run the producer directly. On phones and small tablets the producer runs inside a frame
+   (built from this page's own HTML, so it also works when the file is downloaded) that is rotated to landscape,
+   so every tool fits and stays reachable. Add ?landscape=0 to the address to switch this off. */
+(function(){
+ function run(){[].forEach.call(document.querySelectorAll('script[data-app]'),function(o){var s=document.createElement('script');s.textContent=o.textContent;document.body.appendChild(s)})}
+ var h=document.documentElement,inHost=false;
+ try{inHost=!!(frameElement&&frameElement.id==='hf')}catch(e){}
+ if(inHost){var b=document.createElement('base');b.target='_top';document.head.append(b);
+  addEventListener('pointerup',function(){try{parent.__hostTap&&parent.__hostTap()}catch(e){}},{once:true})}
+ if(!window.__phoneHost){run();return}
+ h.classList.remove('host');var src='<!DOCTYPE html>'+h.outerHTML+'</body></html>';h.classList.add('host');
+ var f=document.createElement('iframe');f.id='hf';f.title='YAPS Music Producer';
+ f.setAttribute('allow','autoplay; microphone; fullscreen; web-share; clipboard-write; midi');
+ f.srcdoc=src;document.body.appendChild(f);
+ var pm=matchMedia('(orientation:portrait)');function fit(){h.classList.toggle('rot',pm.matches)}
+ fit();pm.addEventListener?pm.addEventListener('change',fit):pm.addListener(fit);addEventListener('resize',fit);
+ /* Android Chrome: real rotation lock (needs a tap). iOS cannot lock, so the CSS rotation stays in charge. */
+ window.__hostFS=async function(){try{if(document.fullscreenElement){try{screen.orientation.unlock()}catch(e){}await document.exitFullscreen();return}
+  if(h.requestFullscreen)await h.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}};
+ window.__hostTap=function(){if(!document.fullscreenElement&&pm.matches)window.__hostFS()};
+ /* safety net: if the frame did not come up, drop back to the normal page */
+ setTimeout(function(){var ok=false;try{ok=!!f.contentDocument.querySelector('#app')}catch(e){}
+  if(!ok){h.classList.remove('host','rot');f.remove();run()}},3000);
+})();
+</script>
+<script>(function(){
+ /* Only when the page is NOT running in the landscape frame (opt-out, or the frame failed): ask the person to turn the phone. */
+ if(self!==top||window.__yapsEmbedded||window.__phoneHost)return;
+ var ov=document.getElementById('rotOv'),skip=false;
+ try{skip=sessionStorage.getItem('yaps_portrait_ok')==='1'}catch(e){}
+ var mq=matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:820px)');
+ function upd(){ov.classList.toggle('on',mq.matches&&!skip)}
+ document.getElementById('rotOvGo').onclick=function(){try{document.documentElement.requestFullscreen().then(function(){return screen.orientation.lock('landscape')})}catch(e){}};
+ document.getElementById('rotOvX').onclick=function(){skip=true;try{sessionStorage.setItem('yaps_portrait_ok','1')}catch(e){}upd()};
+ (mq.addEventListener?mq.addEventListener('change',upd):mq.addListener(upd));addEventListener('resize',upd);upd();
+})();</script>
 </body></html>
