@@ -4319,7 +4319,7 @@ const st=document.createElement('style');st.textContent=`
 html[data-mode="light"] #slib{background:linear-gradient(180deg,#fff,#eaf1fc);color:#0b1a3d}
 html[data-mode="light"] #slib button,html[data-mode="light"] #slib select,html[data-mode="light"] #slib input{background:#e4ecfb;color:#0b1a3d}`;
 document.head.appendChild(st);
-const box=document.createElement('details');box.id='slib';
+const box=document.createElement('details');box.id='slib';box.style.cssText='display:none!important';box.hidden=true; /* hidden so SELECT MUSIC gets the space; logic below still runs (cues, history, beat grids) */
 box.innerHTML='<summary>♫ SMART LIBRARY · crates, playlists, history</summary><div class="bd"><div class="tb" data-tabs><button data-tab="cr">CRATES</button><button data-tab="sm">SMART</button><button data-tab="hi">HISTORY</button><button data-tab="bk">BACKUP</button></div><div data-body></div></div>';
 const anc=$('#d34')||$('#vdock')||$('#decks');anc.parentNode.insertBefore(box,anc.nextSibling);
 const body=box.querySelector('[data-body]');
