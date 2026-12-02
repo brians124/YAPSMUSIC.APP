@@ -8673,13 +8673,13 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
           <label class="form-label">What kind of song is this? *</label>
           <div style="font-size:12px;color:var(--muted);margin:-2px 0 10px;">Pick where it should show on the Home page. You can choose more than one.</div>
           <div class="up-kinds" id="uploadKinds">
-            <button type="button" class="up-kind selected" data-kind="new" onclick="_toggleKind('new')"><i class="fas fa-bolt"></i><b>New Release</b><span>Fresh song. Shows in New Releases.</span></button>
+            <button type="button" class="up-kind" data-kind="new" onclick="_toggleKind('new')"><i class="fas fa-bolt"></i><b>New Release</b><span>Fresh song. Shows in New Releases.</span></button>
             <button type="button" class="up-kind" data-kind="trending" onclick="_toggleKind('trending')"><i class="fas fa-fire"></i><b>Trending</b><span>Hot right now. Shows in Trending Now.</span></button>
             <button type="button" class="up-kind" data-kind="ug" onclick="_toggleKind('ug')"><i class="fas fa-location-dot"></i><b>Trending in Uganda</b><span>Popular at home. Shows in Trending in Uganda.</span></button>
             <button type="button" class="up-kind" data-kind="global" onclick="_toggleKind('global')"><i class="fas fa-globe"></i><b>Global</b><span>For the world. Shows in Global Top Charts.</span></button>
             <button type="button" class="up-kind" data-kind="exclusive" onclick="_toggleKind('exclusive')"><i class="fas fa-crown"></i><b>Exclusive Hit</b><span>A standout hit. Shows in Exclusive Hits.</span></button>
           </div>
-          <div id="uploadTrendingHint" style="font-size:12px;color:var(--muted);margin-top:8px;">New Release goes live after approval.</div>
+          <div id="uploadTrendingHint" style="font-size:12px;color:var(--muted);margin-top:8px;">Tap where your song should show.</div>
         </div>
         <div class="form-group">
           <label class="form-label">Artwork / Thumbnail</label>
@@ -12820,6 +12820,18 @@ const TRENDING_ORDER_IDS = [
 ];
 // An upload shows in a Home row only if its uploader picked that kind (tag). Catalog songs are unaffected.
 const _isUp = t => !!(t && t.savedAt && !t.audioSrc);
+// The same upload can end up in `tracks` twice (a local cached copy plus the cloud copy). Keep one per id and per title+artist; works on tracks or {t,i} items.
+function _dedupeUploads(list) {
+  const seen = new Set();
+  return (list || []).filter(x => {
+    const t = (x && x.t) ? x.t : x; if (!t) return false;
+    const norm = v => String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const ks = ['id:' + String(t.dbId || t.id), 'ta:' + norm(t.title) + '|' + norm(t.artist)];
+    if (ks.some(k => seen.has(k))) return false;
+    ks.forEach(k => seen.add(k));
+    return true;
+  });
+}
 // Small corner chip on cards of uploaded songs, naming the kind the uploader picked for the row it is shown in.
 const _CHIP_TEXT = { New: 'NEW', Trending: 'HOT', UgTrending: 'UG', Global: 'GLOBAL', Exclusive: 'EXCLUSIVE' };
 function _kindChip(t, tag) { return (_isUp(t) && _hasKind(t, tag)) ? `<span class="kind-chip kc-${tag}">${_CHIP_TEXT[tag]}</span>` : ''; }
@@ -12904,7 +12916,7 @@ function renderGlobalTopCharts(country) {
   // Tracks tagged "Global" (Trending Global) are pinned first on the Global chip, then the rest by plays.
   const _isGlobalTag = t => !!(t.tags && t.tags.includes('Global'));
   // Uploads only appear here when the uploader picked "Global"; the Uganda chip shows uploads picked for "Trending in Uganda".
-  const _pickedUp = tracks.filter(t => _isUp(t) && _hasKind(t, country === 'Uganda' ? 'UgTrending' : 'Global')).sort((a, b) => b.savedAt - a.savedAt);
+  const _pickedUp = _dedupeUploads(tracks.filter(t => _isUp(t) && _hasKind(t, country === 'Uganda' ? 'UgTrending' : 'Global')).sort((a, b) => b.savedAt - a.savedAt));
   const pool2 = pool.filter(t => !_isUp(t) || _pickedUp.includes(t));
   const _newUp = _pickedUp;
   const pinned = _newUp.concat(((country === 'Uganda') ? [] : pool2.filter(_isGlobalTag)).filter(t => !_newUp.includes(t)));
@@ -12931,7 +12943,7 @@ function renderUgandaTrending() {
   // Gospel-only on weekends, Gospel-free on weekdays (see gospelWeekendPool)
   const _ugPool = gospelWeekendPool(tracks).filter(t => t.tags && t.tags.includes('Uganda'));
   // Recently uploaded songs (real savedAt) surface first, newest first; the catalog fills in after.
-  const _ugNew = _ugPool.filter(t => _isUp(t) && _hasKind(t, 'UgTrending')).sort((a, b) => b.savedAt - a.savedAt);
+  const _ugNew = _dedupeUploads(_ugPool.filter(t => _isUp(t) && _hasKind(t, 'UgTrending')).sort((a, b) => b.savedAt - a.savedAt));
   const _ugOld = _ugPool.filter(t => !_isUp(t));
   const ugTracks = _ugNew.concat(_ugOld).slice(0, 10);
   row.innerHTML = ugTracks.map((t) => {
@@ -17193,7 +17205,8 @@ async function loadSavedTracks() {
     saved.sort((a, b) => b.savedAt - a.savedAt); // newest first
     saved.forEach(t => {
       // Don't add if already exists (e.g. page re-render)
-      if (tracks.some(x => x.id === t.id)) return;
+      if (tracks.some(x => String(x.id) === String(t.id) || (x.dbId && String(x.dbId) === String(t.id)))) return;
+      if (_isUp(t) && tracks.some(x => _isUp(x) && String(x.title || '').trim().toLowerCase() === String(t.title || '').trim().toLowerCase() && String(x.artist || '').trim().toLowerCase() === String(t.artist || '').trim().toLowerCase())) return;
       tracks.unshift({
         ...t,
         blobUrl: audioMap[t.id] || null,
@@ -17305,7 +17318,7 @@ let _uploadTrending = false;
 const _KIND_TAG = { new: 'New', trending: 'Trending', ug: 'UgTrending', global: 'Global', exclusive: 'Exclusive' };
 const _KIND_LABEL = { new: 'New Release', trending: 'Trending', ug: 'Trending in Uganda', global: 'Global', exclusive: 'Exclusive Hit' };
 const _KIND_ROW = { new: 'New Releases', trending: 'Trending Now', ug: 'Trending in Uganda', global: 'Global Top Charts', exclusive: 'Exclusive Hits' };
-let _uploadKinds = new Set(['new']);
+let _uploadKinds = new Set();   // nothing is pre-selected: a song only shows in the rows the uploader taps
 function _renderKinds() {
   document.querySelectorAll('#uploadKinds .up-kind').forEach(b => b.classList.toggle('selected', _uploadKinds.has(b.dataset.kind)));
   _uploadTrending = _uploadKinds.has('trending');
@@ -17320,7 +17333,7 @@ function _toggleKind(k) {
   _renderKinds();
 }
 function _setTrending(val) { // kept for older callers: false = back to the default kind
-  if (!val) _uploadKinds = new Set(['new']); else _uploadKinds.add('trending');
+  if (!val) _uploadKinds = new Set(); else _uploadKinds.add('trending');
   _renderKinds();
 }
 /* Song info saved with a track (About this song + Lyrics read these back from the `tracks` table).
@@ -17389,6 +17402,9 @@ async function _submitUploadInner() {
     const tag = _KIND_TAG[k]; if (!tag) return;
     baseTags.push((k === 'new' || ownerUpload) ? tag : tag + 'Request');
   });
+  // Used after the song is saved (placing it in Trending Now and choosing the success message)
+  const markTrending = !!ownerUpload && _uploadKinds.has('trending');
+  const requestTrending = !ownerUpload && _uploadKinds.has('trending');
 
   const progressWrap = document.getElementById('uploadProgressWrap');
   const progressFill = document.getElementById('uploadProgressFill');
@@ -22638,9 +22654,8 @@ function _nrpNum(v) {
 }
 function _nrpHasTag(t, re) { return Array.isArray(t.tags) && t.tags.some(x => re.test(String(x))); }
 function _nrpIsNew(t) {
-  if (_nrpHasTag(t, /^new$/i)) return true;
-  const d = _nrpDate(t);
-  return d != null && Date.now() - d <= 30 * _NRP_DAY;
+  // Only songs tagged "New" (uploader tapped New Release) belong here. Being recently uploaded is not enough.
+  return _nrpHasTag(t, /^new$/i) && _hasKind(t, 'New');
 }
 // NEW badge only when a real date proves it's recent (not on every song).
 function _nrpIsFresh(t) {
@@ -23152,7 +23167,7 @@ function renderExclusiveHits() {
   const leadArtist = t => String(t.artist || '').split(/\s+(?:ft\.?|feat\.?|featuring|&|x)\s+|,/i)[0].trim().toLowerCase();
   const score = t => _ehPlays(t.plays) + 20 * _ehPlays(t.likes);
   const eligible = tracks.filter(t => t && t.img && (t.year ? Number(t.year) >= 2013 : !t.savedAt) && score(t) > 0);
-  const _newUp = tracks.filter(t => t && t.img && _isUp(t) && _hasKind(t, 'Exclusive')).sort((a, b) => b.savedAt - a.savedAt).slice(0, 3);
+  const _newUp = _dedupeUploads(tracks.filter(t => t && t.img && _isUp(t) && _hasKind(t, 'Exclusive')).sort((a, b) => b.savedAt - a.savedAt)).slice(0, 3);
   const pinned = _newUp.concat(EXCLUSIVE_HITS_PINNED_IDS.map(id => eligible.find(t => t.id === id)).filter(t => t && !_newUp.includes(t)));
   const rest = eligible.filter(t => !pinned.includes(t)).sort((a, b) => score(b) - score(a));
   const perArtist = {};
@@ -23209,8 +23224,9 @@ function renderNewReleasesHomeRow() {
   // the rest of the catalog fills in after, in its existing order.
   const withDate = pool.map((t) => ({ t, i: tracks.indexOf(t) })).filter(x => _isUp(x.t) && _hasKind(x.t, 'New'));
   withDate.sort((a, b) => b.t.savedAt - a.t.savedAt);
+  const _wdUnique = _dedupeUploads(withDate);
   const withoutDate = pool.map((t) => ({ t, i: tracks.indexOf(t) })).filter(x => !_isUp(x.t));
-  const ordered = [...withDate, ...withoutDate].slice(0, 6);
+  const ordered = [..._wdUnique, ...withoutDate].slice(0, 6);
   row.innerHTML = ordered.map(({ t, i }) => `
     <div class="track-card" onclick="playTrack(${i})" style="cursor:pointer;min-width:145px;">
       <div class="tc-art" style="position:relative;border-radius:10px;overflow:hidden;">${_kindChip(t, 'New')}
