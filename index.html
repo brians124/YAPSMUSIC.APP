@@ -7199,14 +7199,14 @@ html.yl-skip #yapsLoader{display:none!important}
 /* App name: same 3D logo as the header (note icon + white/violet "YAPS" + green-to-magenta "MUSIC"), typed in one letter at a time */
 #yapsLoader .yl-name{display:inline-flex;align-items:center;gap:.2em;margin-top:clamp(14px,2.6vh,22px);
   font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:900;font-size:clamp(30px,9vw,44px);letter-spacing:.005em;line-height:1;white-space:nowrap;
-  filter:drop-shadow(1px 1px 0 #7a4cf0) drop-shadow(2px 2px 0 #5a32c8) drop-shadow(3px 3px 0 #43229c) drop-shadow(4px 4px 0 #2c1470) drop-shadow(0 8px 10px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(224,64,251,.45))}
+  filter:drop-shadow(2px 2px 0 #5a32c8) drop-shadow(4px 4px 0 #2c1470) drop-shadow(0 6px 8px rgba(0,0,0,.6))}
 #yapsLoader .yl-name::before{content:"";flex:none;width:1.05em;height:1.05em;background:var(--yaps-icon) center/contain no-repeat;animation:ylType .4s cubic-bezier(.2,1.4,.4,1) both}
 #yapsLoader .yl-name i{font-style:normal;display:inline-block;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;
   animation:ylType .32s calc(.3s + var(--i)*.13s) cubic-bezier(.2,1.4,.4,1) both}
 #yapsLoader .yl-y i{background-image:linear-gradient(180deg,#fff 0%,#fff 45%,#d4c4ff 100%)}
 #yapsLoader .yl-m i{background-image:linear-gradient(90deg,#19e68c,#19c3ff 35%,#8b5cf6 68%,#e040fb);background-size:500% 100%;background-position:calc(var(--j)*25%) 0}
 @keyframes ylType{0%{opacity:0;transform:translateY(.35em) scale(.4)}60%{opacity:1;transform:translateY(-.06em) scale(1.12)}100%{opacity:1;transform:none}}
-html[data-mode="light"] #yapsLoader .yl-name{filter:drop-shadow(1px 1px 0 #7a4cf0) drop-shadow(2px 2px 0 #5a32c8) drop-shadow(3px 3px 0 #43229c) drop-shadow(4px 4px 0 #2c1470) drop-shadow(0 8px 10px rgba(30,20,90,.35)) drop-shadow(0 0 14px rgba(224,64,251,.3))}
+html[data-mode="light"] #yapsLoader .yl-name{filter:drop-shadow(2px 2px 0 #5a32c8) drop-shadow(4px 4px 0 #2c1470) drop-shadow(0 6px 8px rgba(30,20,90,.35))}
 html[data-mode="light"] #yapsLoader .yl-y i{background-image:linear-gradient(180deg,#f6f1ff 0%,#e4d9ff 45%,#c3adff 100%)}
 @media (min-width:900px){#yapsLoader .yl-name{font-size:clamp(40px,3.4vw,52px)}}
 @media (prefers-reduced-motion:reduce){#yapsLoader .yl-name::before,#yapsLoader .yl-name i{animation:none;opacity:1}}
@@ -7219,12 +7219,12 @@ html[data-mode="light"] #yapsLoader .yl-y i{background-image:linear-gradient(180
 #yapsLoader .yl-beams{position:absolute;left:50%;top:-75vmax;width:150vmax;height:150vmax;margin-left:-75vmax;
   background:conic-gradient(from 0deg,transparent 0 6%,rgba(25,195,255,.20) 8.5%,transparent 11% 30%,rgba(224,64,251,.18) 32.5%,transparent 35% 55%,rgba(25,230,140,.15) 57.5%,transparent 60% 78%,rgba(139,92,246,.18) 80.5%,transparent 83%);
   -webkit-mask-image:radial-gradient(circle,#000 0,#000 28%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 28%,transparent 50%);
-  animation:ylBeam 26s linear infinite;will-change:transform}
+  opacity:.8}
 @keyframes ylBeam{to{transform:rotate(360deg)}}
 /* floor grid that runs toward the viewer */
 #yapsLoader .yl-floor{position:absolute;left:-60%;right:-60%;bottom:0;height:44%;overflow:hidden;perspective:260px;perspective-origin:50% 0;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,#000 70%)}
-#yapsLoader .yl-grid{position:absolute;left:0;right:0;top:0;height:260%;transform-origin:50% 0;transform:rotateX(74deg);
+#yapsLoader .yl-grid{position:absolute;left:0;right:0;top:0;height:170%;transform-origin:50% 0;transform:rotateX(74deg);
   background:repeating-linear-gradient(90deg,rgba(25,195,255,.55) 0 1.5px,transparent 1.5px 72px),repeating-linear-gradient(0deg,rgba(224,64,251,.5) 0 1.5px,transparent 1.5px 72px);
   animation:ylGrid 1.4s linear infinite;will-change:transform}
 @keyframes ylGrid{to{transform:rotateX(74deg) translateY(72px)}}
@@ -7232,7 +7232,7 @@ html[data-mode="light"] #yapsLoader .yl-y i{background-image:linear-gradient(180
 #yapsLoader .yl-flow{position:absolute;inset:0;perspective:900px;perspective-origin:50% 46%}
 #yapsLoader .yl-card{--w:clamp(96px,27vw,172px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:3/4.1;border-radius:14px;overflow:hidden;opacity:0;
   background:linear-gradient(160deg,rgba(25,195,255,.45),rgba(139,92,246,.6) 55%,rgba(224,64,251,.45));
-  border:1px solid rgba(255,255,255,.22);box-shadow:0 0 28px rgba(25,195,255,.35),0 0 60px rgba(224,64,251,.25);
+  border:1px solid rgba(255,255,255,.22);box-shadow:0 0 16px rgba(25,195,255,.3);
   animation:ylFly 8s linear infinite;animation-delay:calc(var(--d)*-.667s);will-change:transform,opacity}
 #yapsLoader .yl-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:0;transition:opacity .5s ease;-webkit-user-drag:none}
 #yapsLoader .yl-card img.on{opacity:1}
@@ -7280,7 +7280,7 @@ html[data-mode="light"] #yapsLoader .yl-tag{color:#3a4fb0;text-shadow:none}
   background:conic-gradient(from 0deg,rgba(25,230,140,0) 0%,#19e68c 30%,#19c3ff 62%,#e040fb 100%);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
           mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
-  filter:drop-shadow(0 0 6px rgba(25,195,255,.55));animation:ylSpin .85s linear infinite;will-change:transform}
+  animation:ylSpin .85s linear infinite;will-change:transform}
 @keyframes ylSpin{to{transform:rotate(360deg)}}
 /* ── Logo effects: pop-in, floating, pulsing glow, ripples, orbiting sparkles, rising music notes (transform/opacity only) ── */
 #yapsLoader .yl-stage{animation:ylPop .8s cubic-bezier(.2,1.3,.4,1) both,ylFloat 3.2s .8s ease-in-out infinite}
@@ -7289,6 +7289,11 @@ html[data-mode="light"] #yapsLoader .yl-tag{color:#3a4fb0;text-shadow:none}
 #yapsLoader .yl-halo{animation:ylHalo 2.2s ease-in-out infinite}
 @keyframes ylHalo{0%,100%{transform:scale(1.04)}50%{transform:scale(1.24)}}
 @media (prefers-reduced-motion:reduce){#yapsLoader .yl-stage,#yapsLoader .yl-halo{animation:none!important}}
+/* Lite mode (phones / low-memory devices): drop the heaviest layers so the loader stays at 60fps while the app parses */
+#yapsLoader.yl-lite .yl-beams,#yapsLoader.yl-lite .yl-floor{display:none}
+#yapsLoader.yl-lite .yl-card{box-shadow:none}
+#yapsLoader.yl-lite .yl-halo{filter:none;opacity:.35}
+#yapsLoader.yl-lite .yl-eq u:nth-child(even){display:none}
 /* climb to 92% and wait there until the app is ready, then finish */
 #yapsLoader.yl-full{--yl-dur:450ms;--yl-ease:ease-out}
 @media (min-width:900px){#yapsLoader .yl-stage{width:clamp(104px,8.5vw,148px)}#yapsLoader .yl-spin{width:36px;height:36px}}
@@ -7323,6 +7328,10 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
   var el = document.getElementById('yapsLoader');
   if (!el) return;
   var root = document.documentElement;
+  try {
+    var _weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth < 700;
+    if (_weak) el.classList.add('yl-lite');
+  } catch (e0) {}
 
   var MIN_MS = 1800,      // shortest time the screen stays up (so it never just flashes)
       SOFT_MS = 7000,     // after this, "nice to have" parts no longer hold the screen
@@ -17945,6 +17954,48 @@ let _trendingVideos = _trendingVideoTrackIds.map(id => {
 }).filter(Boolean);
 function _ytThumb(id) { return `https://img.youtube.com/vi/${id}/hqdefault.jpg`; }
 
+// ── Live performances + official YouTube channels for the tribute rows on Discover ──
+window.YAPS_MEMORIAL_LIVE = {
+  chameleone: { channel: 'https://www.youtube.com/@TeamChameleoneOfficial', live: [
+    { title: 'Legend In Gold Full Concert', artist: 'Jose Chameleone', youtubeId: 'hLHZhGhxjMg' },
+    { title: 'Live at Kigali Universe',     artist: 'Jose Chameleone', youtubeId: 'Vfuq6TseJ9M' },
+    { title: 'Tubonge (Live)',              artist: 'Jose Chameleone', youtubeId: '0PQoS97BdHI' },
+    { title: 'Live at Lugogo Cricket Oval', artist: 'Jose Chameleone', youtubeId: 'mngChPqPxVY' },
+    { title: 'Jamila (Live, USA)',          artist: 'Jose Chameleone', youtubeId: 'cHbB54ZvVl0' },
+    { title: 'Wale Wale (Live)',            artist: 'Jose Chameleone', youtubeId: 'W52vU7j2KHk' }
+  ] },
+  kinglion: { channel: 'https://www.youtube.com/@KingLionOfficial256', live: [] }
+};
+
+// ── Jose Chameleone + King Lion YouTube videos (video-only entries: no audio file needed) ──
+// Existing catalog tracks (Valu Valu, Yeffe) are linked by trackId; the rest are pure YouTube videos.
+(function () {
+  const have = new Set(_trendingVideos.map(v => v.youtubeId));
+  const add = (o) => { if (o.youtubeId && !have.has(o.youtubeId)) { have.add(o.youtubeId); _trendingVideos.push(o); } };
+  [58, 198].forEach(id => {
+    const t = tracks.find(tr => tr.id === id);
+    if (t && t.youtubeId) add({ trackId: t.id, title: t.title, artist: t.artist, youtubeId: t.youtubeId, views: t.plays, img: t.img });
+  });
+  [
+    { title: 'Champion',        artist: 'Jose Chameleone',            youtubeId: 'pQaqEIM-bsI' },
+    { title: 'Nzigulira',       artist: 'Jose Chameleone',            youtubeId: 'GtHc4QSqYx4' },
+    { title: 'Omutima Gugwo',   artist: 'Jose Chameleone & Pallaso',  youtubeId: 'Vv_hNt7Hdho' },
+    { title: 'Badilisha',       artist: 'Jose Chameleone',            youtubeId: 'H0PUjvdMbfw' },
+    { title: 'Tubonge',         artist: 'Jose Chameleone',            youtubeId: 'pY-MpSD_eh0' },
+    { title: 'Mateeka',         artist: 'Jose Chameleone',            youtubeId: '_DlT71j0VUg' },
+    { title: 'Maama Mia',       artist: 'Jose Chameleone',            youtubeId: '_glyxhwAYkw' },
+    { title: 'Shida Za Dunia',  artist: 'Jose Chameleone',            youtubeId: '2oX95kGFxAo' },
+    { title: 'Sweet Banana',    artist: 'Jose Chameleone',            youtubeId: 'iCxQUpBLiAU' },
+    { title: 'Wale Wale',       artist: 'Jose Chameleone',            youtubeId: 'dtWRgucWQrk' },
+    { title: 'Jamila',          artist: 'Jose Chameleone',            youtubeId: 'dG1C8OWoFNk' },
+    { title: 'Kipepeo',         artist: 'Jose Chameleone',            youtubeId: 'MImykYmBrCU' },
+    { title: 'Kapande',         artist: 'King Lion',                  youtubeId: '1Mu2NgI6udI' },
+    { title: 'Ka Kiss',         artist: 'King Lion',                  youtubeId: 'l_cpnO24ymM' },
+    { title: 'Okunywa Simusango', artist: 'King Lion',                youtubeId: 'UMifpkK5aMs' },
+    { title: 'Namudingida',     artist: 'King Lion',                  youtubeId: 'xwyk-2PnDso' }
+  ].forEach(v => add({ trackId: null, title: v.title, artist: v.artist, youtubeId: v.youtubeId, views: '0', img: _ytThumb(v.youtubeId) }));
+})();
+
 // ══════════════════════════════════════════════════════════
 //  VIDEOS BROWSE PAGE (YouTube-style) — hero, categories,
 //  trending grid, new releases list. Built on top of the
@@ -17996,14 +18047,29 @@ function yv2SetCategory(cat) {
   if (section) section.closest('.yv2-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Hero shows the two late artists (Jose Chameleone, King Lion), alternating; falls back to trending if none.
+function _yv2HeroSlides() {
+  const jc = _trendingVideos.filter(v => /chameleone/i.test(v.artist || ''));
+  const kl = _trendingVideos.filter(v => /king\s*lion/i.test(v.artist || ''));
+  const out = [];
+  for (let i = 0; i < 3; i++) { if (jc[i]) out.push(jc[i]); if (kl[i]) out.push(kl[i]); }
+  return out.length ? out : _trendingVideos.slice(0, 4);
+}
 function _yv2RenderHero() {
   const bg = document.getElementById('yv2HeroBg');
   const dots = document.getElementById('yv2HeroDots');
   if (!bg || !dots) return;
-  const slides = _trendingVideos.slice(0, 4);
+  const slides = _yv2HeroSlides();
   if (!slides.length) return;
   if (_yv2HeroIdx >= slides.length) _yv2HeroIdx = 0;
   bg.style.backgroundImage = `url('${slides[_yv2HeroIdx].img}')`;
+  const _hs = slides[_yv2HeroIdx], _hr = document.getElementById('yv2Hero');
+  if (_hr && _hs && /chameleone|king\s*lion/i.test(_hs.artist || '')) {
+    const _b = _hr.querySelector('.yv2-hero-badge'), _t = _hr.querySelector('.yv2-hero-title'), _p = _hr.querySelector('.yv2-hero-sub');
+    if (_b) _b.textContent = 'IN LOVING MEMORY';
+    if (_t) { _t.textContent = ''; _t.append(_hs.artist.split(' ft')[0].split(' &')[0]); _t.appendChild(document.createElement('br')); const sp = document.createElement('span'); sp.textContent = _hs.title; _t.appendChild(sp); }
+    if (_p) _p.textContent = 'Rest in peace. Watch his music videos.';
+  }
   dots.innerHTML = slides.map((s, i) =>
     `<div class="yv2-hero-dot${i === _yv2HeroIdx ? ' active' : ''}" onclick="yv2GoHero(${i})"></div>`
   ).join('');
@@ -18019,7 +18085,7 @@ function yv2GoHero(i) {
   _yv2RenderHero();
 }
 function yv2PlayHero() {
-  const slides = _trendingVideos.slice(0, 4);
+  const slides = _yv2HeroSlides();
   const s = slides[_yv2HeroIdx];
   if (s) yv2Watch(s.youtubeId, s.title, s.artist);
 }
@@ -31326,9 +31392,25 @@ async function runOfflineCheck() {
     }).join('') + '</div>';
     return out;
   }
+  /* In loving memory: music videos of Jose Chameleone and King Lion, pinned at the top of Discover. */
+  function memorialVidCard(v, badge) {
+    var th = v.img || (typeof _ytThumb === 'function' ? _ytThumb(v.youtubeId) : '');
+    return '<div class="disc-vid" role="button" tabindex="0" onclick="yv2Watch(this.dataset.y,this.dataset.t,this.dataset.a)" onkeydown="if(event.key===\'Enter\')this.click()" data-y="' + esc(v.youtubeId) + '" data-t="' + esc(v.title) + '" data-a="' + esc(v.artist) + '"><div class="disc-art"><img src="' + esc(th) + '" alt="" loading="lazy"><span class="disc-badge cat">' + (badge || 'Music video') + '</span></div><div class="disc-t">' + esc(v.title) + '</div><div class="disc-a">' + esc(v.artist) + '</div></div>';
+  }
+  function memorialHTML() {
+    var list = (typeof _trendingVideos !== 'undefined' && _trendingVideos) ? _trendingVideos : [], out = '';
+    [{ k: 'chameleone', re: /chameleone/i, n: 'Jose Chameleone', y: '1979 \u2013 2026' }, { k: 'kinglion', re: /king\s*lion/i, n: 'King Lion', y: '1995 \u2013 2026' }].forEach(function (x) {
+      var v = list.filter(function (t) { return x.re.test(t.artist || ''); });
+      var cfg = (window.YAPS_MEMORIAL_LIVE || {})[x.k] || { live: [] };
+      if (v.length) out += head('Remembering ' + x.n, null, 'In loving memory, ' + x.y + '. Rest in peace.') + '<div class="disc-row">' + v.map(memorialVidCard).join('') + '</div>';
+      if (cfg.live.length) out += head(x.n + ' \u00b7 Live', null, 'Concerts and live performances') + '<div class="disc-row">' + cfg.live.map(function (l) { return memorialVidCard(l, 'Live'); }).join('') + '</div>';
+      if (cfg.channel) out += '<div style="padding:4px 24px 10px"><a href="' + esc(cfg.channel) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none"><i class="fab fa-youtube"></i> More of ' + esc(x.n) + ' on YouTube</a></div>';
+    });
+    return out;
+  }
   function renderHome() {
     var el = $('disc-home'); if (!el) return;
-    var rec = recommendedList(), html = recentHTML() + hotHTML() + topCardHTML();
+    var rec = recommendedList(), html = memorialHTML() + recentHTML() + hotHTML() + topCardHTML();
     html += head('Trending', 'cat', D_isLive() ? 'Most listened to on YAPS in the last 7 days' : 'Editor\'s picks. Live ranking starts once enough listens are recorded.') + '<div class="disc-row">' + trendingList().map(card).join('') + '</div>';
     html += head('New releases', 'cat') + '<div class="disc-row">' + newList().map(card).join('') + '</div>';
     html += head(rec.personal ? 'Recommended for you' : 'Popular picks', 'cat', rec.personal ? (rec.reasons.length ? 'Because you like ' + rec.reasons.join(' and ') : 'Based on what you like, follow and play') : 'Like a few songs and this row becomes personal') + '<div class="disc-row">' + rec.list.map(card).join('') + '</div>';
