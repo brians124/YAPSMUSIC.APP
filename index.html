@@ -37340,6 +37340,316 @@ html[data-theme]:not([data-theme="aurora"]):not([data-mode="light"]) #nowPlaying
 .dev-nomatch{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;width:100%}
 .dev-nomatch b{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
 </style>
+<style id="unified-sidebar-btn-style">
+/* ══ UNIFIED BUTTONS — every action button copies the sidebar ACTIVE item look ══
+   Neon default theme: green→cyan→purple→pink gradient + glowing left bar.
+   Other themes: accent-dim fill + accent bar (same as .sidebar-item.active). */
+:root {
+  --ub-bg: linear-gradient(90deg, rgba(25,230,140,0.16), rgba(139,92,246,0.16), rgba(224,64,251,0.10));
+  --ub-bg-hover: linear-gradient(90deg, rgba(25,230,140,0.28), rgba(139,92,246,0.28), rgba(224,64,251,0.20));
+  --ub-bar: linear-gradient(180deg, #19e68c, #22d3ee, #8b5cf6, #e040fb);
+  --ub-border: rgba(139,92,246,0.35);
+}
+html[data-theme] {
+  --ub-bg: var(--accent-dim);
+  --ub-bg-hover: var(--accent-dim);
+  --ub-bar: var(--accent);
+  --ub-border: var(--accent-dim);
+}
+html body .btn-primary,
+html body .btn-ghost,
+html body .btn-upload,
+html body .btn-upload-tiktok,
+html body .btn-signin,
+html body .sub-btn,
+html body .sub-btn-primary,
+html body .sub-btn-outline,
+html body .sub-btn-current,
+html body .p2p-btn,
+html body .cp-btn,
+html body .djx-btn,
+html body .sl-btn,
+html body .rel-btn,
+html body .sxh-btn,
+html body .yc-btn,
+html body .nrp-btn,
+html body .nrp-act,
+html body .evp-btn,
+html body .pdp-btn,
+html body .qvp-btn,
+html body .plp-btn,
+html body .hero-btn,
+html body .yai-btn,
+html body .wr-btn,
+html body .acf-follow-btn,
+html body .yv-follow-btn,
+html body .tip-amount-btn,
+html body .tip-method-btn,
+html body .lib-pl-btn,
+html body .pl-detail-rename-btn,
+html body .settings-btn-row button,
+html body .dj-prompt-chip,
+html body .yt-cc-btn,
+html body button.ghost,
+html body button.pri,
+html body button.primary,
+html body button.alt {
+  position: relative; overflow: hidden;
+  background: var(--ub-bg) !important;
+  color: #fff !important;
+  border: 1px solid var(--ub-border) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  font-weight: 600;
+  transition: background .15s, box-shadow .15s, transform .15s;
+}
+html[data-theme] body .btn-primary, html[data-theme] body .btn-ghost, html[data-theme] body .btn-upload,
+html[data-theme] body .btn-upload-tiktok, html[data-theme] body .btn-signin, html[data-theme] body .sub-btn,
+html[data-theme] body .sub-btn-primary, html[data-theme] body .sub-btn-outline, html[data-theme] body .hero-btn { color: var(--accent) !important; }
+html body .btn-primary,
+html body .btn-ghost,
+html body .btn-upload,
+html body .btn-upload-tiktok,
+html body .btn-signin,
+html body .sub-btn,
+html body .sub-btn-primary,
+html body .sub-btn-outline,
+html body .sub-btn-current,
+html body .p2p-btn,
+html body .cp-btn,
+html body .djx-btn,
+html body .sl-btn,
+html body .rel-btn,
+html body .sxh-btn,
+html body .yc-btn,
+html body .nrp-btn,
+html body .nrp-act,
+html body .evp-btn,
+html body .pdp-btn,
+html body .qvp-btn,
+html body .plp-btn,
+html body .hero-btn,
+html body .yai-btn,
+html body .wr-btn,
+html body .acf-follow-btn,
+html body .yv-follow-btn,
+html body .tip-amount-btn,
+html body .tip-method-btn,
+html body .lib-pl-btn,
+html body .pl-detail-rename-btn,
+html body .settings-btn-row button,
+html body .dj-prompt-chip,
+html body .yt-cc-btn,
+html body button.ghost,
+html body button.pri,
+html body button.primary,
+html body button.alt:hover {
+  background: var(--ub-bg-hover) !important;
+  box-shadow: 0 0 14px rgba(139,92,246,0.35) !important;
+  transform: translateY(-1px);
+}
+html[data-theme]  body .btn-primary:hover { box-shadow: 0 0 12px var(--accent-glow) !important; }
+/* glowing left bar (same as .sidebar-item.active::before) */
+html body .btn-primary::before,
+html body .btn-ghost::before,
+html body .btn-upload::before,
+html body .btn-upload-tiktok::before,
+html body .btn-signin::before,
+html body .sub-btn::before,
+html body .sub-btn-primary::before,
+html body .sub-btn-outline::before,
+html body .sub-btn-current::before,
+html body .p2p-btn::before,
+html body .cp-btn::before,
+html body .djx-btn::before,
+html body .sl-btn::before,
+html body .rel-btn::before,
+html body .sxh-btn::before,
+html body .yc-btn::before,
+html body .nrp-btn::before,
+html body .nrp-act::before,
+html body .evp-btn::before,
+html body .pdp-btn::before,
+html body .qvp-btn::before,
+html body .plp-btn::before,
+html body .hero-btn::before,
+html body .yai-btn::before,
+html body .wr-btn::before,
+html body .acf-follow-btn::before,
+html body .yv-follow-btn::before,
+html body .tip-amount-btn::before,
+html body .tip-method-btn::before,
+html body .lib-pl-btn::before,
+html body .pl-detail-rename-btn::before,
+html body .settings-btn-row button::before,
+html body .dj-prompt-chip::before,
+html body .yt-cc-btn::before,
+html body button.ghost::before,
+html body button.pri::before,
+html body button.primary::before,
+html body button.alt::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--ub-bar); border-radius: 0 2px 2px 0;
+  pointer-events: none;
+}
+html body .btn-primary,
+html body .btn-ghost,
+html body .btn-upload,
+html body .btn-upload-tiktok,
+html body .btn-signin,
+html body .sub-btn,
+html body .sub-btn-primary,
+html body .sub-btn-outline,
+html body .sub-btn-current,
+html body .p2p-btn,
+html body .cp-btn,
+html body .djx-btn,
+html body .sl-btn,
+html body .rel-btn,
+html body .sxh-btn,
+html body .yc-btn,
+html body .nrp-btn,
+html body .nrp-act,
+html body .evp-btn,
+html body .pdp-btn,
+html body .qvp-btn,
+html body .plp-btn,
+html body .hero-btn,
+html body .yai-btn,
+html body .wr-btn,
+html body .acf-follow-btn,
+html body .yv-follow-btn,
+html body .tip-amount-btn,
+html body .tip-method-btn,
+html body .lib-pl-btn,
+html body .pl-detail-rename-btn,
+html body .settings-btn-row button,
+html body .dj-prompt-chip,
+html body .yt-cc-btn,
+html body button.ghost,
+html body button.pri,
+html body button.primary,
+html body button.alt:disabled { opacity: .5; transform: none; box-shadow: none !important; cursor: not-allowed; }
+</style>
+<style id="studio-flat-features">
+/* ══ STUDIO: feature cards = no border, no shadow, same dark background as the rest of the app (var(--bg)) ══ */
+html body #page-studio-intro { --st-hero-bg: var(--bg); } /* same dark background as the rest of the app */
+html body #page-studio-intro .stc,
+html body #page-studio-intro .stc-c,
+html body #page-studio-intro .stc-pop,
+html body #page-studio-intro .stx,
+html body #page-studio-intro .sx-card,
+html body #page-studio-intro .sx-qc,
+html body #page-studio-intro .sx-t,
+html body #page-studio-intro .sx-ai,
+html body #page-studio-intro .stp-featbox,
+html body #page-studio-intro .stp-tile,
+html body #page-studio-intro .stp-creator,
+html body #page-studio-intro .stp-faqs details {
+  background: var(--st-hero-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #page-studio-intro .stc-c:hover,
+html body #page-studio-intro .sx-card:hover,
+html body #page-studio-intro .sx-qc:hover,
+html body #page-studio-intro .sx-t:hover { box-shadow: none !important; border: 0 !important; filter: brightness(1.25); }
+/* the Studio Tools panel was light — flip its text to white so it reads on the dark hero background */
+html body #page-studio-intro .stc-h,
+html body #page-studio-intro .stc-c b,
+html body #page-studio-intro .stc-sub,
+html body #page-studio-intro .stc-c small { color: #fff !important; }
+html body #page-studio-intro .stc-c small, html body #page-studio-intro .stc-sub { opacity: .8; }
+html body #page-studio-intro .stc-art, html body #page-studio-intro .stc-c .stc-art { border: 0 !important; }
+html body #page-studio-intro .stx > summary { background: transparent !important; border: 0 !important; }
+/* everything behind Studio Tools: same hero background, edge to edge */
+html body #page-studio-intro,
+html body #page-studio-intro .stp-wrap,
+html body #page-studio-intro .sx,
+html body #page-studio-intro .stc,
+html body #page-studio-intro .stc-grid {
+  background: var(--st-hero-bg) !important;
+  background-image: none !important;
+}
+html body #page-studio-intro .stc { margin-top: 0 !important; border-radius: 0 !important; }
+/* remaining colored panels (AI Song Creator, icon tiles, pro banner, chips, plans, steps) */
+html body #page-studio-intro .stx-i,
+html body #page-studio-intro .sx-ic,
+html body #page-studio-intro .sx-pro,
+html body #page-studio-intro .sx-chip,
+html body #page-studio-intro .sx-row input,
+html body #page-studio-intro .stx-b,
+html body #page-studio-intro .stp-pc,
+html body #page-studio-intro .stp-pc.prem,
+html body #page-studio-intro .stp-sn,
+html body #page-studio-intro .stp-mart,
+html body #page-studio-intro .stp-what,
+html body #page-studio-intro .stp-how,
+html body #page-studio-intro .stp-made,
+html body #page-studio-intro .stp-plans,
+html body #page-studio-intro .stp-foot {
+  background: var(--st-hero-bg) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body #page-studio-intro .stx-i i,
+html body #page-studio-intro .sx-ic i,
+html body #page-studio-intro .stp-sn i { color: #8fd0ff !important; }
+html body #page-studio-intro .sx-row input { color: #fff !important; }
+/* Studio Tools icon tiles (the circled areas): no background color, icon only */
+html body #page-studio-intro .stc-c .stc-art,
+html body #page-studio-intro .stc-c:nth-child(n) .stc-art,
+html body #page-studio-intro .stc-pop .stc-art {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+html body #page-studio-intro .stc-c .stc-art i { color: #fff !important; text-shadow: none !important; }
+/* Studio Tools: keep the card pictures in place (img stays absolute inside its tile); hide only the font-icon glyph */
+html body #page-studio-intro .stc-c .stc-art > i { display: none !important; }
+html body #page-studio-intro .stc-c .stc-art > img { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* if a card has no picture file, don't leave an empty gap */
+html body #page-studio-intro .stc-c .stc-art:not(:has(> img)) { display: none !important; }
+/* ══ STUDIO HERO = same style as the HOME hero (.hero-carousel) ══ */
+html body #page-studio-intro .stp-wrap > .sx { max-width: none !important; padding: 0 !important; }
+/* every section under the hero keeps the old centered column */
+html body #page-studio-intro .sx > :not(.sxh) {
+  width: min(760px, calc(100% - 2 * var(--sp-gut, 14px)));
+  margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+}
+html body #page-studio-intro .sxh {
+  --hero-h: 220px;
+  width: 100% !important; max-width: none !important;
+  height: var(--hero-h) !important; min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important; box-shadow: none !important; background: var(--bg) !important;
+  border-radius: 0 0 20px 20px !important;
+}
+@media (min-width: 768px)  { html body #page-studio-intro .sxh { --hero-h: 300px; } }
+@media (min-width: 1024px) { html body #page-studio-intro .sxh { --hero-h: 380px; } }
+@media (min-width: 1440px) { html body #page-studio-intro .sxh { --hero-h: 460px; } }
+@media (min-width: 1920px) { html body #page-studio-intro .sxh { --hero-h: 540px; } }
+/* text sized like the Home hero (tag / title / sub / button) so it fits the same height */
+html body #page-studio-intro .sxh .sxh-t { padding: 24px 20px !important; max-width: 560px; }
+html body #page-studio-intro .sxh .sxh-1 { font-size: 11px !important; letter-spacing: 2px; text-shadow: none !important; color: var(--accent); }
+html body #page-studio-intro .sxh .sxh-2 { font-size: 28px !important; filter: none !important; }
+html body #page-studio-intro .sxh .sxs-h { font-size: 28px !important; line-height: 1.1; letter-spacing: -.5px; }
+html body #page-studio-intro .sxh .sxh-tag { font-size: 12px !important; margin: 0 0 12px; font-weight: 600; font-style: normal; color: rgba(255,255,255,.7); }
+html body #page-studio-intro .sxh .sxh-tag em { color: var(--accent); }
+html body #page-studio-intro .sxh .sxh-d { display: none; }
+html body #page-studio-intro .sxh .sxh-btn { padding: 9px 20px; font-size: 13px; }
+@media (min-width: 768px)  { html body #page-studio-intro .sxh .sxh-t { padding: 32px 40px !important; } html body #page-studio-intro .sxh .sxh-2, html body #page-studio-intro .sxh .sxs-h { font-size: 36px !important; } html body #page-studio-intro .sxh .sxh-d { display: block; font-size: 14px; } }
+@media (min-width: 1024px) { html body #page-studio-intro .sxh .sxh-t { padding: 40px 56px !important; } html body #page-studio-intro .sxh .sxh-2, html body #page-studio-intro .sxh .sxs-h { font-size: 46px !important; } }
+/* dots + progress bar exactly like Home */
+html body #page-studio-intro .sxs-dots { bottom: 14px; gap: 6px; }
+html body #page-studio-intro .sxs-dot { width: 7px; height: 7px; background: rgba(255,255,255,.35); }
+html body #page-studio-intro .sxs-dot.on { width: 20px; border-radius: 4px; background: #fff; }
+html body #page-studio-intro .sxs-bar { height: 3px; background: rgba(255,255,255,.12); }
+html body #page-studio-intro .sxs-bar i { background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 0 2px 2px 0; }
+</style>
 <script>
 // Tribute for Jose Chameleone (1979-2026): memorial card on Home + his songs in the usual card row.
 (function () {
@@ -37386,6 +37696,57 @@ html[data-theme]:not([data-theme="aurora"]):not([data-mode="light"]) #nowPlaying
   }
   window.renderChameleoneTribute = render;
   window.addEventListener('load', function () { [300, 1500, 4000].forEach(function (ms) { setTimeout(render, ms); }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+  if (typeof window.renderPersonalizedHome === 'function') {
+    var orig = window.renderPersonalizedHome;
+    window.renderPersonalizedHome = function () { var r = orig.apply(this, arguments); try { render(); } catch (e) {} return r; };
+  }
+})();
+</script>
+<script>
+// Tribute for King Lion: memorial card on Home, right under the Jose Chameleone tribute. Photo: images/King Lion.jpg (keep next to index.html).
+(function () {
+  var KEY = 'yaps_tribute_kinglion_closed';
+  function closed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  window.closeKingLionTribute = function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var b = document.getElementById('homeTributeKL'); if (b) { b.hidden = true; b.innerHTML = ''; }
+  };
+  window.playKingLionTribute = function () {
+    var t = (window.tracks || (typeof tracks !== 'undefined' ? tracks : [])) || [];
+    var i = t.findIndex(function (x) { return x && /king\s*lion/i.test(x.artist || ''); });
+    if (i >= 0 && typeof playTrack === 'function') playTrack(i);
+  };
+  function box() {
+    var b = document.getElementById('homeTributeKL');
+    if (!b) {
+      var first = document.getElementById('homeTribute'); if (!first) return null;
+      b = document.createElement('div'); b.id = 'homeTributeKL'; b.hidden = true;
+      first.parentNode.insertBefore(b, first.nextSibling);
+    }
+    return b;
+  }
+  function render() {
+    var b = box(); if (!b) return;
+    if (closed()) { b.hidden = true; b.innerHTML = ''; return; }
+    var hasSongs = false;
+    try { hasSongs = tracks.some(function (t) { return t && /king\s*lion/i.test(t.artist || '') && (t.audioSrc || t.audioUrl || t.blobUrl); }); } catch (e) {}
+    b.innerHTML =
+      '<div class="tb-card" role="region" aria-label="In loving memory of King Lion">' +
+        '<div class="tb-bg" style="background-image:url(images/King%20Lion.jpg)"></div>' +
+        '<button type="button" class="tb-x" aria-label="Dismiss" onclick="closeKingLionTribute()"><i class="fas fa-xmark"></i></button>' +
+        '<div class="tb-body">' +
+          '<div class="tb-kicker"><i class="fas fa-dove"></i>In loving memory</div>' +
+          '<h3>King Lion</h3>' +
+          '<div class="tb-years">1995 \u2013 2026</div>' +
+          '<p>Uganda has lost another musician. Thank you for the music. Rest in peace.</p>' +
+          (hasSongs ? '<div class="tb-btns"><button type="button" class="tb-play" onclick="playKingLionTribute()"><i class="fas fa-play"></i> Play his songs</button></div>' : '') +
+        '</div>' +
+      '</div>';
+    b.hidden = false;
+  }
+  window.renderKingLionTribute = render;
+  window.addEventListener('load', function () { [400, 1600, 4100].forEach(function (ms) { setTimeout(render, ms); }); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
   if (typeof window.renderPersonalizedHome === 'function') {
     var orig = window.renderPersonalizedHome;
