@@ -1247,7 +1247,7 @@ body {
   touch-action:pan-y; -webkit-user-select:none; user-select:none; cursor:grab; outline:none;
   -webkit-tap-highlight-color:transparent;
 }
-.tvc-floor {
+.tvc-floor { display:none !important;
   position:absolute; left:50%; bottom:8px; width:min(92%, calc(var(--tvc-w) * 2.5)); height:46px;
   transform:translateX(-50%); border-radius:50%; pointer-events:none;
   background:radial-gradient(ellipse at center, rgba(47,142,255,.38), rgba(168,85,247,.12) 55%, transparent 72%);
@@ -2646,6 +2646,19 @@ body {
   #main { max-width: none; margin: 0; }
 }
 
+/* FIX: no blank strip under the app when scrolling.
+   Visually-hidden (SEO) elements are position:absolute with body as their containing
+   block, so they escaped #layout's overflow:hidden and stretched the whole document
+   (~1400px). The window itself then scrolled and exposed an empty band at the bottom.
+   Making the wrappers positioned contains them; html/body never scroll – only #main does. */
+.home-greeting, .page { position: relative; }
+@media (min-width: 769px) { html, body { overflow: hidden; } }
+
+/* Hide ALL scrollbars (page, sidebar, horizontal carousels) – scrolling/swiping still works */
+html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+html *::-webkit-scrollbar, html::-webkit-scrollbar, body::-webkit-scrollbar,
+*::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; background: transparent !important; }
+
 /* Page sections */
 .page { display: none; }
 .page.active { display: block; }
@@ -2723,6 +2736,20 @@ body {
   .scroll-row { padding: 0 16px 20px; }
   .section-head { padding: 20px 16px 12px; }
 }
+
+/* Continue Listening card: cover art on top, bold title, muted "Song • Artist" line */
+.cl-card { flex: 0 0 auto; width: 150px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.cl-art { position: relative; width: 150px; height: 150px; border-radius: 10px; overflow: hidden; background: var(--card, #1a1a1a); box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .2s; }
+.cl-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cl-play { position: absolute; right: 8px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent, #1db954); color: #fff; font-size: 13px; padding-left: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.cl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.28); }
+.cl-bar i { display: block; height: 100%; background: var(--accent-light, var(--accent, #1db954)); }
+.cl-title { margin-top: 10px; font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--text, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-sub { margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--muted, #a7a7a7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-card:active .cl-art { transform: scale(.97); }
+.cl-card:focus-visible .cl-art { box-shadow: 0 0 0 2px var(--accent-light, var(--accent)); }
+@media (hover: hover) { .cl-card:hover .cl-art { transform: translateY(-3px); } }
+@media (max-width: 380px) { .cl-card, .cl-art { width: 136px; } .cl-art { height: 136px; } }
 
 /* Track card */
 .track-card {
@@ -7313,6 +7340,58 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 </style>
 
 <div class="yl-cine" aria-hidden="true"><div class="yl-beams"></div><div class="yl-floor"><div class="yl-grid"></div></div><div class="yl-flow"><div class="yl-card" style="--x:-36vw;--y:-20vh;--ry:28deg;--d:0"><img src="images/Fik_Fameica.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Fik Fameica</span></div><div class="yl-card" style="--x:30vw;--y:12vh;--ry:-28deg;--d:1"><img src="images/Vinka.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Vinka</span></div><div class="yl-card" style="--x:-26vw;--y:18vh;--ry:28deg;--d:2"><img src="images/Spice_Diana.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Spice Diana</span></div><div class="yl-card" style="--x:38vw;--y:-22vh;--ry:-28deg;--d:3"><img src="images/Rema_Namakula.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Rema</span></div><div class="yl-card" style="--x:-40vw;--y:4vh;--ry:28deg;--d:4"><img src="images/Joshua_Baraka.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Joshua Baraka</span></div><div class="yl-card" style="--x:26vw;--y:-12vh;--ry:-28deg;--d:5"><img src="images/Sheebah.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Sheebah</span></div><div class="yl-card" style="--x:-31vw;--y:-4vh;--ry:28deg;--d:6"><img src="images/Azawi.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Azawi</span></div><div class="yl-card" style="--x:34vw;--y:22vh;--ry:-28deg;--d:7"><img src="images/pallaso.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Pallaso</span></div><div class="yl-card" style="--x:-24vw;--y:-26vh;--ry:28deg;--d:8"><img src="images/bobi_wine.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Bobi Wine</span></div><div class="yl-card" style="--x:41vw;--y:14vh;--ry:-28deg;--d:9"><img src="images/Kapeke.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Kapeke</span></div><div class="yl-card" style="--x:-28vw;--y:-14vh;--ry:28deg;--d:10"><img src="images/Vyroota.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Vyroota</span></div><div class="yl-card" style="--x:35vw;--y:6vh;--ry:-28deg;--d:11"><img src="images/Pawaboy.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Pawaboy</span></div></div><div class="yl-vig"></div><div class="yl-eq"><u style="--k:0"></u><u style="--k:1"></u><u style="--k:2"></u><u style="--k:3"></u><u style="--k:4"></u><u style="--k:5"></u><u style="--k:6"></u><u style="--k:7"></u><u style="--k:8"></u><u style="--k:9"></u><u style="--k:10"></u><u style="--k:11"></u><u style="--k:12"></u><u style="--k:13"></u><u style="--k:14"></u><u style="--k:15"></u><u style="--k:16"></u><u style="--k:17"></u><u style="--k:18"></u><u style="--k:19"></u><u style="--k:20"></u><u style="--k:21"></u><u style="--k:22"></u><u style="--k:23"></u><u style="--k:24"></u><u style="--k:25"></u></div><div class="yl-bar t"></div><div class="yl-bar b"></div></div>
+<script>
+/* LOADER COVERS: loading-screen cards use cover art of Trending + New Releases songs (from the database).
+   - Home saves up to 12 covers in localStorage each time those two rows are built.
+   - The next time the app opens, the loader shows those covers. First visit (nothing saved) keeps the static artist images. */
+(function () {
+  var KEY = 'yaps_loader_covers';
+
+  /* 1) FILL THE LOADER CARDS (runs before first paint of the loader) */
+  try {
+    var list = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(list) && list.length) {
+      var cards = document.querySelectorAll('#yapsLoader .yl-card');
+      for (var i = 0; i < cards.length && i < list.length; i++) {
+        var img = cards[i].querySelector('img'), sp = cards[i].querySelector('span');
+        if (!img || !list[i] || !/^https?:\/\//i.test(list[i].img)) continue;
+        img.classList.remove('on');                       // fades in again via its existing onload
+        img.src = list[i].img;                            // existing onerror removes the card if the cover fails
+        if (sp) sp.textContent = list[i].title || '';
+      }
+    }
+  } catch (e) {}
+
+  /* 2) SAVE COVERS FOR NEXT TIME (Trending row + New Releases row, rebuilt whenever songs load) */
+  var timer = null;
+  function pick(rowId) {
+    var out = [], imgs = document.querySelectorAll('#' + rowId + ' .tc-art img');
+    for (var i = 0; i < imgs.length; i++) {
+      var u = imgs[i].getAttribute('src') || '';
+      if (/^https?:\/\//i.test(u)) out.push({ img: u, title: (imgs[i].getAttribute('alt') || '').slice(0, 40) });
+    }
+    return out;
+  }
+  function save() {
+    try {
+      var tr = pick('trending-row'), nr = pick('new-releases-home-row'), out = [], seen = {};
+      function add(x) { if (x && !seen[x.img] && out.length < 12) { seen[x.img] = 1; out.push(x); } }
+      for (var i = 0; i < Math.max(tr.length, nr.length); i++) { add(nr[i]); add(tr[i]); }   // new release, trending, new release, ...
+      if (out.length) localStorage.setItem(KEY, JSON.stringify(out));
+    } catch (e) {}
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(save, 800); }
+  function init() {
+    ['trending-row', 'new-releases-home-row'].forEach(function (id) {
+      var row = document.getElementById(id);
+      if (row) new MutationObserver(later).observe(row, { childList: true, subtree: true });
+    });
+    later();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('load', later);
+})();
+</script>
 <div class="yl-stage" aria-hidden="true">
   <img class="yl-layer yl-halo" alt="" decoding="sync" src="data:image/webp;base64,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">
   <img class="yl-layer yl-base" alt="" decoding="sync" src="data:image/webp;base64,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">
@@ -7671,7 +7750,6 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 <!-- TOPBAR (studio-style header) -->
 <nav id="topbar">
   <div class="earth-wrap" aria-hidden="true"><div class="earth"></div></div>
-  <button id="hamburgerBtn" onclick="toggleSidebar()" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">MENU</button>
   <div class="topbar-logo" onclick="navigate('home');_logoTap()" role="link" aria-label="YAPSMusic home" title="YAPSMusic, tap 5× for owner access">
     <span class="logo">YAPS<small>MUSIC</small></span>
   </div>
@@ -7792,192 +7870,13 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
     </div>
 
     <div id="sidebarScroll">
-      <!-- Account -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="8" r="4"/><path class="f" d="M4 20.5c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg> <span data-i18n="lbl_account">Account</span></div>
-        <div class="sidebar-item" id="nav-profile" onclick="navigate('profile')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="5" y="3" width="14" height="18" rx="2.5"/><circle class="f" cx="12" cy="10" r="2.5"/><path class="f" d="M8 17.5c0-2 1.8-3.2 4-3.2s4 1.2 4 3.2z"/></svg> <span data-i18n="nav_myprofile">My Profile</span>
-        </div>
-        <div class="sidebar-item" onclick="openEditProfileModal(); closeSidebar();">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="10" cy="8" r="3.6"/><path class="f" d="M3 20.5c0-3.8 3-6 7-6 .7 0 1.4.1 2 .2L9.5 18l-.6 2.5z"/><path class="f" d="M12.5 19.5l.5-2.4 5.6-5.6 1.9 1.9-5.6 5.6z"/><path class="f" d="M19.6 10.5l1.1-1.1a.9.9 0 0 1 1.3 0l.6.6a.9.9 0 0 1 0 1.3l-1.1 1.1z"/></svg> <span data-i18n="nav_editprofile">Edit Profile</span>
-        </div>
-        <div class="sidebar-item" onclick="openSubscriptionModal(); closeSidebar();">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg> <span data-i18n="nav_subscription">Subscription</span> <span class="badge" id="subNavBadge" style="margin-left:auto;" data-i18n="badge_free">Free</span>
-        </div>
-      </div>
-
-      <!-- Music -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M9 3v10.6a3.5 3.5 0 1 0 2 3.2V7.4l8-1.6v6.8a3.5 3.5 0 1 0 2 3.2V3z"/></svg> <span data-i18n="lbl_music">Music</span></div>
-        <div class="sidebar-item" id="nav-home" onclick="navigate('home')">
-          <svg class="sb-home-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.5 11h2.4v9h5.4v-6h3.4v6h5.4v-9h2.4z"/></svg> <span data-i18n="nav_home">Home</span>
-        </div>
-        <div class="sidebar-item" id="nav-sa-trending" onclick="sapOpen('trending')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.2 1.5 1 2.2 1.8 2.5C10.5 7 11 4.5 12 2z"/></svg> <span data-i18n="nav_trending">Trending Songs</span>
-        </div>
-        <div class="sidebar-item" id="nav-new-releases" onclick="nrpOpen()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></svg> <span data-i18n="nav_newreleases">New Releases</span>
-        </div>
-        <div class="sidebar-item" id="nav-charts" onclick="navigate('charts')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="4" y="12" width="4" height="8" rx="1"/><rect class="f" x="10" y="5" width="4" height="15" rx="1"/><rect class="f" x="16" y="9" width="4" height="11" rx="1"/></svg> <span data-i18n="nav_topcharts">Top Charts</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('library')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9"/><circle class="f" cx="12" cy="12" r="2.6"/></svg> <span data-i18n="nav_albums">Albums</span>
-        </div>
-        <div class="sidebar-item" id="nav-artists" onclick="navigate('artists')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.5"/><path class="f" d="M2.5 20c0-3.5 2.8-5.5 6.5-5.5s6.5 2 6.5 5.5z"/><circle class="f" cx="17" cy="9" r="2.8"/><path class="f" d="M16.5 14.6c3 .1 5 1.9 5 5h-4.2c0-2-.4-3.6-.8-5z"/></svg> <span data-i18n="nav_artists">Artists</span>
-        </div>
-        <div class="sidebar-item" id="nav-djs" onclick="djxOpenPage('djs')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect class="f" x="3" y="13" width="4.5" height="7" rx="1.6"/><rect class="f" x="16.5" y="13" width="4.5" height="7" rx="1.6"/></svg> <span>Ugandan DJs / Promoters</span>
-        </div>
-        <div class="sidebar-item" id="nav-search" onclick="navigate('search')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="3" width="8" height="8" rx="1.8"/><rect class="f" x="13" y="3" width="8" height="8" rx="1.8"/><rect class="f" x="3" y="13" width="8" height="8" rx="1.8"/><rect class="f" x="13" y="13" width="8" height="8" rx="1.8"/></svg> <span data-i18n="nav_genres">Genres</span>
-        </div>
-        <div class="sidebar-item" id="nav-podcasts" onclick="navigate('podcasts')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="12" cy="10.5" r="2.4"/><path class="s" d="M7.3 16a6.5 6.5 0 1 1 9.4 0"/><rect class="f" x="11" y="14" width="2" height="7" rx="1"/></svg> <span data-i18n="nav_podcasts">Podcasts</span>
-        </div>
-        <div class="sidebar-item" id="nav-video" onclick="navigate('video')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="6" width="13" height="12" rx="2.5"/><path class="f" d="M17.5 10.5l4-2.5v8l-4-2.5z"/></svg> <span data-i18n="nav_videos">Videos</span>
-        </div>
-      </div>
-
-      <!-- My Library -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 5a2 2 0 0 1 2-2h12v15H7a1 1 0 0 0 0 2h11v1H6a2 2 0 0 1-2-2z"/></svg> <span data-i18n="lbl_library">My Library</span></div>
-        <div class="sidebar-item" id="nav-library" onclick="navigate('library')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 21s-8.5-5.3-8.5-11A4.8 4.8 0 0 1 12 7.2 4.8 4.8 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></svg> <span data-i18n="nav_likedsongs">Liked Songs</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('library')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="5" width="3" height="3" rx="1"/><rect class="f" x="8" y="5" width="13" height="3" rx="1"/><rect class="f" x="3" y="10.5" width="3" height="3" rx="1"/><rect class="f" x="8" y="10.5" width="13" height="3" rx="1"/><rect class="f" x="3" y="16" width="3" height="3" rx="1"/><rect class="f" x="8" y="16" width="13" height="3" rx="1"/></svg> <span data-i18n="nav_playlists">Playlists</span>
-        </div>
-        <div class="sidebar-item" onclick="_p2pGoToDownloads()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 3h4v8h3.5L12 17 6.5 11H10z"/><rect class="f" x="4" y="19" width="16" height="2.5" rx="1"/></svg> <span data-i18n="nav_downloads">Downloads</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('library')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4.2 12a8 8 0 1 0 2.4-5.7"/><path class="f" d="M3 3.6v5.2h5.2z"/><path class="s" d="M12 7.8V12l3 1.8"/></svg> <span data-i18n="nav_recentlyplayed">Recently Played</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('library')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9"/><path class="s" d="M12 7v5l3.5 2"/></svg> <span data-i18n="nav_history">History</span>
-        </div>
-        <div class="sidebar-item" onclick="toggleQueue(); closeSidebar();">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="5" width="18" height="3" rx="1.5"/><rect class="f" x="3" y="10.5" width="18" height="3" rx="1.5"/><rect class="f" x="3" y="16" width="9" height="3" rx="1.5"/><path class="f" d="M15 15.5v6l5-3z"/></svg> <span data-i18n="nav_queue">Queue</span>
-        </div>
-        <div class="sidebar-item" id="nav-device" onclick="navigate('device')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="6.5" y="2.5" width="11" height="19" rx="2.5"/><rect class="f" x="10" y="17.5" width="4" height="1.8" rx="0.9"/></svg> <span>On This Device</span>
-        </div>
-      </div>
-
-      <!-- Creator Hub -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="9" y="3" width="6" height="11" rx="3"/><path class="s" d="M5.5 11a6.5 6.5 0 0 0 13 0"/><rect class="f" x="11" y="17.5" width="2" height="3.5" rx="0"/><rect class="f" x="8" y="20" width="8" height="1.8" rx="0.9"/></svg> <span data-i18n="lbl_creator">Creator Hub</span></div>
-        <div class="sidebar-item" id="nav-yaps-ai" onclick="location.href='yaps-ai.html'">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 3c.7 4.6 2.3 7.3 6 8.5-3.7 1.2-5.3 3.9-6 8.5-.7-4.6-2.3-7.3-6-8.5 3.7-1.2 5.3-3.9 6-8.5z"/><path class="f" d="M18 14c.4 2.3 1.2 3.5 3 4.1-1.8.6-2.6 1.8-3 4.1-.4-2.3-1.2-3.5-3-4.1 1.8-.6 2.6-1.8 3-4.1z"/></svg> <span>YAPS AI</span>
-        </div>
-        <div class="sidebar-item" id="nav-dj-studio" onclick="openStudio()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect class="f" x="3" y="14" width="4.5" height="7" rx="1.8"/><rect class="f" x="16.5" y="14" width="4.5" height="7" rx="1.8"/></svg> <span>DJ Studio</span>
-        </div>
-        <div class="sidebar-item" id="nav-producer" onclick="openProducer()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M6 4v16M12 4v16M18 4v16"/><circle class="f" cx="6" cy="9" r="2"/><circle class="f" cx="12" cy="15" r="2"/><circle class="f" cx="18" cy="8" r="2"/></svg> <span>Music Producer</span>
-        </div>
-        <div class="sidebar-item" id="nav-song-lab" onclick="navigate('song-lab')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 3c.7 4.6 2.3 7.3 6 8.5-3.7 1.2-5.3 3.9-6 8.5-.7-4.6-2.3-7.3-6-8.5 3.7-1.2 5.3-3.9 6-8.5z"/></svg> <span>Create with YAPS AI</span>
-        </div>
-        <div class="sidebar-item" id="nav-song-creator" onclick="openSongCreator()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M9 17.5V6l10-2v11.5"/><circle class="f" cx="6.8" cy="17.5" r="2.6"/><circle class="f" cx="16.8" cy="15.5" r="2.6"/></svg> <span>AI Song Creator</span>
-        </div>
-        <div class="sidebar-item" id="nav-upload" onclick="navigate('upload')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M10 17v-6H6.5L12 5l5.5 6H14v6z"/><rect class="f" x="4" y="19" width="16" height="2.5" rx="1"/></svg> <span data-i18n="nav_uploadsong">Upload Song</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('upload')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 6a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> <span data-i18n="nav_myuploads">My Uploads</span>
-        </div>
-        <div class="sidebar-item" id="nav-dashboard" onclick="navigate('dashboard')" style="display:none;">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M3.5 18l5.5-6 4 3.5 7-8.5"/><circle class="f" cx="20" cy="7" r="1.6"/></svg> <span data-i18n="nav_analytics">Analytics</span> <span class="badge" style="background:var(--accent);margin-left:auto;" data-i18n="badge_owner">Owner</span>
-        </div>
-        <div class="sidebar-item" id="nav-earnings" onclick="navigate('earnings')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="10" cy="9" r="6.5"/><circle class="s" cx="15.5" cy="15.5" r="5.5"/></svg> <span data-i18n="nav_earnings">Earnings</span>
-        </div>
-      </div>
-
-      <!-- Community -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.5"/><path class="f" d="M2.5 20c0-3.5 2.8-5.5 6.5-5.5s6.5 2 6.5 5.5z"/><circle class="f" cx="17" cy="9" r="2.8"/><path class="f" d="M16.5 14.6c3 .1 5 1.9 5 5h-4.2c0-2-.4-3.6-.8-5z"/></svg> <span data-i18n="lbl_community">Community</span></div>
-        <div class="sidebar-item" onclick="navigate('profile')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.8"/><path class="f" d="M2.5 20.5c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6z"/><rect class="f" x="18" y="8" width="2" height="7" rx="1"/><rect class="f" x="15.5" y="10.5" width="7" height="2" rx="1"/></svg> <span data-i18n="nav_following">Following</span>
-        </div>
-        <div class="sidebar-item" onclick="navigate('profile')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.5"/><path class="f" d="M2.5 20c0-3.5 2.8-5.5 6.5-5.5s6.5 2 6.5 5.5z"/><circle class="f" cx="17" cy="9" r="2.8"/><path class="f" d="M16.5 14.6c3 .1 5 1.9 5 5h-4.2c0-2-.4-3.6-.8-5z"/></svg> <span data-i18n="nav_followers">Followers</span>
-        </div>
-        <div class="sidebar-item" id="nav-connect" onclick="navigate('connect')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="8" cy="8" r="3.2"/><circle class="f" cx="16.5" cy="9" r="2.6"/><path class="f" d="M2 19c0-3.3 2.7-5.2 6-5.2s6 1.9 6 5.2z"/><path class="f" d="M15 14.2c3.2-.2 7 .9 7 4.8h-5.2c0-1.9-.7-3.4-1.8-4.8z"/></svg> <span>YAPS Connect</span> <span class="badge" style="display:none;">0</span>
-        </div>
-        <div class="sidebar-item" id="nav-community" onclick="openCommunity()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg> <span>Listeners Hub</span>
-        </div>
-        <div class="sidebar-item" id="nav-friend-activity" onclick="closeSidebar();toggleActivityPanel()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.4"/><path class="f" d="M2.5 19.5c0-3.6 3-5.8 6.5-5.8s6.5 2.2 6.5 5.8z"/><path class="s" d="M17.5 9.5a4 4 0 0 1 0 5M20 7a7.5 7.5 0 0 1 0 10"/></svg> <span>Friend Activity</span>
-        </div>
-        <div class="sidebar-item" id="nav-messages" onclick="navigate('messages')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle class="f" cx="8" cy="10.5" r="1.3"/><circle class="f" cx="12" cy="10.5" r="1.3"/><circle class="f" cx="16" cy="10.5" r="1.3"/></svg> <span data-i18n="nav_messages">Messages</span> <span class="badge" id="navMsgBadge" style="display:none;">0</span>
-        </div>
-        <div class="sidebar-item" id="nav-notifications" onclick="navigate('notifications')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5a6 6 0 0 0-6 6v4.2L4 16v1.5h16V16l-2-3.3V8.5a6 6 0 0 0-6-6z"/><path class="f" d="M9.5 19a2.5 2.5 0 0 0 5 0z"/></svg> <span data-i18n="nav_notifications">Notifications</span> <span class="badge" style="display:none;">0</span>
-        </div>
-        <div class="sidebar-item" id="nav-events" onclick="navigate('events')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="s" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><rect class="f" x="3.5" y="5" width="17" height="4.5" rx="0"/><rect class="f" x="7" y="2.5" width="2" height="4.5" rx="1"/><rect class="f" x="15" y="2.5" width="2" height="4.5" rx="1"/><rect class="f" x="7.5" y="12.5" width="3" height="3" rx="0.6"/><rect class="f" x="13.5" y="12.5" width="3" height="3" rx="0.6"/></svg> <span data-i18n="nav_events">Events</span>
-        </div>
-      </div>
-
-      <!-- Settings -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="3"/><path class="s" d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z"/></svg> <span data-i18n="lbl_settings">Settings</span></div>
-        <div class="sidebar-item" onclick="openSettings('appearance',{k:'mode'})">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9"/><path class="f" d="M12 3a9 9 0 0 1 0 18z"/></svg> <span data-i18n="nav_darkmode">Dark / Light Mode</span>
-        </div>
-        <div class="sidebar-item" onclick="openSettings('playback',{l:'Audio Quality'})">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3" y="6" width="18" height="2" rx="1"/><rect class="f" x="3" y="11" width="18" height="2" rx="1"/><rect class="f" x="3" y="16" width="18" height="2" rx="1"/><circle class="f" cx="8" cy="7" r="2.6"/><circle class="f" cx="16" cy="12" r="2.6"/><circle class="f" cx="10" cy="17" r="2.6"/></svg> <span data-i18n="nav_audioquality">Audio Quality</span>
-        </div>
-        <div class="sidebar-item" onclick="openSettings('downloads',{k:'offline'})">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M2.5 9a14 14 0 0 1 19 0"/><path class="s" d="M5.7 12.5a9.5 9.5 0 0 1 12.6 0"/><path class="s" d="M9 16a5 5 0 0 1 6 0"/><circle class="f" cx="12" cy="19.5" r="1.6"/></svg> <span data-i18n="nav_offlinemode">Offline Mode</span>
-        </div>
-        <div class="sidebar-item" onclick="openSettings('data',{k:'dataSaver'})">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3z"/><path class="f" d="M4 9.5c0 1.7 3.6 3 8 3s8-1.3 8-3V13c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/><path class="f" d="M4 16c0 1.7 3.6 3 8 3s8-1.3 8-3v2.5c0 1.7-3.6 3-8 3s-8-1.3-8-3z"/></svg> <span data-i18n="nav_datasaver">Data Saver</span>
-        </div>
-        <div class="sidebar-item" onclick="openModal('language')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9"/><ellipse class="s" cx="12" cy="12" rx="4" ry="9"/><rect class="f" x="3.5" y="8.2" width="17" height="1.6" rx="0.8"/><rect class="f" x="3.5" y="14.2" width="17" height="1.6" rx="0.8"/></svg> <span data-i18n="nav_language">Language</span>
-        </div>
-        <div class="sidebar-item" onclick="openLegal('privacypolicy')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 2.5l8 3v6c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-6z"/></svg> <span data-i18n="nav_privacy">Privacy &amp; Security</span>
-        </div>
-      </div>
-
-      <!-- Support -->
-      <div class="sidebar-section">
-        <div class="sidebar-label"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9"/><circle class="s" cx="12" cy="12" r="3.8"/><path class="s" d="M5.6 5.6l3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></svg> <span data-i18n="lbl_support">Support</span></div>
-        <div class="sidebar-item" onclick="openHelpCenter()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9.5"/><path class="s" d="M9.5 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.1 1-1.1 2"/><circle class="f" cx="12" cy="17" r="1.2"/></svg> <span data-i18n="nav_helpcenter">Help Center</span>
-        </div>
-        <div class="sidebar-item" onclick="openFeedback('bug')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><ellipse class="f" cx="12" cy="13.5" rx="4.5" ry="6.5"/><circle class="f" cx="12" cy="6" r="2.6"/><path class="s" d="M3.5 9.5l3.7 2.2M20.5 9.5l-3.7 2.2M3 14.5l4-.5M21 14.5l-4-.5M4 19.5l3.5-2M20 19.5l-3.5-2"/></svg> <span data-i18n="nav_report">Report a Problem</span>
-        </div>
-        <div class="sidebar-item" onclick="openFeedback('feedback')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg> <span data-i18n="nav_feedback">Send Feedback</span>
-        </div>
-        <div class="sidebar-item" id="feedbackInboxLink" style="display:none;color:var(--accent);" onclick="openFeedbackInbox()">
-          <i class="fas fa-inbox" style="width:22px;text-align:center;"></i> <span>Feedback inbox</span>
-        </div>
-        <div class="sidebar-item" onclick="openModal('about')">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="9.5"/><rect class="f" x="11" y="10.5" width="2" height="6.5" rx="1"/><circle class="f" cx="12" cy="7.4" r="1.3"/></svg> <span data-i18n="nav_about">About YAPSMusic</span>
-        </div>
-        <div class="sidebar-item" onclick="_sidebarShareApp()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="18" cy="5" r="3"/><circle class="f" cx="6" cy="12" r="3"/><circle class="f" cx="18" cy="19" r="3"/><path class="s" d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg> <span data-i18n="nav_share">Share App</span>
-        </div>
-        <div class="sidebar-item" onclick="openRateAppModal()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/><path class="f" d="M12 2.8v14.6l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></svg> <span data-i18n="nav_rate">Rate App</span>
-        </div>
-        <div class="sidebar-item" onclick="_sidebarShareApp()">
-          <svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3.8"/><path class="f" d="M2.5 20.5c0-3.8 2.8-6 6.5-6s6.5 2.2 6.5 6z"/><rect class="f" x="18" y="8" width="2" height="7" rx="1"/><rect class="f" x="15.5" y="10.5" width="7" height="2" rx="1"/></svg> <span data-i18n="nav_invite">Invite Friends</span>
-        </div>
+      <!-- MAIN NAV: 5 main features (extras live in Settings → More features) -->
+      <div class="sidebar-section sbn">
+        <div class="sbn-group sbn-solo" data-g="home" data-pages="home"><div class="sbn-head" onclick="navigate('home')"><i class="fas fa-home sbn-ico"></i><span>Home</span></div></div>
+        <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')">Trending Songs</div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()">New Releases</div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')">Top Charts</div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')">Artists</div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')">Videos</div><div class="sbn-sub" data-pages="search" onclick="navigate('search')">Search</div></div></div>
+        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="" onclick="location.href='yaps-ai.html'">YAPS AI</div><div class="sbn-sub" data-pages="" onclick="openStudio()">DJ Studio</div><div class="sbn-sub" data-pages="" onclick="openSongCreator()">Song Creator</div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')">Upload Music</div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')">Earnings</div></div></div>
+        <div class="sbn-group" data-g="mymusic" data-pages="library device"><div class="sbn-head" onclick="sbnToggle('mymusic')"><i class="fas fa-headphones sbn-ico"></i><span>My Music</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="library" onclick="navigate('library')">Library &amp; Playlists</div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()">Downloads</div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();">Queue</div><div class="sbn-sub" data-pages="device" onclick="navigate('device')">On This Device</div></div></div>
+        <div class="sbn-group" data-g="profile" data-pages="profile"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')">My Profile</div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();">Edit Profile</div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();">Subscription</div></div></div>
       </div>
 
       <div class="sidebar-section">
@@ -8000,15 +7899,85 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
       </div>
     </div>
 
-    <!-- kept for legacy JS hooks that update .sidebar-user-info -->
-    <div class="sidebar-user" onclick="navigate('profile')">
-      <div class="sidebar-user-art">YD</div>
-      <div class="sidebar-user-info">
-        <div class="u-name"><span class="dev-brand-font">YAPS DEVELOPER</span></div>
-        <div class="u-sub" id="sidebarLegacyPlan">Free plan · 142 followers</div>
-      </div>
-    </div>
   </aside>
+
+<style id="sbnStyle">
+/* MENU button removed everywhere */
+html #hamburgerBtn,html body #hamburgerBtn{display:none!important}
+.sbn { padding:6px 0; }
+.sbn-group { margin:2px 8px; border-radius:12px; }
+.sbn-head { display:flex; align-items:center; gap:12px; padding:12px 12px; cursor:pointer; color:var(--text); font-size:15px; font-weight:700; border-radius:12px; transition:background .15s; -webkit-tap-highlight-color:transparent; }
+.sbn-head:hover { background:rgba(255,255,255,.06); }
+.sbn-ico { width:22px; text-align:center; font-size:17px; color:var(--accent-lighter, var(--accent)); }
+.sbn-car { margin-left:auto; font-size:11px; color:var(--muted); transition:transform .2s; }
+.sbn-group.open .sbn-car { transform:rotate(180deg); }
+.sbn-group.open > .sbn-head { background:rgba(255,255,255,.05); }
+.sbn-kids { display:none; padding:2px 0 8px 46px; }
+.sbn-group.open .sbn-kids { display:block; }
+.sbn-sub { padding:9px 12px; font-size:13.5px; font-weight:500; color:var(--muted); cursor:pointer; border-radius:9px; position:relative; }
+.sbn-sub:hover { color:var(--text); background:rgba(255,255,255,.05); }
+.sbn-sub.active { color:#fff; background:rgba(47,142,255,.18); }
+.sbn-group.here > .sbn-head { color:#fff; }
+.sbn-group.here > .sbn-head .sbn-ico { color:var(--green, var(--accent)); }
+.sbn-solo.here > .sbn-head { background:rgba(47,142,255,.18); }
+
+/* ── BIG SCREENS (pinned full-width sidebar): every group is always open, with its items listed right under it ── */
+@media (min-width:1024px) and (min-height:521px){
+  .sbn { padding:4px 0 8px; }
+  .sbn-group { margin:0 8px; padding:6px 0 4px; border-radius:0; }
+  .sbn-group + .sbn-group { border-top:1px solid rgba(150,150,160,.18); }
+  .sbn-head { padding:8px 12px; font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--text); cursor:default; }
+  .sbn-head:hover, .sbn-group.open > .sbn-head { background:transparent; }
+  .sbn-solo > .sbn-head { cursor:pointer; }
+  .sbn-solo > .sbn-head:hover { background:rgba(255,255,255,.06); }
+  .sbn-car { display:none; }
+  .sbn-kids, .sbn-group .sbn-kids { display:block; padding:0 0 4px 22px; margin-left:22px; border-left:1px solid rgba(150,150,160,.22); }
+  .sbn-sub { padding:7px 12px; font-size:13.5px; }
+  .sbn-group.here > .sbn-head { color:var(--text); }
+  .sbn-group.here > .sbn-head .sbn-ico { color:var(--green, var(--accent)); }
+}
+/* ── Slim icon rail (900–1023px): icons only, tap = open that group's first page ── */
+@media (min-width:900px) and (max-width:1023px) and (min-height:521px){
+  .sbn-group { margin:2px 6px; }
+  .sbn-head { justify-content:center; padding:13px 0; }
+  .sbn-head span, .sbn-car, .sbn-kids, .sbn-group.open .sbn-kids { display:none !important; }
+  .sbn-ico { font-size:19px; width:auto; }
+}
+</style>
+<script>
+function sbnToggle(k){
+  /* big screens: groups are always open, nothing to toggle */
+  if(window.matchMedia('(min-width:1024px) and (min-height:521px)').matches) return;
+  /* icon rail: no room for sub-items, so jump to the group's first page */
+  if(window.matchMedia('(min-width:900px) and (max-width:1023px) and (min-height:521px)').matches){
+    var gr=document.querySelector('.sbn-group[data-g="'+k+'"] .sbn-sub'); if(gr) gr.click(); return;
+  }
+  document.querySelectorAll('.sbn-group').forEach(function(g){
+    if(g.dataset.g===k) g.classList.toggle('open'); else g.classList.remove('open');
+  });
+}
+function sbnMark(page){
+  try{
+    document.querySelectorAll('.sbn-group').forEach(function(g){
+      var here=(g.dataset.pages||'').split(' ').indexOf(page)>-1;
+      g.classList.toggle('here',here);
+      if(here && !g.classList.contains('sbn-solo')) g.classList.add('open');
+    });
+    document.querySelectorAll('.sbn-sub').forEach(function(el){
+      el.classList.toggle('active',(el.dataset.pages||'').split(' ').indexOf(page)>-1);
+    });
+  }catch(e){}
+}
+(function(){
+  var _nav=window.navigate;
+  if(typeof _nav==='function'){
+    window.navigate=function(page){var r=_nav.apply(this,arguments);sbnMark(page);return r;};
+    try{navigate=window.navigate;}catch(e){}
+  }
+  sbnMark('home');
+})();
+</script>
+
 
   <!-- MAIN CONTENT -->
   <main id="main">
@@ -8061,6 +8030,32 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
           </div>
         </div>
       </div>
+      <script>
+      /* HERO IMAGES: light mode → images/hero-N.png, dark mode → images/hero-N.jpg */
+      (function () {
+        var root = document.documentElement;
+
+        function swapHeroImages() {
+          var ext = root.getAttribute('data-mode') === 'light' ? 'png' : 'jpg';
+          document.querySelectorAll('#heroSlides .hero-slide-img').forEach(function (img) {
+            var cur  = img.getAttribute('src') || '';
+            var base = cur.replace(/\.(jpg|png)(\?.*)?$/i, '');
+            if (!/images\/hero-\d+$/.test(base)) return;   // only touch hero-1..hero-N
+            var want = base + '.' + ext;
+            if (cur === want) return;
+            img.onerror = function () {                     // if a .png is missing, fall back to the .jpg
+              img.onerror = null;
+              img.src = base + '.jpg';
+            };
+            img.src = want;
+          });
+        }
+
+        swapHeroImages();                                   // run once now (correct image on load)
+        new MutationObserver(swapHeroImages)                // re-run whenever light/dark changes
+          .observe(root, { attributes: true, attributeFilter: ['data-mode'] });
+      })();
+      </script>
       <!-- Dots -->
       <div class="hero-dots" id="heroDots">
         <div class="hero-dot active" onclick="goHeroSlide(0)"></div>
@@ -8248,7 +8243,6 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
     </div>
     <div class="tvc-wrap" id="tvcWrap">
       <div class="tvc-stage" id="tvcStage" tabindex="0" role="region" aria-label="Trending videos carousel">
-        <div class="tvc-floor"></div>
         <div class="tvc-track" id="tvcTrack"></div>
         <button type="button" class="tvc-nav tvc-prev" onclick="tvcPrev()" aria-label="Previous video"><i class="fas fa-chevron-left"></i></button>
         <button type="button" class="tvc-nav tvc-next" onclick="tvcNext()" aria-label="Next video"><i class="fas fa-chevron-right"></i></button>
@@ -8908,7 +8902,7 @@ a.djx-row{color:inherit;text-decoration:none}
             <div class="msg-chat-action-btn" onclick="yapsChatMenu()" title="Report or block" aria-label="Report or block"><i class="fas fa-ellipsis-vertical"></i></div>
           </div>
         </div>
-        <div class="chat-off" role="status"><i class="fas fa-wifi" aria-hidden="true"></i><span>You're offline. Messages may not send until you're back online.</span><button type="button" onclick="window.openOfflineOptions&amp;&amp;openOfflineOptions()">Options</button></div>
+        <div class="chat-off" role="status"><i class="fas fa-wifi" aria-hidden="true"></i><span>You're offline. Showing your saved messages. New ones send when you're back online.</span><button type="button" onclick="window.openOfflineOptions&amp;&amp;openOfflineOptions()">Options</button></div>
         <div class="msg-chat-body" id="chatBody"></div>
 
         <!-- Attach menu: Photo / Video / Song -->
@@ -13059,17 +13053,16 @@ function _renderContinueListening() {
   if (!t || finished || !_yS('continuePlay', true)) { head.style.display = 'none'; row.innerHTML = ''; return; }
   head.style.display = '';
   const pct = Math.max(2, Math.round((lp.time / lp.duration) * 100));
+  const esc = x => (typeof _escHtml === 'function' ? _escHtml(x) : String(x == null ? '' : x));
   row.innerHTML = `
-    <div class="track-card" onclick="resumeContinueListening()">
-      <div class="tc-art">
-        <img src="${t.img}" alt="${t.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
-        <div class="tc-play"><i class="fas fa-play"></i></div>
+    <div class="cl-card" role="button" tabindex="0" onclick="resumeContinueListening()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeContinueListening()}" aria-label="Continue listening: ${esc(t.title)} by ${esc(t.artist)}">
+      <div class="cl-art">
+        <img src="${esc(t.img)}" alt="" loading="lazy" decoding="async">
+        <span class="cl-play"><i class="fas fa-play"></i></span>
+        <span class="cl-bar"><i style="width:${pct}%"></i></span>
       </div>
-      <div class="tc-title">${t.title}</div>
-      <div class="tc-artist">${t.artist}</div>
-      <div style="height:3px;background:var(--border);border-radius:2px;margin-top:6px;overflow:hidden;">
-        <div style="height:100%;width:${pct}%;background:var(--accent);"></div>
-      </div>
+      <div class="cl-title">${esc(t.title)}</div>
+      <div class="cl-sub">Song • ${esc(t.artist)}</div>
     </div>`;
 }
 
@@ -17954,6 +17947,62 @@ let _trendingVideos = _trendingVideoTrackIds.map(id => {
 }).filter(Boolean);
 function _ytThumb(id) { return `https://img.youtube.com/vi/${id}/hqdefault.jpg`; }
 
+// ── TRENDING VIDEOS: paste YouTube links here (title/artist optional) ──
+// When this list has items it REPLACES the song videos in the Trending Videos carousel.
+// Example: { url:'https://www.youtube.com/watch?v=XXXXXXXXXXX', title:'Song name', artist:'Artist' }
+window.YAPS_TRENDING_YT_LINKS = [
+];
+(function () {
+  const idOf = (u) => { const m = String(u || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null); };
+  const items = (window.YAPS_TRENDING_YT_LINKS || []).map(o => {
+    const e = typeof o === 'string' ? { url: o } : o; const id = idOf(e.url || e.youtubeId);
+    return id ? { youtubeId: id, title: e.title || '', artist: e.artist || 'YouTube Trending', views: e.views || '', _url: e.url || id } : null;
+  }).filter(Boolean);
+  if (!items.length) return;
+  _trendingVideos = items;
+  // fill in missing titles from YouTube once the page is up
+  window.addEventListener('load', () => {
+    items.filter(v => !v.title).forEach(v => {
+      fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v.youtubeId))
+        .then(r => r.json()).then(d => { if (d && d.title) { v.title = d.title; if (d.author_name) v.artist = d.author_name; if (typeof renderTrendingVideos === 'function') renderTrendingVideos(); } })
+        .catch(() => {});
+    });
+  });
+})();
+
+// ── LIVE YouTube trending music for Uganda ──
+// Put a YouTube Data API v3 key below (Google Cloud Console → enable "YouTube Data API v3",
+// restrict the key to your website's domain). Leave '' to keep the catalog videos.
+window.YAPS_YT_API_KEY = '';
+(function () {
+  const KEY = window.YAPS_YT_API_KEY;
+  if (!KEY) return;
+  const CACHE = 'yaps_yt_trending_ug', TTL = 6 * 3600 * 1000;   // refresh every 6 hours (saves API quota)
+  const clean = (t) => String(t || '').replace(/[\(\[][^\)\]]*(official|video|audio|lyric|music)[^\)\]]*[\)\]]/gi, '').replace(/\s+/g, ' ').trim();
+  const who = (c) => String(c || '').replace(/\s*-\s*Topic$/i, '').replace(/\s*(VEVO|Official)$/i, '').trim();
+  const apply = (items) => {
+    if (!items || !items.length) return;
+    _trendingVideos.length = 0; items.forEach(v => _trendingVideos.push(v));
+    if (typeof _tvcIndex !== 'undefined') _tvcIndex = 0;
+    if (typeof renderTrendingVideos === 'function') renderTrendingVideos();
+  };
+  function go() {
+    try { const c = JSON.parse(localStorage.getItem(CACHE) || 'null'); if (c && Date.now() - c.t < TTL && c.items && c.items.length) { apply(c.items); return; } } catch (e) {}
+    const url = 'https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&chart=mostPopular&regionCode=UG&videoCategoryId=10&maxResults=25&key=' + encodeURIComponent(KEY);
+    fetch(url).then(r => r.json()).then(d => {
+      if (!d || !d.items) { console.warn('YouTube trending failed', d && d.error); return; }
+      const items = d.items.map(v => ({
+        youtubeId: v.id, title: clean(v.snippet.title), artist: who(v.snippet.channelTitle),
+        views: (typeof _formatCount === 'function' ? _formatCount(+v.statistics.viewCount || 0) : v.statistics.viewCount),
+        img: (v.snippet.thumbnails.maxres || v.snippet.thumbnails.high || v.snippet.thumbnails.medium || {}).url || ''
+      }));
+      try { localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), items })); } catch (e) {}
+      apply(items);
+    }).catch(e => console.warn('YouTube trending error', e));
+  }
+  window.addEventListener('load', () => setTimeout(go, 800));
+})();
+
 // ── Live performances + official YouTube channels for the tribute rows on Discover ──
 window.YAPS_MEMORIAL_LIVE = {
   chameleone: { channel: 'https://www.youtube.com/@TeamChameleoneOfficial', live: [
@@ -20517,7 +20566,7 @@ async function renderMessages() {
   const list = document.getElementById('messages-list');
   if (!list) return;
 
-  if (!sb || !_demoUser) {
+  if (!_demoUser || (!sb && !_msgHasCache())) {
     list.innerHTML = `<div style="padding:40px 24px;text-align:center;color:var(--dim);">
       <i class="fas fa-lock" style="font-size:28px;margin-bottom:12px;display:block;opacity:0.4;"></i>
       <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Sign in to chat</div>
@@ -20695,7 +20744,7 @@ async function _pollChat() {
 }
 
 async function _loadChatMessages() {
-  if (!sb || !_currentChatId) return;
+  if ((!sb && !_msgHasCache()) || !_currentChatId) return;
   const body = document.getElementById('chatBody');
   body.innerHTML = '<div style="text-align:center;padding:20px;color:var(--dim);font-size:12px;">Loading…</div>';
 
@@ -20877,7 +20926,7 @@ async function sendChatMessage() {
   if (!body || !_currentChatId || !_demoUser || !_currentChatUser) return;
   input.value = '';
 
-  if (!sb) { showToast('Supabase not configured'); return; }
+  if (!sb && !_msgHasCache()) { showToast('Supabase not configured'); return; }
 
   const msg = {
     conversation_id: _currentChatId,
@@ -23339,8 +23388,8 @@ function renderTrendingVideos() {
 
   track.innerHTML = list.map((v, i) => {
     const t = (v.trackId != null && typeof tracks !== 'undefined') ? tracks.find(x => x.id === v.trackId) : null;
-    const thumb = v.img || (v.youtubeId ? _ytThumb(v.youtubeId) : '');
-    const fallback = v.youtubeId ? `this.onerror=null;this.src='${_ytThumb(v.youtubeId)}'` : '';
+    const thumb = v.youtubeId ? _ytThumb(v.youtubeId) : (v.img || '');
+    const fallback = (v.youtubeId && v.img) ? `this.onerror=null;this.src='${_tvcEsc(v.img)}'` : '';
     const views = _tvcFmt(v.views != null ? v.views : (t && t.plays));
     const likes = _tvcFmt(t && t.likes);
     const dur = t && t.duration ? t.duration : '';
@@ -30139,6 +30188,11 @@ const CATS=[
  sel('vibe','Mood / Vibe',[['chill','Chill'],['party','Party'],['focus','Focus'],['workout','Workout'],['gospel','Worship'],['afro','Afrobeats']]),
  ac('DJ preferences','Reset what the DJ has learned',async()=>{if(await dlg({title:'Reset DJ preferences?',msg:'The DJ will forget your liked/muted artists and genres.',ok:'Reset',danger:true})){localStorage.removeItem('yaps_ai_prefs');localStorage.removeItem('yaps_ai_muted');toast('DJ preferences reset')}}),
  tg('voice','Voice commands',(window.SpeechRecognition||window.webkitSpeechRecognition)?'Control YAPS by voice':'Not supported on this browser',{dis:!(window.SpeechRecognition||window.webkitSpeechRecognition)}),tg('djAuto','Auto DJ','Auto-mix tracks together')]},
+{id:'more',n:'More features',s:'Community, messages, podcasts, DJs',it:[
+ ac('Messages','Chat with friends',N('messages')),ac('Notifications','Your alerts',N('notifications')),ac('Events','Shows and live events',N('events')),
+ ac('Community','Fans, artists and groups',A(()=>openCommunity())),ac('Friend Activity','See what friends play',A(()=>toggleActivityPanel())),ac('Connect','Find people to follow',N('connect')),
+ ac('Podcasts','Talks and shows',N('podcasts')),ac('Ugandan DJs / Promoters','DJs and mixes',A(()=>djxOpenPage('djs'))),
+ ac('Producer','Beat and producer tools',A(()=>openProducer())),ac('Song Lab','Write and shape songs',N('song-lab'))]},
 {id:'app',n:'App',s:'Install, updates, share',it:[
  ac('Install YAPSMusic',null,async()=>{if(typeof _pwaInstallPrompt!=='undefined'&&_pwaInstallPrompt){pwaInstall();}else dlg({title:'Install YAPSMusic',msg:/iphone|ipad/i.test(navigator.userAgent)?'Tap Share, then “Add to Home Screen”.':'Use your browser menu → “Install app”. (Already installed? You are all set.)',ok:'OK',info:1})},{f:()=>matchMedia('(display-mode: standalone)').matches?'Installed':''}),
  ac('Check for Updates',null,async()=>{try{const r=await navigator.serviceWorker.getRegistration();if(!r){toast('Offline support is not active on this device');return}await r.update();await new Promise(z=>setTimeout(z,1500));if(r.waiting||r.installing){toast('Update found, tap Update on the banner');if(r.waiting&&typeof promptSwUpdate==='function'){_swUpdateDismissed=false;promptSwUpdate(r.waiting)}}else toast('You are on the latest version')}catch(e){toast('Could not check, try later')}}),
@@ -30168,8 +30222,8 @@ function render(){const b=$('ysBody'),bk=$('ysBack');flat=[];let h='';
  const q=($('ysQ')&&$('ysQ').value||'').trim().toLowerCase();
  if(view==='home'){$('ysTitle').textContent='Settings';
   const SR='<label class="ys-search"><i class="fas fa-search" aria-hidden="true"></i><input id="ysQ" type="search" placeholder="Find a setting" aria-label="Find a setting" value="'+q+'"></label>';
-   const ICO={taste:['fa-wave-square','#19e68c'],account:['fa-user','#9aa5c4'],appearance:['fa-palette','#c77dff'],playback:['fa-sliders-h','#ff9f43'],downloads:['fa-download','#2ecc71'],data:['fa-signal','#22d3ee'],notifs:['fa-bell','#ff5c6b'],lang:['fa-globe','#4da3ff'],privacy:['fa-lock','#7c83ff'],creator:['fa-microphone','#ff5fa2'],ai:['fa-magic','#ffd24d'],app:['fa-mobile-alt','#5ad1a0'],support:['fa-life-ring','#4dc3ff'],about:['fa-info-circle','#9aa5c4']};
-   const GR=[['appearance','playback','downloads','data','notifs'],['taste','lang','privacy','creator','ai'],['app','support','about']];
+   const ICO={taste:['fa-wave-square','#19e68c'],account:['fa-user','#9aa5c4'],appearance:['fa-palette','#c77dff'],playback:['fa-sliders-h','#ff9f43'],downloads:['fa-download','#2ecc71'],data:['fa-signal','#22d3ee'],notifs:['fa-bell','#ff5c6b'],lang:['fa-globe','#4da3ff'],privacy:['fa-lock','#7c83ff'],creator:['fa-microphone','#ff5fa2'],ai:['fa-magic','#ffd24d'],more:['fa-th-large','#ffb86b'],app:['fa-mobile-alt','#5ad1a0'],support:['fa-life-ring','#4dc3ff'],about:['fa-info-circle','#9aa5c4']};
+   const GR=[['appearance','playback','downloads','data','notifs'],['taste','lang','privacy','creator','ai'],['more','app','support','about']];
    const u=U(),nm=u?(u.name||u.email||'Account'):'Guest',sb2=u?(u.email||''):'Sign in to sync your music & settings';
    const QK=[['appearance','Theme & colors'],['playback','Audio & crossfade'],['downloads','Offline music'],['notifs','Alerts']];
   const HERO='<div class="ys-hero'+(q?' ys-gone':'')+'"><button class="ys-hp" data-c="account"><span class="ys-av ys-av-l">'+_avatarInner(u&&u.avatar,nm)+'</span><span class="ys-txt"><div class="ys-pn">'+nm+'</div><div class="ys-ps">'+sb2+'</div><div class="ys-pl">'+(u?'My YAPS account':'Sign in')+'</div></span></button><div class="ys-qt">'+QK.map(k=>{const c=CATS.find(c=>c.id===k[0]),ic=ICO[k[0]]||['fa-cog'];return c?'<button class="ys-q" data-c="'+c.id+'"><i class="fas '+ic[0]+'"></i><b>'+c.n+'</b><small>'+k[1]+'</small></button>':''}).join('')+'</div></div>';
@@ -31841,7 +31895,7 @@ button,[role="button"],a,label,select{touch-action:manipulation}
 
   window.renderMessages=async function(){
     var list=document.getElementById('messages-list');if(!list)return;
-    if(!sb||!_demoUser){list.innerHTML='<div style="padding:40px 24px;text-align:center;color:var(--dim);"><i class="fas fa-lock" style="font-size:28px;margin-bottom:12px;display:block;opacity:0.4;"></i><div style="font-size:14px;font-weight:600;margin-bottom:8px;">Sign in to chat</div><div style="font-size:12px;margin-bottom:16px;">Message any YAPS listener or artist</div><button class="btn-primary" onclick="openModal(\'auth\')" style="padding:9px 24px;">Sign in</button></div>';return}
+    if(!_demoUser||(!sb&&!_msgHasCache())){list.innerHTML='<div style="padding:40px 24px;text-align:center;color:var(--dim);"><i class="fas fa-lock" style="font-size:28px;margin-bottom:12px;display:block;opacity:0.4;"></i><div style="font-size:14px;font-weight:600;margin-bottom:8px;">Sign in to chat</div><div style="font-size:12px;margin-bottom:16px;">Message any YAPS listener or artist</div><button class="btn-primary" onclick="openModal(\'auth\')" style="padding:9px 24px;">Sign in</button></div>';return}
     var data=null,error=null;try{data=await api('/api/messages/inbox')}catch(e){error=e}
     if(error){console.error('Messages load error:',error);list.innerHTML='<div style="padding:40px 24px;text-align:center;color:var(--dim);"><i class="fas fa-triangle-exclamation" style="font-size:28px;margin-bottom:12px;display:block;opacity:0.5;"></i><div style="font-size:14px;font-weight:600;margin-bottom:8px;">Chats could not load</div><div style="font-size:12px;margin-bottom:16px;">Run supabase-messages.sql in Supabase, or check your connection.</div><button class="btn-primary" onclick="renderMessages()" style="padding:9px 24px;">Try again</button></div>';return}
     var threads={};
@@ -37833,6 +37887,223 @@ html body #page-studio-intro .sxs-bar i { background: linear-gradient(90deg, var
   if (typeof window.renderPersonalizedHome === 'function') {
     var orig = window.renderPersonalizedHome;
     window.renderPersonalizedHome = function () { var r = orig.apply(this, arguments); try { render(); } catch (e) {} return r; };
+  }
+})();
+</script>
+<script id="yaps-offline-messages-js">
+/* ══ OFFLINE MESSAGES ═════════════════════════════════════════════════════════
+   Chats (thread list + every opened conversation) are saved on this device while
+   online and are served from that copy when there is no internet, so Messages
+   under Profile stays readable. The app's 24-hour message expiry still applies.
+   Saved copy is private to the signed-in user and removed on sign-out. */
+(function () {
+  var PREFIX = 'yaps_msgcache_v1:', MAX_INBOX = 400, MAX_CONV = 100, MAX_CONVS = 40;
+  function uid() { try { return (typeof _demoUser !== 'undefined' && _demoUser && _demoUser.id) || null; } catch (e) { return null; } }
+  function read() {
+    var u = uid(); if (!u) return null;
+    try { var c = JSON.parse(localStorage.getItem(PREFIX + u) || 'null'); if (c && c.inbox) return c; } catch (e) {}
+    return null;
+  }
+  function write(c) {
+    var u = uid(); if (!u) return;
+    try { localStorage.setItem(PREFIX + u, JSON.stringify(c)); return; } catch (e) {}
+    try {   // storage full: keep only the newest half and try once more
+      c.inbox = c.inbox.slice(0, 150); var keys = Object.keys(c.convs || {}).slice(-10), k = {};
+      keys.forEach(function (x) { k[x] = (c.convs[x] || []).slice(-40); }); c.convs = k;
+      localStorage.setItem(PREFIX + u, JSON.stringify(c));
+    } catch (e2) {}
+  }
+  function fresh(list) {
+    var cut = (typeof _expiryCutoff === 'function') ? _expiryCutoff() : '';
+    return (list || []).filter(function (m) { return m && m.created_at && m.created_at >= cut; });
+  }
+  function clean(m) { var o = {}; for (var k in m) if (k.charAt(0) !== '_') o[k] = m[k]; return o; }
+  function merge(a, b) {   // union by id, newest data wins
+    var map = {}; (a || []).concat(b || []).forEach(function (m) { if (m && m.id != null) map[m.id] = m; });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+  var byNew = function (x, y) { return Date.parse(y.created_at) - Date.parse(x.created_at); };
+  var byOld = function (x, y) { return Date.parse(x.created_at) - Date.parse(y.created_at); };
+  function empty() { return { inbox: [], convs: {}, av: {} }; }
+
+  window._msgHasCache = function () { var c = read(); return !!(c && (c.inbox.length || Object.keys(c.convs || {}).length)); };
+
+  function saveInbox(data) {
+    var c = read() || empty();
+    c.inbox = merge(fresh(data).map(clean), []).sort(byNew).slice(0, MAX_INBOX);
+    write(c); setTimeout(saveAvatars, 1500);
+  }
+  function saveConv(other, data) {
+    var c = read() || empty(), msgs = fresh(data).filter(function (m) { return String(m.id).indexOf('tmp_') !== 0; }).map(clean);
+    c.convs = c.convs || {};
+    c.convs[other] = msgs.sort(byOld).slice(-MAX_CONV);
+    var ks = Object.keys(c.convs); if (ks.length > MAX_CONVS) delete c.convs[ks[0]];
+    c.inbox = merge(c.inbox, msgs).sort(byNew).slice(0, MAX_INBOX);
+    write(c);
+  }
+  function saveAvatars() {
+    try {
+      var c = read(); if (!c || typeof _avatarCache === 'undefined') return;
+      var ids = {}; c.inbox.forEach(function (m) { ids[m.sender_id] = 1; ids[m.receiver_id] = 1; });
+      c.av = c.av || {}; Object.keys(ids).forEach(function (id) { if (_avatarCache[id]) c.av[id] = _avatarCache[id]; });
+      write(c);
+    } catch (e) {}
+  }
+  function primeAvatars(c) {
+    try { Object.keys(c.av || {}).forEach(function (id) { if (!(id in _avatarCache)) _avatarCache[id] = c.av[id]; }); } catch (e) {}
+  }
+  function offlineNow() { try { return (typeof _isOffline === 'function') ? _isOffline() : navigator.onLine === false; } catch (e) { return false; } }
+  function fromCache(path) {
+    var c = read(); if (!c) return null;
+    primeAvatars(c);
+    if (path === '/api/messages/inbox') return fresh(c.inbox).sort(byNew);
+    var m = path.match(/^\/api\/messages\/([^?\/]+)(?:\?limit=(\d+))?$/); if (!m) return null;
+    var other = decodeURIComponent(m[1]), me = uid(), conv = [me, other].sort().join('__');
+    var fromInbox = c.inbox.filter(function (x) { return x.conversation_id === conv; });
+    return fresh(merge(c.convs[other] || [], fromInbox)).sort(byOld).slice(-(+m[2] || MAX_CONV));
+  }
+
+  /* wrap the app's api(): online → normal call, result is saved; offline / unreachable → saved copy */
+  var origApi = api;
+  api = async function (path, opts) {
+    var method = (opts && opts.method) || 'GET';
+    var isInbox = path === '/api/messages/inbox';
+    var mc = typeof path === 'string' && path.match(/^\/api\/messages\/([^?\/]+)/);
+    if (method !== 'GET' || !uid() || !(isInbox || mc)) return origApi.apply(this, arguments);
+    if (offlineNow()) { var hit = fromCache(path); if (hit) return hit; }
+    try {
+      var data = await origApi.apply(this, arguments);
+      if (Array.isArray(data)) { if (isInbox) saveInbox(data); else saveConv(decodeURIComponent(mc[1]), data); }
+      return data;
+    } catch (e) {
+      var back = fromCache(path); if (back) return back;
+      throw e;
+    }
+  };
+
+  /* keep the open chat saved too (realtime arrivals, edits) */
+  var persistT = null;
+  function persistOpen() {
+    clearTimeout(persistT);
+    persistT = setTimeout(function () {
+      try { if (typeof _currentChatUser !== 'undefined' && _currentChatUser && Array.isArray(_chatMessages) && _chatMessages.length) saveConv(_currentChatUser.id, _chatMessages); } catch (e) {}
+    }, 700);
+  }
+  var origRender = _renderChatMessages;
+  _renderChatMessages = function () { var r = origRender.apply(this, arguments); persistOpen(); return r; };
+
+  /* different person signs in / out on this device: drop the saved copy */
+  var origClear = _clearAuthCaches;
+  _clearAuthCaches = function () {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); }); } catch (e) {}
+    return origClear.apply(this, arguments);
+  };
+
+  /* coming back online: refresh the lists, and the open chat */
+  window.addEventListener('online', function () {
+    setTimeout(function () {
+      try { if (typeof currentPage !== 'undefined' && currentPage === 'messages' && !_currentChatId) renderMessages(); } catch (e) {}
+      try { if (typeof _pollChat === 'function') _pollChat(); } catch (e) {}
+    }, 1200);
+  });
+  /* if the app opens with no internet, show the saved chat list straight away */
+  window.addEventListener('yaps-auth', function () { try { if (currentPage === 'messages' && !_currentChatId) renderMessages(); } catch (e) {} });
+})();
+</script>
+
+<!-- ── SONG LOADING INDICATOR: shows a spinner from the moment a song is tapped until audio actually starts ── -->
+<style>
+@keyframes yapsLoadSpin { to { transform: rotate(360deg); } }
+@keyframes yapsLoadPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+@keyframes yapsLoadBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+.yaps-spin { display:inline-block; width:1em; height:1em; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation: yapsLoadSpin .7s linear infinite; box-sizing:border-box; }
+#npPlayPauseBtn.yaps-loading, #mbPlayBtn.yaps-loading { pointer-events:auto; }
+#npPlayPauseBtn.yaps-loading .yaps-spin { width:28px; height:28px; border-width:3px; }
+#mbPlayBtn.yaps-loading .yaps-spin { width:20px; height:20px; }
+.yaps-loading-card { position:relative; animation: yapsLoadPulse 1s ease-in-out infinite; }
+.yaps-loading-card::after { content:''; position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border:3px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%; animation: yapsLoadSpin .7s linear infinite; background:rgba(0,0,0,.35); box-shadow:0 0 0 14px rgba(0,0,0,.35); pointer-events:none; z-index:5; }
+#yapsLoadBar { position:fixed; left:0; right:0; top:0; height:3px; z-index:2147483000; overflow:hidden; display:none; pointer-events:none; }
+#yapsLoadBar.on { display:block; }
+#yapsLoadBar i { display:block; width:40%; height:100%; background:linear-gradient(90deg,transparent,var(--accent,#a855f7),transparent); animation: yapsLoadBar 1s ease-in-out infinite; }
+#npArtist.yaps-preparing::after, #mbArtist.yaps-preparing::after { content:' · Preparing…'; opacity:.8; }
+</style>
+<div id="yapsLoadBar" aria-hidden="true"><i></i></div>
+<script>
+(function () {
+  var loading = false, safety = null, tappedIdx = -1;
+
+  function markCards(on) {
+    try {
+      document.querySelectorAll('.yaps-loading-card').forEach(function (el) { el.classList.remove('yaps-loading-card'); });
+      if (!on || tappedIdx < 0) return;
+      var needle = 'playTrack(' + tappedIdx + ')';
+      document.querySelectorAll('.track-card, .chart-item, .track-row, .sd-item').forEach(function (el) {
+        var oc = el.getAttribute('onclick');
+        if (oc && oc.indexOf(needle) !== -1) el.classList.add('yaps-loading-card');
+      });
+    } catch (e) {}
+  }
+
+  function paint() {
+    try {
+      var bar = document.getElementById('yapsLoadBar'); if (bar) bar.classList.toggle('on', loading);
+      var spin = '<span class="yaps-spin" aria-label="Loading"></span>';
+      var np = document.getElementById('npPlayPauseBtn');
+      if (np) {
+        np.classList.toggle('yaps-loading', loading);
+        if (loading) np.innerHTML = spin;
+        else if (!document.getElementById('npPlayPauseIcon')) np.innerHTML = '<i class="fas ' + (isPlaying ? 'fa-pause' : 'fa-play') + '" id="npPlayPauseIcon"></i>';
+      }
+      var mb = document.getElementById('mbPlayBtn');
+      if (mb) {
+        mb.classList.toggle('yaps-loading', loading);
+        if (loading) mb.innerHTML = spin;
+        else if (!document.getElementById('mbPlayIcon')) {
+          mb.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="mbPlayIcon"></svg>';
+          if (typeof _mbSyncNowPlaying === 'function') _mbSyncNowPlaying();
+        }
+      }
+      ['npArtist', 'mbArtist'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle('yaps-preparing', loading); });
+      markCards(loading);
+      if (!loading && typeof updatePlayIcon === 'function') updatePlayIcon();
+    } catch (e) {}
+  }
+
+  function setLoading(on) {
+    clearTimeout(safety);
+    if (on) safety = setTimeout(function () { setLoading(false); }, 30000); // never spin forever
+    if (loading === on && !on) return;
+    loading = on; paint();
+  }
+
+  // Tapping a song: start the spinner as soon as the audio element has a real source to fetch
+  var prev = window.playTrack;
+  window.playTrack = function (idx) {
+    tappedIdx = idx;
+    var r = prev.apply(this, arguments);
+    var src = audioEngine.getAttribute('src');
+    setLoading(!!(src && audioEngine.src !== location.href && audioEngine.readyState < 3));
+    return r;
+  };
+  try { playTrack = window.playTrack; } catch (e) {}
+
+  // Buffering in the middle of a song also counts
+  audioEngine.addEventListener('waiting', function () { if (isPlaying && audioEngine.getAttribute('src')) setLoading(true); });
+  audioEngine.addEventListener('loadstart', function () { if (isPlaying && audioEngine.getAttribute('src')) setLoading(true); });
+  // Audio is really coming out now: spinner off
+  ['playing', 'error', 'ended'].forEach(function (ev) { audioEngine.addEventListener(ev, function () { setLoading(false); }); });
+  audioEngine.addEventListener('pause', function () { setTimeout(function () { if (audioEngine.paused) setLoading(false); }, 0); });
+
+  // Keep the spinner on after other code redraws the play icons
+  var upi = window.updatePlayIcon;
+  if (typeof upi === 'function') {
+    window.updatePlayIcon = function () { var r = upi.apply(this, arguments); if (loading) paint(); return r; };
+    try { updatePlayIcon = window.updatePlayIcon; } catch (e) {}
+  }
+  var mbs = window._mbSyncNowPlaying;
+  if (typeof mbs === 'function') {
+    window._mbSyncNowPlaying = function () { var r = mbs.apply(this, arguments); if (loading) paint(); return r; };
+    try { _mbSyncNowPlaying = window._mbSyncNowPlaying; } catch (e) {}
   }
 })();
 </script>
