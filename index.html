@@ -2737,14 +2737,14 @@ html *::-webkit-scrollbar, html::-webkit-scrollbar, body::-webkit-scrollbar,
   .section-head { padding: 20px 16px 12px; }
 }
 
-/* Continue Listening card: cover art on top, bold title, muted "Song • Artist" line */
+/* Continue Listening: row of square cards, bold title + muted "Song \2022 Artist" line (Spotify-style) */
+#continue-listening-row { gap: 16px !important; }
 .cl-card { flex: 0 0 auto; width: 150px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
-.cl-art { position: relative; width: 150px; height: 150px; border-radius: 10px; overflow: hidden; background: var(--card, #1a1a1a); box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: transform .2s; }
+.cl-art { position: relative; width: 150px; height: 150px; border-radius: 8px; overflow: hidden; background: var(--card, #1a1a1a); transition: transform .2s; }
 .cl-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cl-play { position: absolute; right: 8px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent, #1db954); color: #fff; font-size: 13px; padding-left: 2px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-.cl-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.28); }
-.cl-bar i { display: block; height: 100%; background: var(--accent-light, var(--accent, #1db954)); }
-.cl-title { margin-top: 10px; font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--text, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-bar { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; }
+.cl-bar i { display: block; height: 100%; background: #fff; border-radius: 3px; }
+.cl-title { margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--text, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cl-sub { margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--muted, #a7a7a7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cl-card:active .cl-art { transform: scale(.97); }
 .cl-card:focus-visible .cl-art { box-shadow: 0 0 0 2px var(--accent-light, var(--accent)); }
@@ -7464,6 +7464,19 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 
       // account-type access applied to the sidebar / bottom bar
       if (!document.getElementById('yapsAccessCss')) return false;
+
+      // pictures people see first (Home hero + first covers, Studio's opening slide) are in, and nothing is still marked busy
+      function picsIn(sel, max) {
+        var list = document.querySelectorAll(sel), n = 0;
+        for (var j = 0; j < list.length && n < max; j++) {
+          var im = list[j], r = im.getBoundingClientRect();
+          if (im.loading === 'lazy' && (r.right < 0 || r.left > window.innerWidth)) continue;   // off-screen lazy pictures never block
+          n++; if (!im.complete) return false;
+        }
+        return true;
+      }
+      if (!soft(picsIn('#heroSlides img', 3) && picsIn('#trending-row img', 6) && picsIn('#sxSlides .sxs-on img', 1))) return false;
+      if (!soft(!document.querySelector('#page-home [aria-busy="true"]'))) return false;
     } catch (e) {}
     return true;
   }
@@ -7916,11 +7929,15 @@ html #hamburgerBtn,html body #hamburgerBtn{display:none!important}
 .sbn-group.open .sbn-kids { display:block; }
 .sbn-sub { padding:9px 12px; font-size:13.5px; font-weight:500; color:var(--muted); cursor:pointer; border-radius:9px; position:relative; }
 .sbn-sub:hover { color:var(--text); background:rgba(255,255,255,.05); }
-.sbn-sub.active { color:#fff; background:rgba(47,142,255,.18); }
-.sbn-group.here > .sbn-head { color:#fff; }
+.sbn-sub.active { color:var(--text); font-weight:700; background:rgba(47,142,255,.18); }
+.sbn-group.here > .sbn-head { color:var(--text); }
 .sbn-group.here > .sbn-head .sbn-ico { color:var(--green, var(--accent)); }
 .sbn-solo.here > .sbn-head { background:rgba(47,142,255,.18); }
 
+html[data-mode="light"] .sbn-head:hover, html[data-mode="light"] .sbn-sub:hover, html[data-mode="light"] .sbn-group.open > .sbn-head { background:rgba(0,0,0,.06); }
+html[data-mode="light"] .sbn-sub { color:var(--muted); }
+html[data-mode="light"] .sbn-sub.active { color:var(--text); background:rgba(47,142,255,.16); }
+html[data-mode="light"] .sbn-head { color:var(--text); }
 /* ── BIG SCREENS (pinned full-width sidebar): every group is always open, with its items listed right under it ── */
 @media (min-width:1024px) and (min-height:521px){
   .sbn { padding:4px 0 8px; }
@@ -13047,23 +13064,42 @@ function _renderContinueListening() {
   const head = document.getElementById('continue-listening-head');
   const row = document.getElementById('continue-listening-row');
   if (!head || !row) return;
-  const lp = _lastPlayback;
-  const t = lp && tracks[lp.idx];
-  const finished = !lp || !lp.duration || lp.time >= lp.duration * 0.95;
-  if (!t || finished || !_yS('continuePlay', true)) { head.style.display = 'none'; row.innerHTML = ''; return; }
-  head.style.display = '';
-  const pct = Math.max(2, Math.round((lp.time / lp.duration) * 100));
   const esc = x => (typeof _escHtml === 'function' ? _escHtml(x) : String(x == null ? '' : x));
-  row.innerHTML = `
-    <div class="cl-card" role="button" tabindex="0" onclick="resumeContinueListening()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeContinueListening()}" aria-label="Continue listening: ${esc(t.title)} by ${esc(t.artist)}">
+  if (!_yS('continuePlay', true)) { head.style.display = 'none'; row.innerHTML = ''; return; }
+  const lp = _lastPlayback;
+  const cur = lp && tracks[lp.idx];
+  const finished = !lp || !lp.duration || lp.time >= lp.duration * 0.95;
+  const cards = [];
+  const seen = new Set();
+  // 1) the song that was in progress (resumes where you stopped, with a progress bar)
+  if (cur && !finished) {
+    seen.add(lp.idx);
+    const pct = Math.max(2, Math.round((lp.time / lp.duration) * 100));
+    cards.push(`
+    <div class="cl-card" role="button" tabindex="0" onclick="resumeContinueListening()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeContinueListening()}" aria-label="Continue listening: ${esc(cur.title)} by ${esc(cur.artist)}">
       <div class="cl-art">
-        <img src="${esc(t.img)}" alt="" loading="lazy" decoding="async">
-        <span class="cl-play"><i class="fas fa-play"></i></span>
+        <img src="${esc(cur.img)}" alt="" loading="lazy" decoding="async">
         <span class="cl-bar"><i style="width:${pct}%"></i></span>
       </div>
+      <div class="cl-title">${esc(cur.title)}</div>
+      <div class="cl-sub">Song \u2022 ${esc(cur.artist)}</div>
+    </div>`);
+  }
+  // 2) then what you played recently, as more cards in the same row
+  (typeof _history !== 'undefined' ? _history : []).forEach(i => {
+    if (cards.length >= 10 || seen.has(i) || !tracks[i]) return;
+    seen.add(i);
+    const t = tracks[i];
+    cards.push(`
+    <div class="cl-card" role="button" tabindex="0" onclick="playTrack(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playTrack(${i})}" aria-label="Play ${esc(t.title)} by ${esc(t.artist)}">
+      <div class="cl-art"><img src="${esc(t.img)}" alt="" loading="lazy" decoding="async"></div>
       <div class="cl-title">${esc(t.title)}</div>
-      <div class="cl-sub">Song • ${esc(t.artist)}</div>
-    </div>`;
+      <div class="cl-sub">Song \u2022 ${esc(t.artist)}</div>
+    </div>`);
+  });
+  if (!cards.length) { head.style.display = 'none'; row.innerHTML = ''; return; }
+  head.style.display = '';
+  row.innerHTML = cards.join('');
 }
 
 function _renderRecentlyPlayed() {
@@ -38107,5 +38143,163 @@ html body #page-studio-intro .sxs-bar i { background: linear-gradient(90deg, var
   }
 })();
 </script>
+<style id="studio-pro">
+/* ══ STUDIO PAGE — clean, professional, theme-aware (works in dark AND light mode) ══ */
+html body #page-studio-intro.page .stc-h{justify-content:flex-start;gap:14px;font-size:clamp(20px,4.6vw,26px);color:var(--text)!important}
+html body #page-studio-intro.page .stc-h::before{display:none}
+html body #page-studio-intro.page .stc-h::after{max-width:none;height:1px;border-radius:0;background:var(--border)}
+html body #page-studio-intro.page .stc-h span{font-style:normal!important;text-transform:none!important;letter-spacing:-.015em!important;font-weight:800;filter:none!important;color:var(--text)!important;text-shadow:none!important}
+html body #page-studio-intro.page .stc-sub{margin:6px 0 16px;text-align:left;font-style:normal;font-size:13px;color:var(--muted)!important;opacity:1}
+html body #page-studio-intro.page .stc-grid{gap:12px}
+/* tool cards */
+html body #page-studio-intro.page .stc-c{align-items:flex-start;text-align:left;gap:6px;padding:10px 10px 12px;border-radius:16px;overflow:hidden;
+  background:var(--card)!important;border:1px solid var(--border)!important;box-shadow:0 10px 24px -18px rgba(0,0,0,.55)!important;filter:none!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+html body #page-studio-intro.page .stc-c:hover{transform:translateY(-2px);border-color:var(--accent)!important;box-shadow:0 14px 28px -16px var(--accent-glow,rgba(47,142,255,.5))!important;filter:none!important}
+html body #page-studio-intro.page .stc-c .stc-art{width:100%;border-radius:12px;margin:0 0 6px}
+html body #page-studio-intro.page .stc-c b{padding:0 4px;font-size:14.5px;font-weight:800;letter-spacing:-.005em;color:var(--text)!important}
+html body #page-studio-intro.page .stc-c small{padding:0 4px;font-size:12px;line-height:1.45;color:var(--muted)!important;opacity:1!important}
+html body #page-studio-intro.page .stc-open{width:100%;max-width:none;justify-content:space-between;margin-top:8px;padding:10px 4px 0;border-radius:0;border:0;border-top:1px solid var(--border);
+  background:none!important;box-shadow:none!important;transform:none;font-size:12.5px;font-weight:700;color:var(--accent)!important}
+html body #page-studio-intro.page .stc-c:hover .stc-open,html body #page-studio-intro.page .stc-open:hover{background:none!important;filter:none;transform:none;color:var(--accent-lighter,var(--accent))!important}
+/* the featured card */
+html body #page-studio-intro.page .stc-pop{border-color:var(--accent)!important;background:linear-gradient(180deg,var(--accent-dim),var(--card) 65%)!important;box-shadow:0 14px 30px -18px var(--accent-glow,rgba(47,142,255,.6))!important}
+html body #page-studio-intro.page .stc-pop b{color:var(--text)!important}
+html body #page-studio-intro.page .stc-pop small{color:var(--muted)!important}
+html body #page-studio-intro.page .stc-pop .stc-open{background:none!important;color:var(--accent)!important;box-shadow:none!important}
+html body #page-studio-intro.page .stc-pill{top:18px;left:18px;gap:5px;padding:4px 10px 4px 8px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ffd466!important;background:rgba(8,12,30,.74)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none}
+html body #page-studio-intro.page .stc-pop:not(:has(.stc-art>img)){padding-top:46px}
+/* section headings (Free vs Premium, Made in YAPS Studio) */
+html body #page-studio-intro.page .stp-how-h{text-align:left;font-size:20px;margin:18px 0 12px}
+html body #page-studio-intro.page .stp-how-h .y3d{font-style:normal!important;text-transform:none!important;letter-spacing:-.015em;font-weight:800;background:none!important;-webkit-text-fill-color:var(--text)!important;color:var(--text)!important;text-shadow:none!important;filter:none!important;animation:none!important}
+/* accordion rows + featured DJs = tidy cards */
+html body #page-studio-intro.page .stx,html body #page-studio-intro.page .stp-featbox{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:16px!important;margin-top:10px;overflow:hidden}
+html body #page-studio-intro.page .stx-i{background:var(--accent-dim)!important;border-radius:12px!important}
+html body #page-studio-intro.page .stx-i i,html body #page-studio-intro.page .sx-ic i{color:var(--accent)!important}
+html body #page-studio-intro.page .stx-t b{color:var(--text)!important}
+html body #page-studio-intro.page .stx-t small{color:var(--muted)!important}
+html body #page-studio-intro.page .sx-qc,html body #page-studio-intro.page .sx-card,html body #page-studio-intro.page .sx-chip{background:var(--card2,var(--card))!important;border:1px solid var(--border)!important;border-radius:14px!important;color:var(--text)!important}
+html body #page-studio-intro.page .sx-qc:hover,html body #page-studio-intro.page .sx-card:hover{border-color:var(--accent)!important;filter:none!important}
+html body #page-studio-intro.page .sx-row input{background:var(--card2,var(--card))!important;border:1px solid var(--border)!important;border-radius:12px!important;color:var(--text)!important}
+html body #page-studio-intro.page .sx-card small,html body #page-studio-intro.page .sx-card span small{color:var(--muted)!important}
+/* Free vs Premium plan cards */
+html body #page-studio-intro.page .stp-pc{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:16px!important;color:var(--text)}
+html body #page-studio-intro.page .stp-pc.prem{border-color:rgba(245,196,81,.65)!important;background:linear-gradient(180deg,rgba(245,196,81,.12),var(--card) 60%)!important}
+html body #page-studio-intro.page .stp-pc li{color:var(--text)}
+html body #page-studio-intro.page .stp-skip{color:var(--muted)}
+</style>
+<style id="yapsBusyCss">
+#yapsBusy{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:radial-gradient(90% 70% at 50% 45%,#0a1a3c 0%,#050c26 45%,#02040f 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s}
+#yapsBusy.on{opacity:1;visibility:visible;pointer-events:all}
+#yapsBusy .yb-logo{width:clamp(64px,16vw,96px);aspect-ratio:289/308;background:var(--yaps-icon) center/contain no-repeat;animation:ybPulse 1.6s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(80,160,255,.55))}
+#yapsBusy .yb-ring{width:30px;height:30px;border-radius:50%;border:3px solid rgba(120,160,255,.25);border-top-color:#19e68c;border-right-color:#8b5cf6;animation:ybSpin .8s linear infinite}
+#yapsBusy .yb-txt{font:600 13px/1.2 'Archivo',system-ui,sans-serif;letter-spacing:.16em;color:rgba(214,228,255,.85);text-transform:uppercase}
+html[data-mode="light"] #yapsBusy{background:radial-gradient(90% 70% at 50% 45%,#f4f7ff 0%,#e3ebff 60%,#d3dfff 100%)}
+html[data-mode="light"] #yapsBusy .yb-txt{color:#3a4fb0}
+@keyframes ybSpin{to{transform:rotate(360deg)}}
+@keyframes ybPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){#yapsBusy .yb-logo,#yapsBusy .yb-ring{animation-duration:3s}}
+</style>
+<div id="yapsBusy" role="status" aria-live="polite" aria-label="Preparing"><div class="yb-logo"></div><div class="yb-ring"></div><div class="yb-txt">Preparing…</div></div>
+<script>
+/* Loading screen for later on: shows again whenever a page or feature is still preparing (never flashes on quick pages) */
+(function () {
+  var ov = document.getElementById('yapsBusy'); if (!ov) return;
+  var holds = 0, shownAt = 0, failsafe = null, hideT = null;
+  function startupUp() { return !!document.getElementById('yapsLoader'); }
+  function show() {
+    if (startupUp()) return;
+    clearTimeout(hideT);
+    if (!ov.classList.contains('on')) { shownAt = Date.now(); ov.classList.add('on'); }
+    clearTimeout(failsafe); failsafe = setTimeout(function () { holds = 0; hide(true); }, 8000);   // never trap the user
+  }
+  function hide(force) {
+    if (!force && holds > 0) return;
+    var wait = Math.max(0, 450 - (Date.now() - shownAt));   // stays at least a moment once shown, so it does not flicker
+    clearTimeout(hideT);
+    hideT = setTimeout(function () { ov.classList.remove('on'); clearTimeout(failsafe); }, wait);
+  }
+  // for any feature: yapsBusy.start() when it begins preparing, yapsBusy.stop() when ready
+  window.yapsBusy = {
+    start: function () { holds++; show(); },
+    stop: function () { holds = Math.max(0, holds - 1); hide(); }
+  };
+
+  var BUSY = '[aria-busy="true"],.skel,.plp-skel,.nrp-skel,.qvl-skel';
+  var token = 0;
+  function watch(page) {
+    var my = ++token, t0 = Date.now(), up = false;
+    (function tick() {
+      if (my !== token) return;                                  // user already went somewhere else
+      var pe = document.getElementById('page-' + page);
+      var busy = !!(pe && pe.querySelector(BUSY));
+      var t = Date.now() - t0;
+      if (busy) {
+        if (t >= 220 && !up) { up = true; holds++; show(); }     // only if it is not ready almost at once
+      } else if (up) { holds = Math.max(0, holds - 1); hide(); return; }
+      else if (t >= 700) return;                                 // nothing ever got busy: done
+      if (t >= 8000) { if (up) { holds = Math.max(0, holds - 1); hide(true); } return; }
+      setTimeout(tick, 80);
+    })();
+  }
+  if (typeof window.navigate === 'function') {
+    var _nav = window.navigate;
+    window.navigate = function (page) {
+      var r = _nav.apply(this, arguments);
+      try { if (page) watch(page); } catch (e) {}
+      return r;
+    };
+  }
+  // leaving for another page of the site (e.g. a Studio tool): cover the blank gap while it loads
+  window.addEventListener('beforeunload', function () { holds++; show(); });
+  window.addEventListener('pageshow', function (e) { holds = 0; hide(true); });
+})();
+</script>
+<style id="mbAwayCss">
+/* Phones: the player slides down out of the way while you scroll through a page, and comes back when you scroll up */
+@media (max-width:768px){
+  #miniBubble{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+  #miniBubble.mb-away{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){#miniBubble{transition:opacity .01s}}
+</style>
+<script>
+(function () {
+  var bub = null, last = new WeakMap(), acc = 0, dir = 0;
+  var mq = window.matchMedia('(max-width:768px)');
+  function away(on) { bub = bub || document.getElementById('miniBubble'); if (bub) bub.classList.toggle('mb-away', !!on && mq.matches); }
+  document.addEventListener('scroll', function (e) {
+    if (!mq.matches) { away(false); return; }
+    var t = e.target; if (!t || t === document) t = document.scrollingElement;
+    if (!t || (t.id !== 'main' && t !== document.scrollingElement)) return;   // only the page's own scroll
+    var y = t.scrollTop, p = last.has(t) ? last.get(t) : y, d = y - p; last.set(t, y);
+    if (!d) return;
+    var nd = d > 0 ? 1 : -1; if (nd !== dir) { dir = nd; acc = 0; } acc += d;
+    if (acc > 24 && y > 40) away(true);        // heading down the page: get out of the way
+    else if (acc < -16 || y <= 40) away(false); // heading back up / top of page: return
+  }, { passive: true, capture: true });
+  // a new page always starts with the player back in place; so does rotating / resizing to a big screen
+  var _n = window.navigate;
+  if (typeof _n === 'function') window.navigate = function () { away(false); return _n.apply(this, arguments); };
+  window.addEventListener('resize', function () { if (!mq.matches) away(false); });
+})();
+</script>
+<style id="sidebarBgMatch">
+/* Sidebar uses the exact dark-blue background of the app (all screen sizes) */
+html body #sidebar{background:var(--bg)!important;background-color:var(--bg)!important;border-right:1px solid var(--border)!important;box-shadow:none!important}
+html body #sidebar .sidebar-footer{background:var(--bg)!important;border-top-color:var(--border)!important}
+html body #sidebar .sidebar-section + .sidebar-section,html body #sidebar .sbn-group + .sbn-group{border-top-color:var(--border)!important}
+@media (max-width:899px){html body #sidebar{box-shadow:4px 0 24px rgba(0,0,0,.5)!important}}
+</style>
+<style id="sidebarIconTiles">
+/* Sidebar icons sit on small dark-blue tiles that match the app background family */
+html body #sidebar .sbn-ico,html body #sidebar .sidebar-item > i{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;font-size:15px;
+  background:var(--surface);border:1px solid var(--border);color:var(--accent-lighter,var(--accent))}
+html body #sidebar .sidebar-item .sb-ico,html body #sidebar .sb-home-svg{box-sizing:content-box;width:16px;height:16px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+html body #sidebar .sidebar-label .sb-ico{width:12px;height:12px;padding:5px;border-radius:8px}
+html body #sidebar .sbn-group.here > .sbn-head .sbn-ico,html body #sidebar .sidebar-item.active .sb-ico,html body #sidebar .sbn-solo.here .sbn-ico{border-color:var(--accent);background:var(--accent-dim)}
+html body #sidebar .sidebar-footer .sidebar-item.logout-item .sb-ico{border-color:rgba(255,92,92,.45)}
+@media (min-width:900px) and (max-width:1023px){html body #sidebar .sbn-ico{width:36px;height:36px}}
+</style>
 </body>
 </html>
