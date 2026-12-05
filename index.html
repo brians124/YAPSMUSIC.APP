@@ -9164,20 +9164,15 @@ a.djx-row{color:inherit;text-decoration:none}
     <section class="page" id="page-communityhub" aria-label="Community">
       <div class="hx-wrap">
         <header class="hx-head"><span class="hx-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14c2 .6 3.5 2.3 3.5 5"/></svg></span><div><h2>Community</h2><p>Meet listeners, artists and DJs. Talk about the music you love.</p></div></header>
-        <div class="hx-hero" role="button" tabindex="0" onclick="openCommunity({artist:'',c:'yaps-connect',join:true})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunity({artist:'',c:'yaps-connect',join:true})}">
-          <span class="hx-hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/></svg></span>
-          <span class="hx-hero-tx"><b>Join the Listeners Hub</b><small>Say hello, ask for a song and join the conversation.</small></span>
-          <span class="hx-hero-go">Join</span>
+        <div class="profile-actions hx-actions" id="hxActions"></div>
+        <!-- YAPS WRAPPED (same card as on Profile) -->
+        <div class="wr-card" id="wrCardHub" onclick="openWrapped()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWrapped();}">
+          <span class="wr-card-ico"><i class="fas fa-headphones"></i></span>
+          <span class="wr-card-txt"><b>Your YAPS Wrapped</b><span id="wrCardSubHub">Your year in music, ready to share</span></span>
+          <i class="fas fa-chevron-right wr-card-go"></i>
         </div>
-        <h3 class="hx-h">Explore</h3>
-        <div class="hx-grid">
-          <button type="button" class="hx-card hx-big" style="--c:#3b82f6;--c2:#1d4ed8" onclick="openCommunity({artist:'',c:''})"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="hx-tx"><span class="hx-t">Community Feed</span><span class="hx-d">Open discussions with artists, DJs and listeners</span></span></button>
-          <button type="button" class="hx-card hx-big" style="--c:#19e68c;--c2:#0ea5e9" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/></svg></span><span class="hx-tx"><span class="hx-t">Listeners Hub</span><span class="hx-d">One room for every YAPS listener</span></span></button>
-          <button type="button" class="hx-card hx-big" style="--c:#e040fb;--c2:#8b5cf6" onclick="navigate('artists')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></span><span class="hx-tx"><span class="hx-t">Artists &amp; DJs</span><span class="hx-d">Follow, message and join their communities</span></span><span class="hx-chips"><span class="hx-chip" role="button" tabindex="0" onclick="event.stopPropagation();djxOpenPage('djs')">DJs</span><span class="hx-chip" role="button" tabindex="0" onclick="event.stopPropagation();navigate('artists')">Artists</span></span></button>
-          <button type="button" class="hx-card hx-big" style="--c:#fb923c;--c2:#f43f5e" onclick="navigate('connect')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="9" r="2.6"/><circle cx="16.5" cy="9" r="2.6"/><circle cx="12" cy="14.5" r="2.6"/><path d="M3 19c.3-2 1.8-3.2 3.7-3.2M21 19c-.3-2-1.8-3.2-3.7-3.2M8.5 21c.4-2 1.7-3 3.5-3s3.1 1 3.5 3"/></svg></span><span class="hx-tx"><span class="hx-t">Groups</span><span class="hx-d">Find people, rooms and fan groups</span></span></button>
-          <button type="button" class="hx-card hx-big" id="hxMsgCard" style="--c:#22c55e;--c2:#12a63f" onclick="navigate('messages')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span><span class="hx-tx"><span class="hx-t">Messages</span><span class="hx-d">Chat privately with other users</span></span></button>
-          <button type="button" class="hx-card hx-big" id="hxNotifCard" style="--c:#f43f5e;--c2:#e040fb" onclick="navigate('notifications')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="hx-tx"><span class="hx-t">Notifications</span><span class="hx-d">Likes, follows, replies and releases</span></span></button>
-        </div>
+        <!-- NEW ON YAPS / PEOPLE YOU MAY KNOW (moved here from Profile) -->
+        <div class="pymk-wrap" id="profile-list"></div>
       </div>
     </section>
 
@@ -9397,8 +9392,6 @@ a.djx-row{color:inherit;text-decoration:none}
           </div>
         </div>
       </div>
-      <!-- PEOPLE YOU MAY KNOW (replaces the old Tracks / Albums / Playlists tabs on the profile page) -->
-      <div class="pymk-wrap" id="profile-list"></div>
     </section>
 
 <script>window.stpOpenDJ=function(k){try{if(window.djxOpenProfile){window.djxOpenProfile(k);return}}catch(e){}try{navigate("djs")}catch(e){}};</script>
@@ -14370,8 +14363,8 @@ function _syncProfileHeader() {
         <button class="btn-primary" onclick="navigate('upload')"><i class="fas fa-upload"></i> Upload a track</button>
         <button class="btn-ghost" onclick="openEditProfileModal()"><i class="fas fa-user-edit"></i> Edit Profile</button>
         ${['artist','dj','promoter'].includes(_demoUser.accountType)
-          ? '<button class="btn-ghost" onclick="openMyCommunity()"><i class="fas fa-people-group"></i> Join Community</button><button class="btn-ghost" onclick="openCommunity()"><i class="fas fa-headphones"></i> Listeners Hub</button>'
-          : '<button class="btn-ghost" onclick="openMyCommunity()"><i class="fas fa-headphones"></i> Join Listeners Hub</button>'}`;
+          ? '<button class="btn-ghost" onclick="navigate(\'library\')"><i class="fas fa-music"></i> My Music</button><button class="btn-ghost" onclick="openSettings()"><i class="fas fa-cog"></i> Settings</button>'
+          : '<button class="btn-ghost" onclick="navigate(\'library\')"><i class="fas fa-music"></i> My Music</button><button class="btn-ghost" onclick="openSettings()"><i class="fas fa-cog"></i> Settings</button>'}`;
     }
   } else {
     page.classList.remove('acx-in');
@@ -38523,6 +38516,160 @@ html[data-mode="light"] .hx-hero-go{color:#4338ca}
   document.addEventListener('DOMContentLoaded', function () { counts(); setTimeout(counts, 1200); });
   var _n = window.navigate;
   if (typeof _n === 'function') window.navigate = function (page) { var r = _n.apply(this, arguments); if (page === 'communityhub' || page === 'profile') counts(); return r; };
+})();
+</script>
+<script id="pymkInCommunity">
+(function(){
+  var _n=window.navigate;
+  if(typeof _n!=='function')return;
+  window.navigate=function(page){
+    var r=_n.apply(this,arguments);
+    if(page==='communityhub'){ setTimeout(function(){ try{ renderPeopleYouMayKnow(); }catch(e){} },60); }
+    return r;
+  };
+})();
+</script>
+<style id="hxActionsCss">
+html body #page-communityhub .hx-actions{display:flex;flex-wrap:nowrap;gap:8px;padding:0;margin:16px 0 4px;width:100%;max-width:none}
+html body #page-communityhub .hx-actions button{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:14px;font-size:12.5px;font-weight:800;color:#fff;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b 0%,#0891b2 35%,#7c3aed 68%,#c026d3 100%));border:0;box-shadow:0 8px 20px -10px rgba(124,58,237,.7);text-shadow:0 1px 2px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+html body #page-communityhub .hx-actions button.hx-wide{flex-basis:100%}
+html body #page-communityhub .hx-actions button i{font-size:13px}
+html body #page-communityhub .hx-actions .hx-badge{position:absolute;top:-6px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center}
+html body #page-communityhub .hx-actions button:active{transform:scale(.98)}
+</style>
+<script id="hxActionsJs">
+(function(){
+  function paint(){
+    var box=document.getElementById('hxActions'); if(!box)return;
+    var t=''; try{ t=(window._demoUser&&_demoUser.accountType)||''; }catch(e){}
+    var pro=['artist','dj','promoter'].indexOf(t)>-1;
+    var h='<button type="button" id="hxMsgCard" onclick="navigate(\'messages\')"><i class="fas fa-message"></i> Messages</button>';
+    h+='<button type="button" onclick="openCommunity({artist:\'\',c:\'yaps-connect\',join:true})"><i class="fas fa-headphones"></i> Listeners Hub</button>';
+    h+='<button type="button" onclick="openCommunityPicker()"><i class="fas fa-people-group"></i> Community</button>';
+    box.innerHTML=h;
+  }
+  var _n=window.navigate;
+  if(typeof _n==='function') window.navigate=function(page){var r=_n.apply(this,arguments); if(page==='communityhub') setTimeout(paint,40); return r;};
+  paint();
+})();
+</script>
+<style id="msgReplyCss">
+#msgReplyStrip{padding:2px 16px 12px}
+#msgReplyStrip .mrs-h{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+#msgReplyStrip .mrs-h b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:11px;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#7c3aed,#c026d3))}
+#msgReplyStrip .mrs-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#msgReplyStrip .mrs-row::-webkit-scrollbar{display:none}
+#msgReplyStrip .mrs-p{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:var(--text)}
+#msgReplyStrip .mrs-av{position:relative;width:56px;height:56px;border-radius:50%;padding:2px;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#7c3aed,#c026d3))}
+#msgReplyStrip .mrs-av>span{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--bg)}
+#msgReplyStrip .mrs-av em{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#f43f5e;color:#fff;font:800 10px/18px sans-serif;text-align:center;font-style:normal}
+#msgReplyStrip .mrs-n{max-width:68px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-thread .msg-reply-chip{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:800;color:#fff;vertical-align:middle;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#7c3aed,#c026d3))}
+</style>
+<script id="msgReplyJs">
+(function(){
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function paint(){
+    try{
+      var list=document.getElementById('messages-list'); if(!list)return;
+      var cache=(typeof _msgThreadCache!=='undefined'&&_msgThreadCache)||[];
+      var strip=document.getElementById('msgReplyStrip');
+      if(!strip){strip=document.createElement('div');strip.id='msgReplyStrip';list.parentNode.insertBefore(strip,list)}
+      /* people who sent the last message and are waiting for my reply, newest first */
+      var wait=cache.filter(function(t){return !t.is_mine}).sort(function(a,b){return Date.parse(b.last_time)-Date.parse(a.last_time)});
+      var shown={};list.querySelectorAll('.msg-thread').forEach(function(el){shown[el.dataset.conv]=1});
+      wait=wait.filter(function(t){return shown[t.conversation_id]});
+      if(!wait.length){strip.style.display='none';strip.innerHTML='';return}
+      strip.style.display='';
+      strip.innerHTML='<div class="mrs-h">Waiting for your reply <b>'+wait.length+'</b></div><div class="mrs-row">'+wait.map(function(t){
+        var av=(typeof _avatarInner==='function')?_avatarInner((typeof _avatarCache!=='undefined')?_avatarCache[t.other_id]:null,t.other_name):esc((t.other_name||'?').charAt(0));
+        return '<button type="button" class="mrs-p" data-conv="'+esc(t.conversation_id)+'" data-oid="'+esc(t.other_id)+'" data-name="'+esc(t.other_name)+'"><span class="mrs-av"><span style="background:'+_nameColor(t.other_name)+'">'+av+'</span>'+(t.unread>0?'<em>'+(t.unread>99?'99+':t.unread)+'</em>':'')+'</span><span class="mrs-n">'+esc(t.other_name)+'</span></button>'}).join('')+'</div>';
+      strip.querySelectorAll('.mrs-p').forEach(function(b){b.onclick=function(){openChatView(b.dataset.conv,b.dataset.oid,b.dataset.name)}});
+      /* "Reply" chip on each chat where they spoke last */
+      var waitIds={};wait.forEach(function(t){waitIds[t.conversation_id]=1});
+      list.querySelectorAll('.msg-thread').forEach(function(el){
+        var nm=el.querySelector('.msg-thread-name'); if(!nm||nm.querySelector('.msg-reply-chip'))return;
+        if(waitIds[el.dataset.conv]){var c=document.createElement('span');c.className='msg-reply-chip';c.textContent='Reply';nm.appendChild(c)}});
+    }catch(e){}
+  }
+  var _r=window.renderMessages;
+  if(typeof _r==='function') window.renderMessages=async function(){var r=await _r.apply(this,arguments);paint();return r};
+})();
+</script>
+<style id="cpkCss">
+#cpk{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-end;justify-content:center;background:rgba(3,6,18,.62)}
+#cpk.open{display:flex}
+#cpk .cpk-s{width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:var(--bg);color:var(--text);padding:16px 16px 12px;box-shadow:0 -20px 50px -20px #000}
+#cpk .cpk-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#cpk .cpk-h div{flex:1}#cpk .cpk-h b{display:block;font-size:17px;font-weight:800}#cpk .cpk-h small{font-size:12px;color:var(--muted)}
+#cpk .cpk-x{width:34px;height:34px;border-radius:50%;border:0;background:var(--card2,rgba(127,127,127,.15));color:var(--text);cursor:pointer}
+#cpk input{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card2,transparent);color:var(--text);font-size:14px;margin-bottom:8px;box-sizing:border-box}
+#cpk .cpk-l{overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+#cpk .cpk-r{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;border:1px solid var(--border);background:var(--card,transparent);cursor:pointer;text-align:left;color:var(--text);width:100%}
+#cpk .cpk-r img,#cpk .cpk-r .cpk-i{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#7c3aed,#c026d3));display:grid;place-items:center;color:#fff;font-weight:800}
+#cpk .cpk-n{flex:1;min-width:0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cpk .cpk-j{flex:none;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:800;color:#fff;background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#7c3aed,#c026d3))}
+#cpk .cpk-e{padding:28px 10px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+<script id="cpkJs">
+(function(){
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function box(){var b=document.getElementById('cpk');if(b)return b;
+    b=document.createElement('div');b.id='cpk';
+    b.innerHTML='<div class="cpk-s" role="dialog" aria-label="Choose a community"><div class="cpk-h"><div><b>Join a community</b><small>Pick an artist to join their community</small></div><button type="button" class="cpk-x" aria-label="Close"><i class="fas fa-xmark"></i></button></div><input type="search" id="cpkQ" placeholder="Search artists" autocomplete="off" aria-label="Search artists"><div class="cpk-l" id="cpkL"></div></div>';
+    document.body.appendChild(b);
+    b.addEventListener('click',function(e){if(e.target===b)close()});
+    b.querySelector('.cpk-x').onclick=close;
+    b.querySelector('#cpkQ').oninput=function(){fill(this.value)};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+    return b}
+  function close(){var b=document.getElementById('cpk');if(b)b.classList.remove('open')}
+  function fill(q){
+    var l=document.getElementById('cpkL'),list=(typeof artists!=='undefined'&&artists)||[];
+    q=String(q||'').trim().toLowerCase();
+    var f=list.filter(function(a){return a&&a.name&&(!q||a.name.toLowerCase().indexOf(q)>-1)});
+    if(!f.length){l.innerHTML='<div class="cpk-e">'+(q?'No artists match “'+esc(q)+'”':'No artists yet')+'</div>';return}
+    l.innerHTML=f.map(function(a,i){
+      return '<button type="button" class="cpk-r" data-i="'+list.indexOf(a)+'">'+(a.img?'<img src="'+esc(a.img)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=cpk-i>'+esc(a.name.charAt(0))+'</span>\'">':'<span class="cpk-i">'+esc(a.name.charAt(0))+'</span>')+'<span class="cpk-n">'+esc(a.name)+'</span><span class="cpk-j">Join</span></button>'}).join('');
+    l.querySelectorAll('.cpk-r').forEach(function(r){r.onclick=function(){join(list[+r.dataset.i])}})}
+  function join(a){
+    if(!a)return;close();
+    try{
+      var uid=String((a._account&&a._account.id)||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+      var key=String(a.name||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,60);
+      openCommunity({c:uid?'artist-u-'+uid:'artist-'+key,name:a.name,join:true});
+    }catch(e){try{showToast('Could not open the community, try again')}catch(x){}}}
+  window.openCommunityPicker=function(){var b=box();b.querySelector('#cpkQ').value='';fill('');b.classList.add('open')};
+})();
+</script>
+<style id="tbThreeIcons">
+/* Small devices: top header keeps only Settings, Notifications and Profile */
+@media(max-width:560px){
+  html body #topbar .topbar-nav > .aibtn,
+  html body #topbar .topbar-nav > .btn-upload-tiktok,
+  html body #topbar .topbar-nav > .tb-extra,
+  html body #topbar .topbar-nav > #fsBtn{display:none !important}
+  html body #topbar .topbar-nav{
+    flex:1 1 auto;justify-content:flex-end;gap:10px;overflow:visible;
+    -webkit-mask-image:none;mask-image:none;margin-left:auto;touch-action:auto}
+  html body #topbar .topbar-nav > button[onclick="openSettings()"]{order:1}
+  html body #topbar .topbar-nav > .topbar-bell-btn{order:2}
+  html body #topbar .topbar-nav > #topbarSigninBtn,
+  html body #topbar .topbar-nav > #topbarAvatar{order:3}
+}
+</style>
+<style id="wrHubCss">
+html #page-communityhub .wr-card{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:12px 0 4px;padding:14px 16px;border-radius:20px;cursor:pointer;color:#fff;background:linear-gradient(100deg,#0ea66b,#0891b2 38%,#7c3aed 72%,#c026d3);box-shadow:0 8px 24px -10px rgba(124,58,237,.7);-webkit-tap-highlight-color:transparent}
+html #page-communityhub .wr-card:active{transform:scale(.99)}
+</style>
+<script id="wrHubJs">
+(function(){
+  function sync(){try{var a=document.getElementById('wrCardSub'),b=document.getElementById('wrCardSubHub');if(a&&b&&a.textContent)b.textContent=a.textContent}catch(e){}}
+  var _r=window._wrRefreshCard;
+  if(typeof _r==='function')window._wrRefreshCard=function(){var r=_r.apply(this,arguments);sync();return r};
+  var _n=window.navigate;
+  if(typeof _n==='function')window.navigate=function(p){var r=_n.apply(this,arguments);if(p==='communityhub'){try{(window._wrRefreshCard||function(){})()}catch(e){}setTimeout(sync,80)}return r};
+  setInterval(sync,3000);
 })();
 </script>
 </body>
