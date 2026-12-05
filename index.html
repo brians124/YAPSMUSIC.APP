@@ -7848,13 +7848,14 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
     </svg>
     <span data-i18n="bn_studio">Studio</span>
   </div>
-  <div class="bn-item" id="bn-library" onclick="navigate('library');updateBottomNav('library')">
+  <div class="bn-item" id="bn-community" onclick="navigate('communityhub');updateBottomNav('communityhub')">
     <svg class="bn-svg-icon" viewBox="0 0 24 24">
-      <path class="bn-stroke" d="M9 17V5.2l10-2v11.8" stroke-width="1.8"/>
-      <circle class="bn-fill" cx="6.5" cy="17.5" r="3"/>
-      <circle class="bn-fill" cx="16.5" cy="15" r="3"/>
+      <circle class="bn-fill" cx="9" cy="8.4" r="3.1"/>
+      <path class="bn-fill" d="M2.8 19.2c.6-3.2 3-5 6.2-5s5.6 1.8 6.2 5z"/>
+      <path class="bn-stroke" d="M15.6 5.6a3 3 0 0 1 0 5.6M17.6 14.6c2 .5 3.4 2.2 3.8 4.6" stroke-width="1.8"/>
     </svg>
-    <span data-i18n="bn_library">My Music</span>
+    <i class="bn-dot" id="bnCommDot" aria-hidden="true"></i>
+    <span data-i18n="bn_community">Community</span>
   </div>
   <div class="bn-item" id="bn-profile" onclick="navigate('profile');updateBottomNav('profile')">
     <span class="bn-avatar" id="bnAvatar" aria-hidden="true"></span>
@@ -7888,8 +7889,14 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
         <div class="sbn-group sbn-solo" data-g="home" data-pages="home"><div class="sbn-head" onclick="navigate('home')"><i class="fas fa-home sbn-ico"></i><span>Home</span></div></div>
         <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')">Trending Songs</div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()">New Releases</div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')">Top Charts</div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')">Artists</div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')">Videos</div><div class="sbn-sub" data-pages="search" onclick="navigate('search')">Search</div></div></div>
         <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="" onclick="location.href='yaps-ai.html'">YAPS AI</div><div class="sbn-sub" data-pages="" onclick="openStudio()">DJ Studio</div><div class="sbn-sub" data-pages="" onclick="openSongCreator()">Song Creator</div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')">Upload Music</div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')">Earnings</div></div></div>
-        <div class="sbn-group" data-g="mymusic" data-pages="library device"><div class="sbn-head" onclick="sbnToggle('mymusic')"><i class="fas fa-headphones sbn-ico"></i><span>My Music</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="library" onclick="navigate('library')">Library &amp; Playlists</div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()">Downloads</div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();">Queue</div><div class="sbn-sub" data-pages="device" onclick="navigate('device')">On This Device</div></div></div>
-        <div class="sbn-group" data-g="profile" data-pages="profile"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')">My Profile</div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();">Edit Profile</div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();">Subscription</div></div></div>
+        <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')">Community Hub</div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})">Community Feed</div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})">Listeners Hub</div><div class="sbn-sub" data-pages="" onclick="navigate('artists')">Artists &amp; DJs</div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')">Groups</div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')">Messages</div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')">Notifications</div></div></div>
+        <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')">My Profile</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')">Liked Songs</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')">My Playlists</div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()">Downloads</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')">Listening History</div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();">Play Queue</div><div class="sbn-sub" data-pages="device" onclick="navigate('device')">On This Device</div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();">Edit Profile</div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();">Subscription</div></div></div>
+      </div>
+
+      <!-- state holders: shown/hidden by scripts for the owner account; the Profile page mirrors them -->
+      <div id="sbOwnerState" hidden aria-hidden="true">
+        <div class="sidebar-item" id="nav-dashboard" onclick="navigate('dashboard')" style="display:none;"></div>
+        <div class="sidebar-item" id="feedbackInboxLink" style="display:none;color:var(--accent);" onclick="openFeedbackInbox()"></div>
       </div>
 
       <div class="sidebar-section">
@@ -8548,7 +8555,7 @@ function sbnMark(page){
     <!-- LIBRARY PAGE -->
     <section class="page" id="page-library">
       <div class="library-header">
-        <h2 data-i18n="h_your_library">My Music</h2>
+        <div class="hx-hrow"><button type="button" class="hx-back" onclick="navigate('profile');updateBottomNav('profile')" aria-label="Back to Profile"><i class="fas fa-chevron-left" aria-hidden="true"></i><span>Profile</span></button><h2 data-i18n="h_your_library">My Music</h2></div>
         <div style="display:flex;align-items:center;gap:10px;">
           <button id="libraryNewPlaylistBtn" onclick="openCreatePlaylist()" style="display:none;align-items:center;gap:6px;background:var(--accent);color:#fff;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">
             <i class="fas fa-plus"></i> New Playlist
@@ -9153,6 +9160,27 @@ a.djx-row{color:inherit;text-decoration:none}
     <!-- YAPS CONNECT PAGE -->
     <section class="page" id="page-connect" aria-label="YAPS Connect"><div id="cnRoot"></div></section>
 
+    <!-- COMMUNITY HUB: the social centre. Every card opens an existing feature (Community chat, YAPS Connect, Messages, Notifications). Nothing here duplicates them. -->
+    <section class="page" id="page-communityhub" aria-label="Community">
+      <div class="hx-wrap">
+        <header class="hx-head"><span class="hx-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14c2 .6 3.5 2.3 3.5 5"/></svg></span><div><h2>Community</h2><p>Meet listeners, artists and DJs. Talk about the music you love.</p></div></header>
+        <div class="hx-hero" role="button" tabindex="0" onclick="openCommunity({artist:'',c:'yaps-connect',join:true})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunity({artist:'',c:'yaps-connect',join:true})}">
+          <span class="hx-hero-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/></svg></span>
+          <span class="hx-hero-tx"><b>Join the Listeners Hub</b><small>Say hello, ask for a song and join the conversation.</small></span>
+          <span class="hx-hero-go">Join</span>
+        </div>
+        <h3 class="hx-h">Explore</h3>
+        <div class="hx-grid">
+          <button type="button" class="hx-card hx-big" style="--c:#3b82f6;--c2:#1d4ed8" onclick="openCommunity({artist:'',c:''})"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="hx-tx"><span class="hx-t">Community Feed</span><span class="hx-d">Open discussions with artists, DJs and listeners</span></span></button>
+          <button type="button" class="hx-card hx-big" style="--c:#19e68c;--c2:#0ea5e9" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/></svg></span><span class="hx-tx"><span class="hx-t">Listeners Hub</span><span class="hx-d">One room for every YAPS listener</span></span></button>
+          <button type="button" class="hx-card hx-big" style="--c:#e040fb;--c2:#8b5cf6" onclick="navigate('artists')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></span><span class="hx-tx"><span class="hx-t">Artists &amp; DJs</span><span class="hx-d">Follow, message and join their communities</span></span><span class="hx-chips"><span class="hx-chip" role="button" tabindex="0" onclick="event.stopPropagation();djxOpenPage('djs')">DJs</span><span class="hx-chip" role="button" tabindex="0" onclick="event.stopPropagation();navigate('artists')">Artists</span></span></button>
+          <button type="button" class="hx-card hx-big" style="--c:#fb923c;--c2:#f43f5e" onclick="navigate('connect')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="9" r="2.6"/><circle cx="16.5" cy="9" r="2.6"/><circle cx="12" cy="14.5" r="2.6"/><path d="M3 19c.3-2 1.8-3.2 3.7-3.2M21 19c-.3-2-1.8-3.2-3.7-3.2M8.5 21c.4-2 1.7-3 3.5-3s3.1 1 3.5 3"/></svg></span><span class="hx-tx"><span class="hx-t">Groups</span><span class="hx-d">Find people, rooms and fan groups</span></span></button>
+          <button type="button" class="hx-card hx-big" id="hxMsgCard" style="--c:#22c55e;--c2:#12a63f" onclick="navigate('messages')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span><span class="hx-tx"><span class="hx-t">Messages</span><span class="hx-d">Chat privately with other users</span></span></button>
+          <button type="button" class="hx-card hx-big" id="hxNotifCard" style="--c:#f43f5e;--c2:#e040fb" onclick="navigate('notifications')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="hx-tx"><span class="hx-t">Notifications</span><span class="hx-d">Likes, follows, replies and releases</span></span></button>
+        </div>
+      </div>
+    </section>
+
     <!-- COMMUNITY CHAT PAGE (merged from community.html) -->
     <section class="page" id="page-community" aria-label="Community chat">
       <div class="cc-app" id="ccApp">
@@ -9302,6 +9330,12 @@ a.djx-row{color:inherit;text-decoration:none}
         <span class="wr-card-ico"><i class="fas fa-headphones"></i></span>
         <span class="wr-card-txt"><b>Your YAPS Wrapped</b><span id="wrCardSub">Your year in music, ready to share</span></span>
         <i class="fas fa-chevron-right wr-card-go"></i>
+      </div>
+      <!-- PROFILE HUB: My Music, Creator & Account, Settings & Support. Every card opens an existing page, tab or dialog. -->
+      <div class="hx-prof" id="profileHub">
+        <h3 class="hx-h">My Music<small>Your library</small></h3><div class="hx-grid hx-rows"><button type="button" class="hx-card hx-row" style="--c:#f43f5e;--c2:#e040fb" onclick="openLibraryTab('liked')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></span><span class="hx-tx"><span class="hx-t">Liked Songs</span><span class="hx-d">Songs you love</span></span></button><button type="button" class="hx-card hx-row" style="--c:#8b5cf6;--c2:#6366f1" onclick="openLibraryTab('playlists')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 11h11M4 16h6"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="M20 16.5V8"/></svg></span><span class="hx-tx"><span class="hx-t">My Playlists</span><span class="hx-d">Your collections</span></span></button><button type="button" class="hx-card hx-row" style="--c:#19e68c;--c2:#0ea5e9" onclick="_p2pGoToDownloads()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg></span><span class="hx-tx"><span class="hx-t">Downloads</span><span class="hx-d">Listen offline</span></span></button><button type="button" class="hx-card hx-row" style="--c:#fb923c;--c2:#f43f5e" onclick="hxRecent()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="hx-tx"><span class="hx-t">Recently Played</span><span class="hx-d">Pick up where you left</span></span></button><button type="button" class="hx-card hx-row" style="--c:#38bdf8;--c2:#6366f1" onclick="openLibraryTab('history')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4.5l3 1.8"/></svg></span><span class="hx-tx"><span class="hx-t">Listening History</span><span class="hx-d">Everything you played</span></span></button><button type="button" class="hx-card hx-row" style="--c:#2dd4bf;--c2:#0ea5e9" onclick="toggleQueue()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M4 12h12M4 17h7"/><path d="M16 15l5 3-5 3z"/></svg></span><span class="hx-tx"><span class="hx-t">Play Queue</span><span class="hx-d">What plays next</span></span></button></div>
+        <h3 class="hx-h">Creator &amp; Account<small>Uploads, earnings and audience</small></h3><div class="hx-grid hx-rows"><button type="button" class="hx-card hx-row" style="--c:#a855f7;--c2:#6d28d9" onclick="navigate('upload')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9L12 4.5 16.5 9M5 20h14"/></svg></span><span class="hx-tx"><span class="hx-t">My Uploads</span><span class="hx-d">Add and manage tracks</span></span></button><button type="button" class="hx-card hx-row" data-gate="creator" style="--c:#8b5cf6;--c2:#22d3ee;display:none" onclick="hxCreatorDash()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/></svg></span><span class="hx-tx"><span class="hx-t">Artist/DJ Dashboard</span><span class="hx-d">Plays, listeners, growth</span></span></button><button type="button" class="hx-card hx-row" style="--c:#19e68c;--c2:#22d3ee" onclick="navigate('earnings')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.7.8-2.7 2 0 3 5.6 1.5 5.6 4.4 0 1.2-1.2 2-2.9 2-1.4 0-2.5-.6-3-1.6M12 6v2M12 16v2"/></svg></span><span class="hx-tx"><span class="hx-t">Earnings</span><span class="hx-d">Tips and payouts</span></span></button><button type="button" class="hx-card hx-row" style="--c:#fbbf24;--c2:#f97316" onclick="openSubscriptionModal()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10.5H5.3z"/></svg></span><span class="hx-tx"><span class="hx-t">Subscription &amp; Premium</span><span class="hx-d">Plans and benefits</span></span></button><button type="button" class="hx-card hx-row" style="--c:#3b82f6;--c2:#1d4ed8" onclick="openFollowList('following')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14c2 .6 3.5 2.3 3.5 5"/></svg></span><span class="hx-tx"><span class="hx-t">Following &amp; Followers</span><span class="hx-d">Your audience and who you follow</span></span></button><button type="button" class="hx-card hx-row" style="--c:#f43f5e;--c2:#e040fb" onclick="navigate('notifications')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="hx-tx"><span class="hx-t">Notifications</span><span class="hx-d">Likes, follows and replies</span></span></button><button type="button" class="hx-card hx-row" data-mirror="feedbackInboxLink" style="--c:#38bdf8;--c2:#8b5cf6;display:none" onclick="openFeedbackInbox()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"/></svg></span><span class="hx-tx"><span class="hx-t">Feedback Inbox</span><span class="hx-d">Messages from users</span></span></button></div>
+        <h3 class="hx-h">Settings &amp; Support<small>Make YAPS yours</small></h3><div class="hx-grid hx-rows"><button type="button" class="hx-card hx-row" style="--c:#22d3ee;--c2:#6366f1" onclick="openSettings('account')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg></span><span class="hx-tx"><span class="hx-t">Account Settings</span><span class="hx-d">Email, password, account</span></span></button><button type="button" class="hx-card hx-row" style="--c:#22d3ee;--c2:#19e68c" onclick="openSettings('playback')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></span><span class="hx-tx"><span class="hx-t">Audio &amp; Playback</span><span class="hx-d">Quality, crossfade, autoplay</span></span></button><button type="button" class="hx-card hx-row" style="--c:#8b5cf6;--c2:#6366f1" onclick="openSettings('appearance')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.7 0-1 .8-1.5 1.8-1.5H17a3.5 3.5 0 0 0 3.5-3.5C20.5 6.7 16.8 3.5 12 3.5z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg></span><span class="hx-tx"><span class="hx-t">Appearance</span><span class="hx-d">Theme, colours, light or dark</span></span></button><button type="button" class="hx-card hx-row" style="--c:#e040fb;--c2:#8b5cf6" onclick="openSettings('privacy')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="hx-tx"><span class="hx-t">Privacy &amp; Security</span><span class="hx-d">Visibility and login</span></span></button><button type="button" class="hx-card hx-row" style="--c:#38bdf8;--c2:#6366f1" onclick="openHelpCenter()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5M12 16.8v.2"/></svg></span><span class="hx-tx"><span class="hx-t">Help &amp; Support</span><span class="hx-d">Guides and contact</span></span></button><button type="button" class="hx-card hx-row" style="--c:#22d3ee;--c2:#6366f1" onclick="openModal('about')"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span class="hx-tx"><span class="hx-t">About YAPS Music</span><span class="hx-d">Version, terms, privacy</span></span></button><button type="button" class="hx-card hx-row" data-tone="danger" style="--c:#f43f5e;--c2:#b91c1c" onclick="_confirmSidebarLogout()"><span class="hx-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H9M15 8l4 4-4 4M19 12H9.5"/></svg></span><span class="hx-tx"><span class="hx-t">Sign Out</span><span class="hx-d">Leave this account</span></span></button></div>
       </div>
       <!-- ACCOUNT HUB: swipeable glass cards. Holds everything the desktop sidebar has, so phones need no MENU button -->
       <div class="acct-hub" id="acctHub">
@@ -15494,7 +15528,7 @@ const _i18n = {
     nav_datasaver: 'Data Saver', nav_language: 'Language', nav_privacy: 'Privacy & Security',
     nav_helpcenter: 'Help Center', nav_report: 'Report a Problem', nav_feedback: 'Send Feedback',
     nav_about: 'About YAPSMusic', nav_share: 'Share App', nav_rate: 'Rate App', nav_invite: 'Invite Friends',
-    bn_home: 'Home', bn_search: 'Discover', bn_video: 'Video', bn_studio: 'Studio', bn_library: 'My Music', bn_profile: 'Profile',
+    bn_home: 'Home', bn_search: 'Discover', bn_video: 'Video', bn_studio: 'Studio', bn_library: 'My Music', bn_community: 'Community', bn_profile: 'Profile',
     badge_free: 'Free', badge_owner: 'Owner',
     search_ph: 'Search artists, tracks, playlists...'
   },
@@ -15514,7 +15548,7 @@ const _i18n = {
     nav_datasaver: 'Okutereeza Data', nav_language: 'Olulimi', nav_privacy: 'Eby\u2019Ekyama n\u2019Obukuumi',
     nav_helpcenter: 'Ekifo ky\u2019Obuyambi', nav_report: 'Waayo Ekizibu', nav_feedback: 'Tuwe Endowooza',
     nav_about: 'Ku YAPSMusic', nav_share: 'Gabana App', nav_rate: 'Wa App Emiwendo', nav_invite: 'Yita Mikwano',
-    bn_home: 'Awaka', bn_search: 'Zuula', bn_video: 'Vidiyo', bn_studio: 'Studio', bn_library: 'Omuziki Gwange', bn_profile: 'Profayiro',
+    bn_home: 'Awaka', bn_search: 'Zuula', bn_video: 'Vidiyo', bn_studio: 'Studio', bn_library: 'Omuziki Gwange', bn_community: 'Ekibiina', bn_profile: 'Profayiro',
     badge_free: 'Bwereere', badge_owner: 'Nnannyini',
     search_ph: 'Noonya bayimbi, ennyimba, playlisti...'
   },
@@ -15534,7 +15568,7 @@ const _i18n = {
     nav_datasaver: 'Kuokoa Data', nav_language: 'Lugha', nav_privacy: 'Faragha na Usalama',
     nav_helpcenter: 'Kituo cha Msaada', nav_report: 'Ripoti Tatizo', nav_feedback: 'Tuma Maoni',
     nav_about: 'Kuhusu YAPSMusic', nav_share: 'Shiriki Programu', nav_rate: 'Kadiria Programu', nav_invite: 'Alika Marafiki',
-    bn_home: 'Nyumbani', bn_search: 'Gundua', bn_video: 'Video', bn_studio: 'Studio', bn_library: 'Muziki Wangu', bn_profile: 'Wasifu',
+    bn_home: 'Nyumbani', bn_search: 'Gundua', bn_video: 'Video', bn_studio: 'Studio', bn_library: 'Muziki Wangu', bn_community: 'Jamii', bn_profile: 'Wasifu',
     badge_free: 'Bure', badge_owner: 'Mmiliki',
     search_ph: 'Tafuta wasanii, nyimbo, orodha za kucheza...'
   }
@@ -22231,12 +22265,12 @@ const _bnPageMap = {
   'video': 'bn-search',
   'search': 'bn-search', 'charts': 'bn-search', 'explore': 'bn-search',
   'ai-dj': 'bn-home',
-  'library': 'bn-library', 'playlist': 'bn-library',
-  'profile': 'bn-profile', 'notifications': 'bn-profile',
-  'messages': 'bn-profile', 'upload': 'bn-profile', 'artists': 'bn-search',
+  'library': 'bn-profile', 'playlist': 'bn-profile',
+  'profile': 'bn-profile', 'notifications': 'bn-community',
+  'messages': 'bn-community', 'upload': 'bn-profile', 'artists': 'bn-search',
   'quickvibes': 'bn-home', 'playlists': 'bn-home', 'new-releases': 'bn-home',
-  'device': 'bn-library', 'trending-videos': 'bn-search', 'new-videos': 'bn-search', 'studio-intro': 'bn-studio',
-  'earnings': 'bn-profile', 'dashboard': 'bn-profile', 'connect': 'bn-profile', 'community': 'bn-profile',
+  'device': 'bn-profile', 'trending-videos': 'bn-search', 'new-videos': 'bn-search', 'studio-intro': 'bn-studio',
+  'earnings': 'bn-profile', 'dashboard': 'bn-profile', 'connect': 'bn-community', 'community': 'bn-community', 'communityhub': 'bn-community',
 };
 function updateBottomNav(page) {
   document.querySelectorAll('.bn-item').forEach(b => b.classList.remove('active'));
@@ -38301,5 +38335,195 @@ html body #sidebar .sbn-group.here > .sbn-head .sbn-ico,html body #sidebar .side
 html body #sidebar .sidebar-footer .sidebar-item.logout-item .sb-ico{border-color:rgba(255,92,92,.45)}
 @media (min-width:900px) and (max-width:1023px){html body #sidebar .sbn-ico{width:36px;height:36px}}
 </style>
+<style id="sidebarAurora">
+/* Sidebar background = Aurora glow (green · cyan · purple · magenta) over the app's dark base */
+html body #sidebar{
+  background-color:var(--bg)!important;
+  background-image:
+    radial-gradient(120% 38% at 0% 0%,   rgba(25,230,140,.30) 0%, transparent 70%),
+    radial-gradient(110% 34% at 100% 30%, rgba(224,64,251,.24) 0%, transparent 70%),
+    radial-gradient(130% 40% at 0% 68%,  rgba(34,211,238,.18) 0%, transparent 70%),
+    radial-gradient(140% 44% at 100% 100%, rgba(139,92,246,.34) 0%, transparent 72%)!important;
+  background-repeat:no-repeat!important;
+}
+html body #sidebar .sidebar-footer{background:linear-gradient(180deg,transparent,rgba(5,7,18,.55))!important}
+html[data-mode="light"] body #sidebar{background-image:
+    radial-gradient(120% 38% at 0% 0%,   rgba(25,230,140,.22) 0%, transparent 70%),
+    radial-gradient(110% 34% at 100% 30%, rgba(224,64,251,.16) 0%, transparent 70%),
+    radial-gradient(130% 40% at 0% 68%,  rgba(34,211,238,.16) 0%, transparent 70%),
+    radial-gradient(140% 44% at 100% 100%, rgba(139,92,246,.22) 0%, transparent 72%)!important}
+html[data-mode="light"] body #sidebar .sidebar-footer{background:transparent!important}
+</style>
+<style id="genreImgChips">
+/* Category buttons with an artist picture (like the mood buttons in YouTube Music): picture on the left, name on the right */
+html body .stream-filters{gap:10px;padding-top:14px;padding-bottom:14px}
+html body .stream-filters .filter-chip.has-img{display:flex;align-items:center;gap:0;padding:0!important;height:52px;min-width:128px;border-radius:12px!important;overflow:hidden;
+  background:var(--card)!important;border:1px solid var(--border)!important;color:var(--text)!important;font-size:14px!important;font-weight:700!important;box-shadow:none!important;transition:border-color .2s,background .2s,transform .15s}
+html body .stream-filters .filter-chip.has-img:hover{border-color:var(--accent)!important;color:var(--text)!important}
+html body .stream-filters .filter-chip.has-img:active{transform:scale(.97)}
+html body .stream-filters .filter-chip.has-img.active{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.stream-filters .fc-img{flex:none;width:52px;height:52px;background:var(--card2)}
+.stream-filters .fc-img img{display:block;width:100%;height:100%;object-fit:cover}
+.stream-filters .fc-t{padding:0 16px 0 12px;white-space:nowrap}
+</style>
+<script>
+/* gives each genre button on Home one artist picture from that genre (a different artist per button where possible) */
+(function () {
+  var sig = '';
+  function pool(name) {
+    if (name === 'All') return tracks.slice();
+    var n = name.toLowerCase();
+    return tracks.filter(function (t) {
+      return String(t.genre || '').toLowerCase().indexOf(n) > -1 || (t.tags || []).some(function (g) { return String(g).toLowerCase().indexOf(n) > -1; });
+    });
+  }
+  function run() {
+    try {
+      if (typeof tracks === 'undefined' || !tracks.length) return;
+      var chips = document.querySelectorAll('.stream-filters .filter-chip');
+      if (!chips.length) return;
+      var s = tracks.length + ':' + chips.length; if (s === sig) return; sig = s;
+      var used = {};
+      chips.forEach(function (c) {
+        var m = /setFilter\(this,\s*'([^']*)'\)/.exec(c.getAttribute('onclick') || ''); if (!m) return;
+        var list = pool(m[1]), pick = null, i;
+        for (i = 0; i < list.length; i++) if (list[i].img && !used[list[i].img]) { pick = list[i]; break; }
+        if (!pick) pick = list.filter(function (t) { return t.img; })[0];
+        if (!pick) {   // nothing uploaded under this category yet: borrow a fresh artist picture so every button looks the same
+          for (i = 0; i < tracks.length; i++) if (tracks[i].img && !used[tracks[i].img]) { pick = tracks[i]; break; }
+          if (!pick) pick = tracks.filter(function (t) { return t.img; })[0];
+        }
+        if (!pick) return;
+        used[pick.img] = 1;
+        var t = c.querySelector('.fc-t');
+        if (!t) { var label = c.textContent.trim(); c.textContent = ''; t = document.createElement('span'); t.className = 'fc-t'; t.textContent = label; c.appendChild(t); }
+        var box = c.querySelector('.fc-img');
+        if (!box) { box = document.createElement('span'); box.className = 'fc-img'; c.insertBefore(box, c.firstChild); }
+        box.textContent = '';
+        var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = pick.img;
+        im.onerror = function () { c.classList.remove('has-img'); box.remove(); };
+        box.appendChild(im);
+        c.classList.add('has-img');
+      });
+    } catch (e) {}
+  }
+  run(); document.addEventListener('DOMContentLoaded', run); setInterval(run, 1500);   // re-runs when new songs arrive from the server
+})();
+</script>
+<style id="commProfileCss">
+/* ═══ Community hub + Profile hub (cards, headings) ═══ */
+.hx-wrap{max-width:860px;margin:0 auto;padding:14px 16px 28px}
+.hx-head{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+.hx-head-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6 60%,#e040fb);box-shadow:0 10px 22px -10px var(--accent)}
+.hx-head-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-head h2{font-size:22px;font-weight:800;line-height:1.15}
+.hx-head p{font-size:13px;color:var(--muted);margin-top:2px}
+.hx-hero{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#2f8eff 0%,#7c5cff 55%,#e040fb 100%);box-shadow:0 16px 34px -18px #7c5cff;transition:transform .15s}
+.hx-hero:active{transform:scale(.985)}
+.hx-hero-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.hx-hero-ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-hero-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hx-hero-tx b{font-size:16px;font-weight:800}
+.hx-hero-tx small{font-size:12.5px;opacity:.92;line-height:1.35}
+.hx-hero-go{flex:none;padding:8px 18px;border-radius:99px;background:#fff;color:#4338ca;font-size:13px;font-weight:800}
+.hx-h{display:flex;align-items:baseline;gap:10px;margin:22px 2px 10px;font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text)}
+.hx-h::before{content:"";align-self:center;width:4px;height:15px;border-radius:3px;background:linear-gradient(180deg,var(--accent),#8b5cf6)}
+.hx-h small{margin-left:auto;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.hx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.hx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hx-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:118px;text-align:left;border-radius:16px;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s,border-color .16s,box-shadow .16s}
+.hx-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 14px 26px -18px var(--c,var(--accent))}
+.hx-card:active{transform:scale(.97)}
+.hx-card:focus-visible,.hx-hero:focus-visible{outline:2px solid var(--accent-light,var(--accent));outline-offset:2px}
+.hx-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
+.hx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hx-t{font-size:14px;font-weight:800;line-height:1.2}
+.hx-d{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.hx-card::after{content:"";position:absolute;top:14px;right:14px;width:7px;height:7px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);opacity:.55}
+.hx-chips{display:flex;gap:6px;margin-top:auto}
+.hx-chip{padding:4px 11px;border-radius:99px;border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--accent-light,var(--accent));background:var(--card2,transparent)}
+.hx-chip:hover{border-color:var(--accent)}
+.hx-badge,.hx-card .msg-nav-badge{position:absolute;top:10px;right:30px;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:#f43f5e;transform:none}
+/* profile: compact rows */
+.hx-prof{max-width:640px;margin:0 auto 6px;padding:0 16px}
+.hx-prof .hx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hx-card.hx-row{flex-direction:row;align-items:center;gap:11px;min-height:0;padding:11px 12px}
+.hx-card.hx-row::after{top:50%;right:12px;margin-top:-4px}
+.hx-card.hx-row .hx-tx{padding-right:14px}
+.hx-card.hx-row .hx-t{font-size:13px}
+.hx-card.hx-row .hx-d{font-size:11px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.hx-card.hx-row .hx-ico{width:36px;height:36px;border-radius:11px}
+.hx-card.hx-row .hx-ico svg{width:19px;height:19px}
+.hx-card[data-tone="danger"] .hx-t{color:#f43f5e}
+@media (max-width:360px){.hx-prof .hx-grid{grid-template-columns:1fr}}
+/* library back button */
+.hx-hrow{display:flex;align-items:center;gap:10px;min-width:0}
+.hx-back{display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 9px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);font:700 12px inherit;font-family:inherit;cursor:pointer}
+.hx-back i{font-size:10px;color:var(--accent-light,var(--accent))}
+.hx-back:hover{border-color:var(--accent)}
+/* bottom nav: small unread dot on Community */
+#bottomNav .bn-item{position:relative}
+.bn-dot{display:none;position:absolute;top:6px;left:calc(50% + 7px);width:9px;height:9px;border-radius:50%;background:#f43f5e;border:2px solid var(--bg,#050712);pointer-events:none}
+.bn-dot.on{display:block}
+html[data-mode="light"] .hx-hero-go{color:#4338ca}
+</style>
+<script id="commProfileJs">
+/* Navigation glue for the Profile hub and Community hub. Everything below only points at features that already exist. */
+(function () {
+  /* open one tab of My Music (now reached from Profile) */
+  window.openLibraryTab = function (tab) {
+    try { navigate('library'); updateBottomNav('profile'); } catch (e) { return; }
+    setTimeout(function () {
+      var tabs = document.querySelectorAll('#page-library .lib-tab');
+      var el = Array.prototype.find.call(tabs, function (t) { return (t.getAttribute('onclick') || '').indexOf("'" + tab + "'") > -1; });
+      if (el && typeof libTab === 'function') libTab(el, tab);
+    }, 50);
+  };
+  /* Recently Played lives on Home, so go there and scroll to it */
+  window.hxRecent = function () {
+    try { navigate('home'); updateBottomNav('home'); } catch (e) { return; }
+    setTimeout(function () { try { window.hubGo('home', 'recent'); } catch (e) {} }, 120);
+  };
+  /* Artist/DJ dashboard: the owner dashboard for the owner, the artist tools page for artist and DJ accounts */
+  window.hxCreatorDash = function () {
+    try {
+      if (typeof _isOwner === 'function' && _isOwner()) { navigate('dashboard'); updateBottomNav('profile'); return; }
+      if (typeof _isArtistAccount === 'function' && _isArtistAccount()) { navigate('upload'); updateBottomNav('profile'); return; }
+      if (typeof _artistOnlyPrompt === 'function') _artistOnlyPrompt();
+    } catch (e) {}
+  };
+  /* show Creator-only and owner-only cards when they apply */
+  function gate() {
+    var creator = false;
+    try { creator = (typeof _isOwner === 'function' && _isOwner()) || (typeof _isArtistAccount === 'function' && _isArtistAccount()); } catch (e) {}
+    document.querySelectorAll('.hx-card[data-gate="creator"]').forEach(function (c) { c.style.display = creator ? '' : 'none'; });
+    document.querySelectorAll('.hx-card[data-mirror]').forEach(function (c) {
+      var src = document.getElementById(c.getAttribute('data-mirror'));
+      c.style.display = (src && getComputedStyle(src).display !== 'none') ? '' : 'none';
+    });
+  }
+  /* unread numbers on the Community cards and a dot on the Community tab */
+  function badge(host, n) {
+    if (!host) return;
+    var b = host.querySelector('.hx-badge');
+    if (!b) { b = document.createElement('span'); b.className = 'hx-badge'; host.appendChild(b); }
+    b.textContent = n > 99 ? '99+' : n; b.style.display = n > 0 ? '' : 'none';
+  }
+  function counts() {
+    var m = window._unreadMsgCount || 0, n = 0;
+    var bell = document.querySelector('.topbar-bell-badge');
+    if (bell && bell.style.display !== 'none') n = parseInt(bell.textContent, 10) || 0;
+    badge(document.getElementById('hxMsgCard'), m);
+    badge(document.getElementById('hxNotifCard'), n);
+    var dot = document.getElementById('bnCommDot'); if (dot) dot.classList.toggle('on', (m + n) > 0);
+    gate();
+  }
+  setInterval(counts, 2500);
+  document.addEventListener('DOMContentLoaded', function () { counts(); setTimeout(counts, 1200); });
+  var _n = window.navigate;
+  if (typeof _n === 'function') window.navigate = function (page) { var r = _n.apply(this, arguments); if (page === 'communityhub' || page === 'profile') counts(); return r; };
+})();
+</script>
 </body>
 </html>
