@@ -81,7 +81,7 @@ html:not(.yl-skip){background:#02040f}html[data-mode="light"]:not(.yl-skip){back
 <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 
-<!-- Open Graph for sharing (Facebook, WhatsApp, LinkedIn, etc.) -->
+<!-- Open Graph for sharing (Facebook, LinkedIn, etc.) -->
 <meta property="og:title" content="YAPS Music (YAPSMusic): Stream Ugandan &amp; African Music Free">
 <meta property="og:description" content="YAPS Music (YAPSMusic) is a free music streaming app with YAPS AI, your AI DJ, for Ugandan and African music: Afrobeats, Luganda Pop, Hip-Hop, Bongo Flava and more. Stream, download, discover artists, DJ and upload your own music.">
 <meta property="og:type" content="website">
@@ -5596,7 +5596,7 @@ html[data-mode="light"] { --yai-art-bg: #fdfefe; --yai-art: url("images/yaps-ai-
   color: #fff; font-size: 11px; font-weight: 700; border-radius: 12px;
 }
 
-/* ── Voice messages (WhatsApp-style) ── */
+/* ── Voice messages ── */
 .msg-mic-btn {
   width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
   color: #fff; display: flex; align-items: center; justify-content: center;
@@ -5657,7 +5657,7 @@ html[data-mode="light"] { --yai-art-bg: #fdfefe; --yai-art: url("images/yaps-ai-
 .msg-bubble.theirs .msg-voice-bar-fill { background: var(--accent); }
 .msg-voice-duration { font-size: 11px; opacity: 0.85; flex-shrink: 0; min-width: 28px; }
 
-/* Fullscreen media viewer (tap to zoom, like WhatsApp) */
+/* Fullscreen media viewer (tap to zoom) */
 .msg-media-viewer {
   position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999;
   display: none; align-items: center; justify-content: center; padding: 20px;
@@ -7782,7 +7782,7 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
     </div>
     <button class="topbar-icon-btn hbtn" id="fsBtn" aria-label="Fullscreen" title="Fullscreen"><i class="fas fa-expand"></i></button>
     <button class="topbar-icon-btn" onclick="openSettings()" title="Settings" aria-label="Settings">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z"/></svg>
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tbAuroraG" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#19e68c"/><stop offset=".35" stop-color="#22d3ee"/><stop offset=".68" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z"/></svg>
     </button>
     <!-- swipe-left extras (small phones only) -->
     <button class="topbar-icon-btn tb-extra" onclick="navigate('explore')" title="Explore" aria-label="Explore"><i class="fas fa-compass"></i></button>
@@ -8937,14 +8937,18 @@ a.djx-row{color:inherit;text-decoration:none}
         </div>
         <input type="file" id="chatMediaInput" accept="image/*" style="display:none" onchange="handleChatMediaSelect(event)">
         <input type="file" id="chatVideoInput" accept="video/*" style="display:none" onchange="handleChatMediaSelect(event)">
+        <input type="file" id="chatCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleChatMediaSelect(event)">
 
         <div class="chat-emoji" id="chatEmoji" hidden role="group" aria-label="Emoji"></div>
         <div class="msg-chat-input-row" id="chatInputRow">
-          <div class="msg-attach-btn" onclick="toggleAttachMenu()" title="Send photo, video or song"><i class="fas fa-paperclip"></i></div>
-          <div class="msg-attach-btn" id="chatEmoBtn" role="button" tabindex="0" aria-label="Emoji" aria-pressed="false" title="Emoji"><i class="fas fa-face-smile"></i></div>
-          <input type="text" id="chatInput" placeholder="Message…" oninput="_toggleChatSendMic()" onkeydown="if(event.key==='Enter')sendChatMessage()">
-          <div class="msg-chat-send-btn" id="chatSendBtn" style="display:none;" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></div>
-          <div class="msg-mic-btn" id="chatMicBtn" onclick="startVoiceRecording()" title="Record voice message"><i class="fas fa-microphone"></i></div>
+          <div class="msg-pill">
+            <div class="msg-attach-btn" id="chatEmoBtn" role="button" tabindex="0" aria-label="Emoji" aria-pressed="false" title="Emoji"><i class="far fa-face-smile"></i></div>
+            <input type="text" id="chatInput" placeholder="Message" aria-label="Message" enterkeyhint="send" autocomplete="off" oninput="_toggleChatSendMic()" onkeydown="if(event.key==='Enter')sendChatMessage()">
+            <div class="msg-attach-btn" onclick="toggleAttachMenu()" role="button" tabindex="0" aria-label="Attach photo, video or song" title="Attach photo, video or song"><i class="fas fa-paperclip"></i></div>
+            <div class="msg-attach-btn msg-cam-btn" id="chatCamBtn" onclick="triggerChatCamera()" role="button" tabindex="0" aria-label="Take a photo" title="Camera"><i class="fas fa-camera"></i></div>
+          </div>
+          <div class="msg-chat-send-btn" id="chatSendBtn" style="display:none;" onclick="sendChatMessage()" role="button" aria-label="Send"><i class="fas fa-paper-plane"></i></div>
+          <div class="msg-mic-btn" id="chatMicBtn" onclick="startVoiceRecording()" role="button" aria-label="Record voice message" title="Record voice message"><i class="fas fa-microphone"></i></div>
         </div>
 
         <!-- Voice recording bar — swaps in for the input row while recording -->
@@ -9198,14 +9202,14 @@ a.djx-row{color:inherit;text-decoration:none}
         </div>
         <div class="cc-emoji" id="ccEmoji" hidden role="group" aria-label="Emoji"></div>
         <form class="cc-form" id="ccForm" autocomplete="off">
-          <div class="cc-tools" id="ccTools" role="toolbar" aria-label="Chat tools">
-            <button type="button" class="cc-tool" id="ccEmo" aria-label="Emoji" aria-pressed="false"><i class="far fa-face-smile" aria-hidden="true"></i> Emoji</button>
-            <button type="button" class="cc-tool" id="ccNow" aria-label="Share the song I am playing"><i class="fas fa-headphones" aria-hidden="true"></i> Share song</button>
-            <button type="button" class="cc-tool" id="ccVoice" aria-label="Record a voice message"><i class="fas fa-microphone" aria-hidden="true"></i> <span id="ccVoiceLbl">Voice</span></button>
-            <button type="button" class="cc-tool cc-vcancel" id="ccVoiceX" hidden aria-label="Cancel recording"><i class="fas fa-trash" aria-hidden="true"></i> Cancel</button>
-            <button type="button" class="cc-tool cc-req" id="ccReq" hidden aria-label="Request a song" title="Request a song for the DJ"><i class="fas fa-music" aria-hidden="true"></i> Request song</button>
+          <div class="cc-pill">
+            <button type="button" class="cc-ico" id="ccEmo" aria-label="Emoji" aria-pressed="false" title="Emoji"><i class="far fa-face-smile" aria-hidden="true"></i></button>
+            <textarea class="cc-input" id="ccInput" rows="1" maxlength="1000" placeholder="Message" aria-label="Message" enterkeyhint="send"></textarea>
+            <button type="button" class="cc-ico cc-req" id="ccReq" hidden aria-label="Request a song" title="Request a song for the DJ"><i class="fas fa-music" aria-hidden="true"></i></button>
+            <button type="button" class="cc-ico" id="ccNow" aria-label="Share the song I am playing" title="Share the song I am playing"><i class="fas fa-headphones" aria-hidden="true"></i></button>
           </div>
-          <textarea class="cc-input" id="ccInput" rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Type a message" enterkeyhint="send"></textarea>
+          <button type="button" class="cc-vx" id="ccVoiceX" hidden aria-label="Cancel recording" title="Cancel recording"><i class="fas fa-trash" aria-hidden="true"></i></button>
+          <button type="button" class="cc-round" id="ccVoice" aria-label="Record a voice message" title="Record a voice message"><i class="fas fa-microphone" aria-hidden="true"></i><span id="ccVoiceLbl">Voice</span></button>
           <button class="cc-send" id="ccSend" type="submit" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
         </form>
         <div class="cc-signin" id="ccSignin" hidden><span>Sign in to join the conversation</span><button class="cc-btn" type="button" onclick="goAuth('signin')">Sign in</button></div>
@@ -9259,7 +9263,7 @@ a.djx-row{color:inherit;text-decoration:none}
           <div class="gv-hero" style="--img:url(images/giveaway-hero.jpg)"><div class="gv-copy">
             <p class="gv-eye">Music to the World, from Uganda</p><h2>Listen. Play. <span>Win gifts.</span></h2>
             <p>Test what you know about YAPS Music in a short quiz. Enter the giveaway for a chance to win.</p>
-            <div class="gv-cta"><button type="button" class="gv-btn" id="gvPlay">Play the quiz</button><a class="gv-btn wa" id="gvShare" target="_blank" rel="noopener noreferrer" href="#">Share on WhatsApp</a></div>
+            <div class="gv-cta"><button type="button" class="gv-btn" id="gvPlay">Play the quiz</button><a class="gv-btn wa" id="gvShare" target="_blank" rel="noopener noreferrer" href="#">Share</a></div>
             <p class="gv-credit">Promotional image. The gifts shown are examples. Each giveaway lists the gifts YAPS has confirmed.</p></div></div>
           <details class="gv-det"><summary>How winning works</summary><div class="gv-in"><p id="gvDates"></p><ol>
             <li><b>Answer a few questions</b>Tell us about yourself and how you use YAPS Music, then take the quiz.</li>
@@ -9438,7 +9442,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})(
 #page-studio-intro .sxq-b:last-child{grid-column:1/-1}
 </style>
 <div class="sxq" id="sxQuick3"><button type="button" class="sxq-b" data-go="producer"><i class="fas fa-sliders-h" aria-hidden="true"></i><span>Producer</span></button><button type="button" class="sxq-b" data-go="earn"><i class="fas fa-coins" aria-hidden="true"></i><span>Earn</span></button><button type="button" class="sxq-b" data-go="dj"><i class="fas fa-compact-disc" aria-hidden="true"></i><span>Virtual DJ</span></button></div>
-<div class="stc" id="sxTools"><h2 class="stc-h"><span>Studio Tools</span></h2><p class="stc-sub">Powerful tools to create, produce and enhance your music</p><div class="stc-grid"><div class="stc-c stc-pop"><span class="stc-pill"><i class="fas fa-star" aria-hidden="true"></i> Popular</span><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-microchip" aria-hidden="true"></i><img src="images/studio-ai.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Generate complete songs using text prompts, music genres, moods and vocal preferences.</small></span><b>AI Song Creator</b><button type="button" class="stc-open" data-go="ai" aria-label="Open ai studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-drum" aria-hidden="true"></i><img src="images/studio-beat.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Create custom beats, drum patterns, rhythms and instrumental tracks.</small></span><b>Beat Maker</b><button type="button" class="stc-open" data-go="beat" aria-label="Open beat studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-pen-nib" aria-hidden="true"></i><img src="images/studio-lyrics.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Write, generate and improve song lyrics, including verses, choruses, hooks and bridges.</small></span><b>Lyrics Studio</b><button type="button" class="stc-open" data-go="lyrics" aria-label="Open lyrics studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-music" aria-hidden="true"></i><img src="images/studio-melody.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Generate original melodies and musical ideas for different genres and instruments.</small></span><b>Melody Creator</b><button type="button" class="stc-open" data-go="melody" aria-label="Open melody studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-record-vinyl" aria-hidden="true"></i><img src="images/studio-remix.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Transform existing music using remix styles, tempo adjustments and audio effects.</small></span><b>AI Music Remixer</b><button type="button" class="stc-open" data-go="remix" aria-label="Open remix studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-layer-group" aria-hidden="true"></i><img src="images/studio-arrange.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Arrange music into intros, verses, choruses, bridges and outros using a visual timeline.</small></span><b>Music Arranger</b><button type="button" class="stc-open" data-go="arrange" aria-label="Open arrange studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-guitar" aria-hidden="true"></i><img src="images/studio-instrument.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Create musical patterns using drums, piano, guitar and bass.</small></span><b>Instrument Studio</b><button type="button" class="stc-open" data-go="instrument" aria-label="Open instrument studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-bullhorn" aria-hidden="true"></i><img src="images/studio-fx.png" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('.png','.jpg')}else{this.remove()}"><small class="stc-tip">Generate sound effects, transitions, musical intros and background audio for songs and videos.</small></span><b>Sound Effects Studio</b><button type="button" class="stc-open" data-go="fx" aria-label="Open fx studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div></div>
+<div class="stc" id="sxTools"><h2 class="stc-h"><span>Studio Tools</span></h2><p class="stc-sub">Powerful tools to create, produce and enhance your music</p><div class="stc-grid"><div class="stc-c stc-pop"><span class="stc-pill"><i class="fas fa-star" aria-hidden="true"></i> Popular</span><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-microchip" aria-hidden="true"></i><img data-n="ai" alt="" loading="lazy" decoding="async"><small class="stc-tip">Generate complete songs using text prompts, music genres, moods and vocal preferences.</small></span><b>AI Song Creator</b><button type="button" class="stc-open" data-go="ai" aria-label="Open ai studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-drum" aria-hidden="true"></i><img data-n="beat" alt="" loading="lazy" decoding="async"><small class="stc-tip">Create custom beats, drum patterns, rhythms and instrumental tracks.</small></span><b>Beat Maker</b><button type="button" class="stc-open" data-go="beat" aria-label="Open beat studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-pen-nib" aria-hidden="true"></i><img data-n="lyrics" alt="" loading="lazy" decoding="async"><small class="stc-tip">Write, generate and improve song lyrics, including verses, choruses, hooks and bridges.</small></span><b>Lyrics Studio</b><button type="button" class="stc-open" data-go="lyrics" aria-label="Open lyrics studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-music" aria-hidden="true"></i><img data-n="melody" alt="" loading="lazy" decoding="async"><small class="stc-tip">Generate original melodies and musical ideas for different genres and instruments.</small></span><b>Melody Creator</b><button type="button" class="stc-open" data-go="melody" aria-label="Open melody studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-record-vinyl" aria-hidden="true"></i><img data-n="remix" alt="" loading="lazy" decoding="async"><small class="stc-tip">Transform existing music using remix styles, tempo adjustments and audio effects.</small></span><b>AI Music Remixer</b><button type="button" class="stc-open" data-go="remix" aria-label="Open remix studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-layer-group" aria-hidden="true"></i><img data-n="arrange" alt="" loading="lazy" decoding="async"><small class="stc-tip">Arrange music into intros, verses, choruses, bridges and outros using a visual timeline.</small></span><b>Music Arranger</b><button type="button" class="stc-open" data-go="arrange" aria-label="Open arrange studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-guitar" aria-hidden="true"></i><img data-n="instrument" alt="" loading="lazy" decoding="async"><small class="stc-tip">Create musical patterns using drums, piano, guitar and bass.</small></span><b>Instrument Studio</b><button type="button" class="stc-open" data-go="instrument" aria-label="Open instrument studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div><div class="stc-c"><span class="stc-art" role="button" tabindex="0" aria-label="Show description"><i class="fas fa-bullhorn" aria-hidden="true"></i><img data-n="fx" alt="" loading="lazy" decoding="async"><small class="stc-tip">Generate sound effects, transitions, musical intros and background audio for songs and videos.</small></span><b>Sound Effects Studio</b><button type="button" class="stc-open" data-go="fx" aria-label="Open fx studio">Open Studio <i class="fas fa-chevron-right" style="font-size:10px" aria-hidden="true"></i></button></div></div></div>
 </div>
         <div class="stp-made" id="stpMade" style="display:none"><div class="stp-how-h"><span class="y3d y3d-s y3d-g y3d-live">Made in YAPS Studio</span></div><div class="stp-mrow" id="stpMadeRow"></div></div>
       </div>
@@ -17784,7 +17788,7 @@ function toggleRepost(idx, btn) {
 // ── NATIVE SHARE ──
 // trackId is optional so existing calls (e.g. video share) still work unchanged;
 // when it's provided the shared link deep-links straight to that song.
-/* Share card: a 1080x1350 picture (cover, title, artist, "Listen on YAPS Music") that looks good in WhatsApp status / Instagram / TikTok.
+/* Share card: a 1080x1350 picture (cover, title, artist, "Listen on YAPS Music") that looks good as a status / Instagram / TikTok.
    If the cover can't be read (blocked by CORS or offline) the card still renders with a gradient + initials. */
 function _yapsLoadImg(src, ms) {
   return new Promise(res => {
@@ -21063,7 +21067,7 @@ async function shareCurrentTrackToChat() {
   showToast(`Shared "${t.title}"`);
 }
 
-/* ── Attach menu (Photo / Video / Song) — WhatsApp-style '+' button ── */
+/* ── Attach menu (Photo / Video / Song) — '+' button ── */
 function toggleAttachMenu() {
   document.getElementById('chatAttachMenu').classList.toggle('open');
 }
@@ -21147,11 +21151,12 @@ async function handleChatMediaSelect(event) {
   }
 }
 
-/* ── Voice messages (WhatsApp-style) ── */
+/* ── Voice messages ── */
 function _toggleChatSendMic() {
   const hasText = (document.getElementById('chatInput').value || '').trim().length > 0;
   document.getElementById('chatSendBtn').style.display = hasText ? 'flex' : 'none';
   document.getElementById('chatMicBtn').style.display  = hasText ? 'none' : 'flex';
+  document.getElementById('chatInputRow').classList.toggle('has-text', hasText);
 }
 
 let _voiceRecorder   = null;
@@ -24622,9 +24627,9 @@ async function yvSubmitUpload() {
         </div>
       </div>
       <div class="yv-share-icons">
-        <div class="yv-share-icon-btn" onclick="showToast('WhatsApp'); yvCloseShare()">
+        <div class="yv-share-icon-btn" onclick="showToast('Chat'); yvCloseShare()">
           <div class="si-circle" style="background:#25d366"><i class="fab fa-whatsapp"></i></div>
-          <div class="si-label">WhatsApp</div>
+          <div class="si-label">Chat</div>
         </div>
         <div class="yv-share-icon-btn" onclick="showToast('Twitter/X'); yvCloseShare()">
           <div class="si-circle" style="background:#000"><i class="fab fa-x-twitter" style="font-size:18px">𝕏</i></div>
@@ -27021,7 +27026,7 @@ function _cpRenderList() {
     <div class="cp-line"><button class="cp-btn pri" onclick="_cpShowCreate()"><i class="fas fa-plus"></i> New playlist</button><button class="cp-btn" onclick="_cpShowJoin()"><i class="fas fa-key"></i> Join with code</button></div>
     <div id="cpForm"></div>
     ${_cp.err ? `<div class="cp-empty" style="color:#ef5350">${_cpE(_cp.err)}</div>` : ''}
-    ${L === null ? '<div class="cp-empty">Loading…</div>' : (!L.length && !_cp.err ? '<div class="cp-empty">No collaborative playlists yet.<br>Create one, then send the invite link on WhatsApp.</div>' : L.map(p => `
+    ${L === null ? '<div class="cp-empty">Loading…</div>' : (!L.length && !_cp.err ? '<div class="cp-empty">No collaborative playlists yet.<br>Create one, then send the invite link to your friends.</div>' : L.map(p => `
       <div class="cp-card" onclick="_cpOpenDetail('${p.id}')">${p.img ? `<img src="${_cpE(p.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<div class="ph"></div>'}
         <div class="t"><b>${_cpE(p.name)}</b><span>${p.n} song${p.n === 1 ? '' : 's'} · ${p.members} member${p.members === 1 ? '' : 's'}${p.role === 'owner' ? ' · You own it' : ''}</span></div><i class="fas fa-chevron-right" style="color:var(--dim)"></i></div>`).join(''))}`;
   body._mine = mine;
@@ -27104,7 +27109,7 @@ function _cpPaintHead() {
   el.innerHTML = `<div class="cp-h">${_cpE(_cp.cur.name || '')}</div><div class="cp-sub">${_cp.rows.length} song${_cp.rows.length === 1 ? '' : 's'} · ${_cp.members.length || 1} member${(_cp.members.length || 1) === 1 ? '' : 's'}${names.length ? ': ' + names.slice(0, 5).map(_cpE).join(', ') + (names.length > 5 ? ' +' + (names.length - 5) : '') : ''}</div>`;
   const inv = document.getElementById('cpInvite');
   if (inv && _cp.cur.join_code) inv.innerHTML = `<div class="cp-inv"><div class="cp-sub" style="text-align:center;margin:0">Invite friends with this code</div><div class="cp-code">${_cpE(_cp.cur.join_code)}</div>
-    <div class="cp-line" style="margin:0"><button class="cp-btn pri" onclick="_cpInvite('wa')"><i class="fab fa-whatsapp"></i> WhatsApp</button><button class="cp-btn" onclick="_cpInvite('share')"><i class="fas fa-share-nodes"></i> Share link</button></div></div>`;
+    <div class="cp-line" style="margin:0"><button class="cp-btn pri" onclick="_cpInvite('wa')"><i class="fab fa-whatsapp"></i> Chat</button><button class="cp-btn" onclick="_cpInvite('share')"><i class="fas fa-share-nodes"></i> Share link</button></div></div>`;
 }
 function _cpPaintFoot() {
   const el = document.getElementById('cpFoot'); if (!el || !_cp.cur) return;
@@ -27500,7 +27505,7 @@ function _wrClose() {
   document.body.style.overflow = '';
 }
 
-/* ── 4) Share card: a 1080×1920 picture for WhatsApp / Instagram / TikTok stories ──────── */
+/* ── 4) Share card: a 1080×1920 picture for Instagram / TikTok stories ──────── */
 function _wrLoadImg(src) {
   return new Promise(res => {
     if (!src) return res(null);
@@ -27561,7 +27566,7 @@ async function _wrShare() {
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + ' ' + url }); return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      showToast('Card saved. Post it on your WhatsApp status or Instagram story');
+      showToast('Card saved. Post it on your status or Instagram story');
       return;
     }
     if (navigator.share) { await navigator.share({ text, url }); return; }
@@ -29447,7 +29452,7 @@ h1, h2, h3, h4, h5, h6,
   const su = u => { u = String(u == null ? '' : u).trim(); return /^https:\/\/[^\s"'<>`\\]+$/i.test(u) ? u : ''; };
   function contactLinks(d){
     const c = d.contact||{}, L = d.links||{}, out = [];
-    if (su(L.whatsapp)) out.push(`<a href="${esc(su(L.whatsapp))}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp</a>`);
+    if (su(L.whatsapp)) out.push(`<a href="${esc(su(L.whatsapp))}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Chat</a>`);
     if (c.phone) out.push(`<a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}"><i class="fas fa-phone"></i> Call</a>`);
     if (c.email) out.push(`<a href="mailto:${esc(c.email)}"><i class="fas fa-envelope"></i> Email</a>`);
     if (su(c.website)) out.push(`<a href="${esc(su(c.website))}" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> Website</a>`);
@@ -29482,7 +29487,7 @@ h1, h2, h3, h4, h5, h6,
     const d = curDJ, host = $('djx-profile'); if (!d||!host) return;
     const isP = d.kind==='promoter';
     const list = isP ? [] : mixesOf(d), isF = follows.has(d.key);
-    const links = [['instagram','fa-instagram','Instagram'],['youtube','fa-youtube','YouTube'],['tiktok','fa-tiktok','TikTok'],['whatsapp','fa-whatsapp','WhatsApp'],['twitter','fa-x-twitter','X'],['facebook','fa-facebook','Facebook']]
+    const links = [['instagram','fa-instagram','Instagram'],['youtube','fa-youtube','YouTube'],['tiktok','fa-tiktok','TikTok'],['whatsapp','fa-whatsapp','Chat'],['twitter','fa-x-twitter','X'],['facebook','fa-facebook','Facebook']]
       .filter(x=>su(d.links[x[0]]) && !(isP && x[0]==='whatsapp')).map(x=>`<a href="${esc(su(d.links[x[0]]))}" target="_blank" rel="noopener noreferrer"><i class="fab ${x[1]}"></i> ${x[2]}</a>`).concat(isP?contactLinks(d):[]).join('');
     let body;
     if (isP) body = promoterBody(d);
@@ -29506,7 +29511,7 @@ h1, h2, h3, h4, h5, h6,
       ${links?`<div class="djx-links">${links}</div>`:''}</div></div>
       <div class="djx-tabs">${tabList.map(t=>`<button type="button" class="djx-tab ${profTab===t?'active':''}" data-ptab="${t}">${tabName[t]}</button>`).join('')}</div>${body}`;
   }
-  /* booking / connect request: pre-written message, sent through the promoter's WhatsApp or email when added, else shared or copied */
+  /* booking / connect request: pre-written message, sent through the promoter's chat or email when added, else shared or copied */
   function openBook(d){
     const me = (()=>{ try{ return (window.currentUser&&(currentUser.name||currentUser.username))||''; }catch(e){ return ''; } })();
     ov.innerHTML = `<div class="djx-sheet" role="dialog" aria-label="Request to ${esc(d.name)}">
@@ -29531,7 +29536,7 @@ h1, h2, h3, h4, h5, h6,
   }
   function followUp(d, text){
     const wa = d.links.whatsapp, em = d.contact.email;
-    if (wa) { window.open(wa + (wa.indexOf('?')<0?'?':'&') + 'text=' + encodeURIComponent(text), '_blank', 'noopener'); showToast('Opening WhatsApp'); }
+    if (wa) { window.open(wa + (wa.indexOf('?')<0?'?':'&') + 'text=' + encodeURIComponent(text), '_blank', 'noopener'); showToast('Opening chat'); }
     else if (em) { location.href = 'mailto:'+em+'?subject='+encodeURIComponent('YAPS Music request')+'&body='+encodeURIComponent(text); }
     else if (navigator.share) navigator.share({ title:'Request to '+d.name, text }).catch(()=>{});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>showToast('Request copied. Send it to '+d.name),()=>showToast(text));
@@ -30213,7 +30218,7 @@ share=async t=>{const u=location.origin+location.pathname,d={title:'YAPSMusic',t
 tg=(k,l,s,x)=>Object.assign({t:'toggle',k,l,s},x),
 sel=(k,l,o,x)=>Object.assign({t:'select',k,l,o,s:''},x),
 ac=(l,s,a,x)=>Object.assign({t:'action',l,s,a},x),inf=(l,f)=>({t:'info',l,f});
-const feedback=type=>authedless(async()=>{const m=await dlg({title:type==='bug'?'Report a Problem':type==='contact'?'Contact YAPSMusic':'Send Feedback',msg:'Tell us what happened or what you think.',input:'area',ph:'Your message…',ok:'Send'});if(m){const ok=await sendUserFeedback(type,m);toast(ok?'Thanks, sent!':'Saved, will send when online');if(await dlg({title:'Also send on WhatsApp?',msg:'For a faster reply, open WhatsApp with your message ready to send to the YAPS team.',ok:'Open WhatsApp'}))window.open(feedbackWhatsAppUrl(type,m),'_blank')}});
+const feedback=type=>authedless(async()=>{const m=await dlg({title:type==='bug'?'Report a Problem':type==='contact'?'Contact YAPSMusic':'Send Feedback',msg:'Tell us what happened or what you think.',input:'area',ph:'Your message…',ok:'Send'});if(m){const ok=await sendUserFeedback(type,m);toast(ok?'Thanks, sent!':'Saved, will send when online');if(await dlg({title:'Also send as a chat message?',msg:'For a faster reply, open a chat with your message ready to send to the YAPS team.',ok:'Open chat'}))window.open(feedbackWhatsAppUrl(type,m),'_blank')}});
 function authedless(f){return f}
 window.openFeedback=type=>feedback(type)();
 async function signOut(){if(!U()){close();openModal('auth');return}if(await dlg({title:'Sign out?',msg:'You will return to guest mode on this device.',ok:'Sign out'})){close();typeof _confirmSidebarLogoutSilent==='function'?_confirmSidebarLogoutSilent():doSignOut()}}
@@ -33974,7 +33979,7 @@ function add(rows, force) {
   if (stick) toBottom(!!force);
 }
 function showEmpty() { $("ccLog").innerHTML = '<div class="cc-empty"><i class="fas fa-comments"></i><b>No messages yet</b>Say hello</div>'; }
-function autoGrow() { var i = $("ccInput"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 120) + "px"; }
+function autoGrow() { var i = $("ccInput"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 120) + "px"; var f = $("ccForm"); if (f) f.classList.toggle("has-text", i.value.trim().length > 0); }
 
 function isHub() { return COMMUNITY === "yaps-connect"; }   // the shared room for all listeners
 function creatorInHub() { return isHub() && S.me && S.me.role !== "fan"; }   // artists, DJs and promoters have their own community, so no join button in the hub
@@ -34803,7 +34808,7 @@ $('gvShare').href='https://wa.me/?text='+encodeURIComponent('Play the YAPS Music
 $('gvConfirmed').innerHTML=CONFIG.confirmedGifts.length?'<span class="gv-st ok">Confirmed by YAPS</span><ul>'+CONFIG.confirmedGifts.map(function(g){return'<li>'+esc(g)+'</li>'}).join('')+'</ul>':'<span class="gv-st">Not yet confirmed</span><p>Confirmed gifts will be listed here. Nothing above is a promise until then.</p>';
 $('gvWinners').innerHTML=CONFIG.winners.length?CONFIG.winners.map(function(w){return'<div class="gv-win"><b>'+esc(w.name)+'</b>'+esc(w.note||'Verified by YAPS')+'</div>'}).join(''):'<p>No winners yet. Names appear here only after YAPS verifies them.</p>';
 var ct=[];if(CONFIG.contactEmail)ct.push('<a href="mailto:'+esc(CONFIG.contactEmail)+'">'+esc(CONFIG.contactEmail)+'</a>');
-if(CONFIG.contactWhatsApp)ct.push('<a href="https://wa.me/'+esc(CONFIG.contactWhatsApp.replace(/\D/g,''))+'" rel="noopener noreferrer">WhatsApp</a>');
+if(CONFIG.contactWhatsApp)ct.push('<a href="https://wa.me/'+esc(CONFIG.contactWhatsApp.replace(/\D/g,''))+'" rel="noopener noreferrer">Chat</a>');
 $('gvContact').innerHTML=ct.length?'Official contact: '+ct.join(' · '):'Official contact details will be listed here. Be careful with anyone who contacts you claiming to be YAPS Music.';
 var Q=[{k:'gender',q:'What\u2019s your gender?',a:['Male','Female','Prefer not to say']},{k:'knows',q:'Do you know YAPS Music?',a:['Yes','No']},{k:'age',q:'How old are you?',a:['Under 13','13\u201317','18 or older']},{k:'listen',q:'How often do you stream music?',a:['Every day','A few times a week','Rarely']},{k:'genre',q:'Which music do you love most?',a:['Ugandan hits','Afrobeats','Gospel','Something else']}];
 var S={i:0,ans:{}};
@@ -34831,7 +34836,7 @@ function boxes(){
   if(!open)return'<h2>Pick a gift box</h2><p>'+S.bx.length+' boxes: '+n+' hold a gift and '+(S.bx.length-n)+' are empty. Tap one to see your chance.</p>'+g+'<p class="gv-note">'+esc(label)+'</p><button class="gv-back" type="button" data-a="back">Back</button>'+foot();
   var d='<div class="gv-dots" aria-hidden="true">';for(var i=0;i<5;i++)d+='<i class="'+(i<(S.sh||0)?'on':'')+'"></i>';d+='</div>';
   var url='https://wa.me/?text='+encodeURIComponent('Play the YAPS Music quiz for a chance to win gifts: '+CONFIG.shareUrl);
-  return'<h2>'+(v?'Lucky box! It holds: '+esc(v):'This box is empty')+'</h2>'+g+'<p class="gv-note">'+esc(label)+' The box is only a preview of your chance. It does not decide winners. YAPS checks every entry.</p><h3>Boost your chance</h3><p>Share this link with 5 WhatsApp groups to improve your chance of being one of the winners.</p><a class="gv-ans wa" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" data-a="share">Share on WhatsApp</a>'+d+'<p class="gv-note" id="gvSh">'+shTxt(S.sh||0)+'</p><button class="gv-ans" type="button" data-a="gnext">Continue</button><button class="gv-back" type="button" data-a="back">Back</button>'+foot()}
+  return'<h2>'+(v?'Lucky box! It holds: '+esc(v):'This box is empty')+'</h2>'+g+'<p class="gv-note">'+esc(label)+' The box is only a preview of your chance. It does not decide winners. YAPS checks every entry.</p><h3>Boost your chance</h3><p>Share this link with 5 groups to improve your chance of being one of the winners.</p><a class="gv-ans wa" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" data-a="share">Share</a>'+d+'<p class="gv-note" id="gvSh">'+shTxt(S.sh||0)+'</p><button class="gv-ans" type="button" data-a="gnext">Continue</button><button class="gv-back" type="button" data-a="back">Back</button>'+foot()}
 function validC(v){v=v.trim();return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||v.replace(/\D/g,'').length>=9}
 function done(){stepTxt.textContent='Entered';card.innerHTML='<div class="gv-ok"><i class="fas fa-circle-check"></i></div><h2>You\u2019re entered!</h2><p>Thanks for taking part. Being entered doesn\u2019t guarantee a gift. YAPS checks every entry before choosing winners.</p><ol><li>Entries close '+esc(fmt(CONFIG.closesAt))+'.</li><li>Winners are announced on the Earnings page on '+esc(fmt(CONFIG.winnersAnnounceAt))+'.</li><li>You never pay anything to enter or to receive a gift. YAPS will never ask for your PIN, password or a one-time code.</li></ol>'+(CONFIG.contact?'<p class="gv-note">Official contact: '+esc(CONFIG.contact)+'</p>':'')+'<button class="gv-ans" data-a="home">Back to YAPS Music</button>'}
 function submit(e){e.preventDefault();var g=function(i){var el=$(i);return el?el.value.trim():''},err=$('gvE'),minor=S.ans.age==='13\u201317';
@@ -36929,7 +36934,7 @@ html #page-profile .acct-hub #acctMain .acct-moreBtn .ac-title{font-size:17px;pa
 html #page-profile .acct-hub #acctMain .acct-moreBtn .ac-desc{font-size:12px;padding-right:0}
 </style>
 <style id="acctFullPage">
-/* Features: full page, WhatsApp-settings style (flat rows, no boxes) */
+/* Features: full page, settings-list style (flat rows, no boxes) */
 html body #page-profile #acctMore:not([hidden]){position:fixed;z-index:60;top:var(--topbar-h,52px);left:0;right:0;bottom:calc(var(--mnav-h,0px) + var(--player-h,0px));display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);padding:0 0 32px;margin:0}
 @media(min-width:769px){html body #page-profile #acctMore:not([hidden]){left:var(--sidebar-w,220px)}}
 html body #page-profile #acctMore>*{max-width:780px;margin-left:auto;margin-right:auto}
@@ -36953,7 +36958,7 @@ html body #page-profile #acctMore .acct-card:not(:has(.ac-desc)) .ac-title{grid-
 html.acct-fullpage body{overflow:hidden}
 </style>
 <style id="wabProfileCss">
-/* ═══ PROFILE HEADER — WhatsApp Business style: cover photo on top, round profile photo overlapping it ═══
+/* ═══ PROFILE HEADER — business-profile style: cover photo on top, round profile photo overlapping it ═══
    The cover is the existing "background photo" (profile.cover_url); this skin was hiding it. Loaded after every other profile skin. */
 html body #page-profile .acx-head{display:none}
 html body #page-profile .profile-banner{display:block;position:relative;overflow:hidden;width:100%;max-width:none;height:172px;margin:0;border-radius:0 0 24px 24px;
@@ -38801,6 +38806,171 @@ html body #page-home :is(.tc-play,.qv3d-play,.tr-play-btn,.qvp-play,.nvp-play,.p
     if(art&&(e.key==='Enter'||e.key===' ')){e.preventDefault();closeAll(art);art.classList.toggle('tip-on')}
     else if(e.key==='Escape')closeAll(null);
   });
+})();
+</script>
+<style id="chat-composer-pill">
+/* Message bar for every chat: [ emoji | message | attach | camera ] + round mic/send button */
+/* ── shared pill ── */
+html body .msg-pill,html body #page-community .cc-pill{
+  flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:0;min-height:48px;padding:2px 4px;
+  border-radius:26px;background:var(--card);border:1px solid var(--border);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);transition:border-color .2s,box-shadow .2s;
+}
+html body .msg-pill{align-items:center}
+html body .msg-pill:focus-within,html body #page-community .cc-pill:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+/* ── direct messages ── */
+html body #msg-chat-view .msg-chat-input-row{align-items:flex-end;gap:8px;padding:8px 10px;border-top:0;background:transparent}
+html body #msg-chat-view .msg-pill .msg-attach-btn{width:42px;height:44px;border-radius:50%;font-size:20px;color:var(--muted);flex:none;display:flex;align-items:center;justify-content:center}
+html body #msg-chat-view .msg-pill .msg-attach-btn:hover,
+html body #msg-chat-view .msg-pill .msg-attach-btn[aria-pressed="true"]{color:var(--accent)}
+html body #msg-chat-view .msg-chat-input-row .msg-pill input#chatInput{
+  flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;
+  padding:12px 4px;font-size:16px;line-height:1.3;color:var(--text);border-radius:0;
+}
+html body #msg-chat-view .msg-chat-input-row .msg-pill input#chatInput::placeholder{color:var(--dim,var(--muted))}
+html body #msg-chat-view .msg-chat-input-row.has-text .msg-cam-btn{display:none}
+html body #msg-chat-view .msg-chat-send-btn,html body #msg-chat-view .msg-mic-btn{
+  width:48px;height:48px;font-size:19px;flex:none;border-radius:50%;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark,var(--accent)));box-shadow:0 0 14px var(--accent-dim);
+}
+html[data-theme="aurora"] body #msg-chat-view .msg-chat-send-btn,html[data-theme="aurora"] body #msg-chat-view .msg-mic-btn,
+html:not([data-theme]) body #msg-chat-view .msg-chat-send-btn,html:not([data-theme]) body #msg-chat-view .msg-mic-btn{background:var(--aurora-btn,var(--accent))}
+html body #msg-chat-view .msg-chat-send-btn:active,html body #msg-chat-view .msg-mic-btn:active{transform:scale(.92)}
+/* attach menu now opens above the paperclip (right side) */
+html body #msg-chat-view .msg-attach-menu{left:auto;right:66px;bottom:calc(68px + var(--chat-lift,0px))}
+/* ── community chat ── */
+html body #page-community .cc-form{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:8px;row-gap:0;padding:8px 10px;position:relative}
+html body #page-community .cc-pill .cc-ico{width:42px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;padding:0;border-radius:50%;
+  color:var(--muted);font-size:20px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #page-community .cc-pill .cc-ico i{color:inherit;font-size:inherit}
+html body #page-community .cc-pill .cc-ico:hover,html body #page-community .cc-pill .cc-ico[aria-pressed="true"]{color:var(--accent)}
+html body #page-community .cc-pill .cc-ico[hidden]{display:none!important}
+html body #page-community .cc-pill .cc-input{
+  flex:1;min-width:0;min-height:44px;max-height:120px;padding:11px 4px;border:0!important;border-radius:0;
+  background:transparent!important;box-shadow:none;outline:0;font-size:16px;line-height:1.35;color:var(--text)
+}
+html body #page-community .cc-round,html body #page-community .cc-send{
+  position:relative;width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;padding:0;border:0;
+  font-size:19px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark,var(--accent)));box-shadow:0 0 14px var(--accent-dim);
+}
+html[data-theme="aurora"] body #page-community .cc-round,html[data-theme="aurora"] body #page-community .cc-send,
+html:not([data-theme]) body #page-community .cc-round,html:not([data-theme]) body #page-community .cc-send{background:var(--aurora-btn,var(--accent))}
+html body #page-community .cc-round:active,html body #page-community .cc-send:active{transform:scale(.92)}
+html body #page-community .cc-round:disabled{opacity:.55;cursor:default}
+/* mic when empty, send when there is text */
+html body #page-community .cc-form:not(.has-text) .cc-send{display:none}
+html body #page-community .cc-form.has-text:not(:has(#ccVoice.rec)) .cc-round{display:none}
+html body #page-community .cc-form:has(#ccVoice.rec) .cc-send{display:none}
+/* voice label: hidden normally, red timer chip while recording */
+html body #page-community #ccVoiceLbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body #page-community #ccVoice.rec{background:#e0455f;box-shadow:0 0 14px rgba(224,69,95,.5)}
+html body #page-community #ccVoice.rec i{animation:vsPulse 1s ease-in-out infinite}
+html body #page-community #ccVoice.rec #ccVoiceLbl{
+  width:auto;height:auto;clip:auto;overflow:visible;right:0;bottom:calc(100% + 10px);padding:6px 12px;border-radius:14px;
+  background:#e0455f;color:#fff;font-size:12px;font-weight:700
+}
+html body #page-community .cc-vx{width:44px;height:44px;margin-bottom:2px;border-radius:50%;flex:none;display:grid;place-items:center;
+  border:1px solid var(--border);background:var(--card);color:#e0455f;font-size:16px;cursor:pointer}
+html body #page-community .cc-vx[hidden]{display:none!important}
+</style>
+<script id="chat-camera-js">
+/* camera button in the message bar: opens the phone camera and sends the photo through the normal chat upload */
+function triggerChatCamera(){
+  try{closeAttachMenu()}catch(_){}
+  var i=document.getElementById('chatCamInput'); if(!i)return;
+  i.value=''; i.click();
+}
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('msg-attach-btn')&&e.target.id!=='chatEmoBtn'){
+    e.preventDefault(); e.target.click();
+  }
+});
+</script>
+<style id="player-flat-ui">
+/* Now Playing: transport buttons, action buttons and the docked mini player have no border and no own background; the player's background shows through */
+html body #nowPlayingScreen .npx-ctl,
+html body #nowPlayingScreen .npx-action,
+html body #nowPlayingScreen .npx-dock,
+html body #nowPlayingScreen .npx-dock-play,
+html body #nowPlayingScreen .npx-dock-b,
+html[data-mode="light"] #nowPlayingScreen .npx-ctl,
+html[data-mode="light"] #nowPlayingScreen .npx-action,
+html[data-mode="light"] #nowPlayingScreen .npx-dock,
+html[data-mode="light"] #nowPlayingScreen .npx-dock-play{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* shuffle / repeat "on" state is shown by colour + a soft glow instead of a box */
+html body #nowPlayingScreen #npShuffleBtn.active,
+html body #nowPlayingScreen #npRepeatBtn.active{
+  border:0!important;box-shadow:none!important;
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--yp-g) 70%,transparent))!important;
+}
+html body #nowPlayingScreen .npx-action:active{border:0!important}
+</style>
+<style id="settings-icon-aurora">
+/* top bar Settings icon: Aurora gradient (green, cyan, purple, magenta) */
+html body #topbar button[onclick="openSettings()"] .tb-ico{stroke:url(#tbAuroraG)!important}
+html body #topbar button[onclick="openSettings()"]:hover .tb-ico{filter:drop-shadow(0 0 4px rgba(139,92,246,.7))}
+</style>
+<style id="settings-icons-aurora">
+/* Icons inside the Settings window (close, arrows, trash, warning...) use the Aurora gradient.
+   The app's icons are mask shapes filled with the text colour, so the gradient replaces that fill. */
+html body #modalSettings .modal i[class*="fa-"]::before{
+  background:var(--aurora-grad,linear-gradient(100deg,#19e68c 0%,#22d3ee 33%,#8b5cf6 66%,#e040fb 100%))!important;
+}
+/* Reset-all row keeps its warning feel through the label, icon stays Aurora */
+</style>
+<style id="all-buttons-aurora">
+/* ALL action buttons use the Aurora gradient (green, cyan, purple, magenta) in every theme.
+   Left alone: icon-only round controls, destructive (danger/warn/bad) and disabled buttons. */
+html,html[data-theme]{--ub-bg:var(--aurora-btn);--ub-bg-hover:var(--aurora-btn);--ub-border:transparent;--ub-bar:transparent}
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
+html[data-theme] body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
+html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled){
+  background:var(--aurora-btn)!important;background-image:var(--aurora-btn)!important;
+  color:#fff!important;border-color:transparent!important;
+}
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):not(.on),
+html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):not(.on){
+  text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 4px 16px rgba(139,92,246,.35)!important;
+}
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):hover,
+html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):hover{filter:brightness(1.1)}
+/* the app's own icons inside these buttons are white so they read on the gradient */
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled) i{color:#fff}
+/* Settings rows that become Aurora buttons: their icons turn white instead of Aurora so they stay visible */
+html body #modalSettings .settings-btn-row.pri i[class*="fa-"]::before{background:#fff!important}
+</style>
+<style id="studio-tip-fix">
+/* Studio Tools: the image shows first; the description only appears while the image is tapped (or hovered on desktop) */
+html body #page-studio-intro.page .stc-c .stc-art small.stc-tip{opacity:0!important}
+/* a card whose picture is missing keeps a tappable tile with its icon, so its description is still reachable */
+html body #page-studio-intro.page .stc-c .stc-art:not(:has(> img)){display:grid!important}
+html body #page-studio-intro.page .stc-c .stc-art:not(:has(> img)) > i{display:block!important;font-size:30px;color:#fff!important}
+</style>
+<script id="studio-art-mode-js">
+/* Studio Tools pictures follow the app mode (Settings > Appearance: dark = no data-mode, light = data-mode="light").
+   Files looked up, in order:  images/studio-NAME-dark.png | images/studio-NAME-light.png,
+   then the .jpg of the same name, then the old single image images/studio-NAME.png (.jpg). The first one that exists is used. */
+(function(){
+  var H=document.documentElement;
+  function mode(){return H.getAttribute('data-mode')==='light'?'light':'dark'}
+  function list(n,m){var b='images/studio-'+n;return [b+'-'+m+'.png',b+'-'+m+'.jpg',b+'.png',b+'.jpg']}
+  function load(img){
+    var n=img.getAttribute('data-n'); if(!n)return;
+    var m=mode(); img.dataset.m=m; img.dataset.i='0';
+    img.onerror=function(){
+      var L=list(n,img.dataset.m),i=+img.dataset.i+1;
+      if(i<L.length){img.dataset.i=String(i);img.src=L[i]}else{img.remove()}
+    };
+    img.src=list(n,m)[0];
+  }
+  function all(){document.querySelectorAll('#sxTools .stc-art img[data-n]').forEach(function(i){if(i.dataset.m!==mode())load(i)})}
+  all();
+  new MutationObserver(all).observe(H,{attributes:true,attributeFilter:['data-mode']});
 })();
 </script>
 </body>
