@@ -356,8 +356,8 @@ nav#mainNav .sidebar-footer .logout-item i{color:#ff5c5c}
 #homeBtn{display:none;height:34px;align-items:center;gap:6px;width:auto;border-radius:12px;padding:0 12px;font:700 13px 'Archivo Narrow',sans-serif;text-decoration:none;white-space:nowrap}
 #navScrim{display:none}
 @media(max-width:820px),(orientation:landscape) and (min-height:521px) and (max-width:1180px),(orientation:landscape) and (max-height:520px){
- #navBtn{display:none!important}   /* small screens: a Home button replaces the MENU drawer */
- #homeBtn{display:inline-flex}
+ #navBtn{display:grid!important;place-items:center}   /* small screens: the sidebar slides in from this button */
+ #homeBtn{display:none!important}
  nav#mainNav{position:fixed;top:0;bottom:0;left:0;width:min(80vw,300px);z-index:61;display:flex!important;box-shadow:4px 0 24px rgba(0,0,0,.5);transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.4,0,.2,1),visibility 0s .28s}
  nav#mainNav.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.4,0,.2,1)}
  nav#mainNav .sbw{position:static;height:100%}
@@ -1377,6 +1377,49 @@ body.vdj .ctl>.btns{position:relative;z-index:1}
 #fxGo.on,#fxHold.on{background:linear-gradient(180deg,var(--cy),#0a8f63)!important;color:#021!important;-webkit-text-fill-color:#021!important}
 #pro .prow .sm[aria-pressed=true]{background:var(--cy);color:#021}
 </style>
+<style id="discoverSources">
+#srcCard{display:none!important}
+/* Source chips (Library · Trending · New Releases · Downloads) sit in the header row */
+.tabs.libdisc{gap:6px;flex:1;min-width:0;justify-content:flex-end}
+.tabs.libdisc button{display:inline-flex;align-items:center;gap:6px}
+.tabs.libdisc button i{font-size:12px}
+.tabs.libdisc button em{font-style:normal;opacity:.7;font-size:11px}
+/* Search = one icon; the bar opens only when asked */
+#libd .sbar{display:none}
+#libd.sq .sbar{display:flex}
+#libSrch{flex:none;min-width:40px}
+.tabs.libdisc{position:relative}
+@media(max-width:700px){
+html body #libd.sq[open]:has(#list.secs){grid-template-rows:auto auto minmax(0,1fr)}
+html body #libd.sq[open]:has(#list.secs)>.sbar{grid-column:1/-1;grid-row:2}
+html body #libd.sq[open]:has(#list.secs)>#list{grid-row:3}
+}
+#libSrch.on{background:var(--cy);color:#032;border-color:var(--cy)}
+/* The first box shows the chosen source and gets the most room */
+html body #libd #list.secs .libsec[data-sec="offline"]{flex:2.2 1 0;min-width:min(100%,300px)}
+@media(min-height:521px){html body #libd.inl[open]:has(#list.secs){height:min(84dvh,800px)!important;max-height:min(84dvh,800px)!important}}
+.libsec>h5 i{margin-right:6px}
+.libsec .dtl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 8px}
+.libsec .dtl select{min-height:36px;max-width:170px;padding:0 10px;border-radius:99px;border:1px solid var(--bd);background:var(--s2,#1a1d26);color:inherit;font:700 12px var(--sans,sans-serif)}
+.libsec .dsize{font-size:11.5px;color:var(--mu)}
+.libsec .dbtn{min-height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--cy);background:linear-gradient(180deg,#b6ffe0,#19e68c 40%,#0fbf86);color:#06240f;-webkit-text-fill-color:#06240f;text-shadow:none;font:800 12px var(--sans,sans-serif);letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.libsec .dbtn:disabled{opacity:.45;filter:grayscale(.5);cursor:default}
+.libsec .dbtn:hover:not(:disabled){filter:brightness(1.08)}
+.libsec .empty .dbtn{margin:8px 6px 0 0}
+.libsec .rk{display:inline-grid;place-items:center;min-width:22px;height:18px;margin-right:7px;padding:0 5px;border-radius:6px;background:rgba(var(--cy-rgb),.16);color:var(--cy);font:800 11px var(--sans,sans-serif);font-style:normal;vertical-align:1px}
+.libsec .rk.t1{background:var(--au,#f5c542);color:#241a00}
+.libsec .rk.t2{background:#cfd6e4;color:#1b2333}
+.libsec .rk.t3{background:#d89a63;color:#2a1604}
+.libsec .pl2{display:inline-block;margin-left:8px;padding:1px 6px;border-radius:5px;font:800 9.5px var(--sans,sans-serif);font-style:normal;letter-spacing:.08em;vertical-align:1px}
+.libsec .pl2.nw{background:rgba(25,230,140,.18);color:#19e68c}
+.libsec .pl2.dl{background:rgba(var(--pu-rgb),.22);color:var(--pu,#b69cff)}
+.libsec .dmore{display:block;margin:6px 4px 10px;padding:10px;border:1px dashed var(--bd);border-radius:10px;text-align:center;font:700 12px var(--sans,sans-serif);color:var(--mu);text-decoration:none}
+.libsec .dmore:hover{color:var(--cy);border-color:var(--cy)}
+html[data-mode="light"] .libsec .dtl select{background:#fff;color:#0b1a3d;border-color:rgba(11,26,61,.22)}
+html[data-mode="light"] .libsec .rk{color:#0a8f63;background:rgba(14,166,107,.14)}
+nav#mainNav .sidebar-item.disc-on{color:var(--accent);background:var(--accent-dim)}
+nav#mainNav .sidebar-item.disc-on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 2px 2px 0}
+</style>
 </head>
 <style id="pinnedDecks">
 /* PINNED CONSOLE (embedded in the app, desktop/tablet height): the decks + mixer and the tool tabs stay put and never scroll;
@@ -1490,17 +1533,314 @@ html[data-mode="light"] .rot,html[data-mode="light"] #toast{color:#0b1a3d}
 html[data-mode="light"][data-prem="1"] :is(.mix h3,.lh,.lh b,.ai h4,dialog h2,#done b,.hd,.cf,.sheethd,#tutT){background:none!important;filter:none!important;text-shadow:none!important;color:#0a8f63!important;-webkit-text-fill-color:#0a8f63!important}
 html[data-mode="light"][data-prem="1"] :is(.deck.b .hd,.ai h4){color:#a62fd0!important;-webkit-text-fill-color:#a62fd0!important}
 html[data-mode="light"][data-prem="1"] :is(.cf,.mv){color:#26365f!important;-webkit-text-fill-color:#26365f!important}
+
+
+/* ===== ONE-SCREEN STUDIO: Deck A, Mixer and Deck B are three equal boxes; the whole studio fits the screen;
+   only the song list / tool panel under the tabs scrolls, so the decks never disappear ===== */
+@media (min-width:1181px),(orientation:landscape){
+ html body.vdj .row1,html body.vdj #decks{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch;gap:8px}
+ html body.vdj #decks>*{min-width:0;min-height:0;grid-column:auto!important}
+ html body.vdj .mix{min-height:0;overflow:hidden;justify-content:space-between}
+}
+@media (min-width:1181px) and (min-height:521px),(orientation:landscape) and (min-height:521px){
+ html:not(.emb),html:not(.emb) body{height:100dvh;overflow:hidden}
+ html:not(.emb) body.vdj #app{height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+ html:not(.emb) body.vdj nav#mainNav{grid-row:2;min-height:0}
+ html:not(.emb) body.vdj main{grid-row:2;min-height:0;overflow:auto}
+ html:not(.emb) body.vdj footer{display:none}
+ /* the three boxes keep their natural height; just a little tighter so a panel fits under them */
+ html:not(.emb) body.vdj main>#decks,html:not(.emb) body.vdj main>#vdock,html:not(.emb) body.vdj main>.rot{flex:none}
+ html:not(.emb) body.vdj .disc{max-width:clamp(96px,17dvh,150px)}
+ html:not(.emb) body.vdj .sl{height:clamp(84px,15dvh,130px)}
+ html:not(.emb) body.vdj input.v{height:clamp(60px,10dvh,90px)!important}
+ html:not(.emb) body.vdj .wfw{height:clamp(44px,7dvh,68px)}
+ /* whatever tab is open fills the rest of the screen and scrolls inside itself */
+ html:not(.emb) body.vdj #libd.inl[open],html:not(.emb) body.vdj #libd.inl[open]:has(#list.secs){flex:1 1 0!important;min-height:150px!important;height:auto!important;max-height:none!important;margin:0!important}
+ html:not(.emb) body.vdj #libd.inl #list{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ html:not(.emb) body.vdj main>:is(.row2,#perf,#pro,.row3,#vidPanel,#dpads,#celeb){flex:1 1 0;min-height:0;max-height:none!important;overflow:auto!important}
+}
+
+/* ===== SIDEBAR: same 5 groups and look as index.html ===== */
+nav#mainNav .sbn{padding:6px 0}
+nav#mainNav .sbn-group{margin:2px 8px;border-radius:12px}
+nav#mainNav .sbn-head{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;color:var(--text);font-size:15px;font-weight:700;border-radius:12px;transition:background .15s;-webkit-tap-highlight-color:transparent}
+nav#mainNav .sbn-head:hover{background:rgba(255,255,255,.06)}
+nav#mainNav .sbn-ico{width:22px;text-align:center;font-size:17px;color:var(--accent-lighter,var(--accent))}
+nav#mainNav .sbn-car{margin-left:auto;font-size:11px;color:var(--muted);transition:transform .2s}
+nav#mainNav .sbn-group.open .sbn-car{transform:rotate(180deg)}
+nav#mainNav .sbn-group.open>.sbn-head{background:rgba(255,255,255,.05)}
+nav#mainNav .sbn-kids{display:none;padding:2px 0 8px 46px}
+nav#mainNav .sbn-group.open .sbn-kids{display:block}
+nav#mainNav .sbn-sub{display:block;padding:9px 12px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;border-radius:9px;text-decoration:none}
+nav#mainNav .sbn-sub:hover{color:var(--text);background:rgba(255,255,255,.05)}
+nav#mainNav .sbn-sub.active{color:var(--text);font-weight:700;background:rgba(47,142,255,.18)}
+html[data-mode="light"] nav#mainNav .sbn-head:hover,html[data-mode="light"] nav#mainNav .sbn-sub:hover,html[data-mode="light"] nav#mainNav .sbn-group.open>.sbn-head{background:rgba(0,0,0,.06)}
+@media (min-width:1024px) and (min-height:521px){
+ nav#mainNav .sbn{padding:4px 0 8px}
+ nav#mainNav .sbn-group,#sbSources .sbn-group{margin:0 8px;padding:6px 0 4px;border-radius:0}
+ nav#mainNav .sbn-group+.sbn-group,#sbSources+.sbn-group,.sbn-group+#sbSources{border-top:1px solid rgba(150,150,160,.18)}
+ nav#mainNav .sbn-head{padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;cursor:default}
+ nav#mainNav .sbn-head:hover,nav#mainNav .sbn-group.open>.sbn-head{background:transparent}
+ nav#mainNav .sbn-solo>.sbn-head{cursor:pointer}
+ nav#mainNav .sbn-car{display:none}
+ nav#mainNav .sbn-kids,nav#mainNav .sbn-group .sbn-kids{display:block;padding:0 0 4px 22px;margin-left:22px;border-left:1px solid rgba(150,150,160,.22)}
+ nav#mainNav .sbn-sub{padding:7px 12px}
+}
+
+/* ===== HEADER: copied from index.html (#topbar), same markup, same look, same phone behaviour ===== */
+:root{--topbar-h:68px}
+.topbar-nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.topbar-nav a,.topbar-nav button{padding:7px 14px;border-radius:24px;font-size:13px;font-weight:600;transition:all .2s}
+.topbar-guest-avatar{width:32px;height:32px;border-radius:50%;background:#2b3a52;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:14px;color:#d7e6f7;flex-shrink:0;cursor:pointer;transition:all .2s;padding:0;text-decoration:none}
+.topbar-icon-btn{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:16px;transition:all .2s;text-decoration:none}
+.btn-upload-tiktok{text-decoration:none}
+.btn-upload-arrow{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900;line-height:1;flex-shrink:0}
+.topbar-bell-badge{position:absolute;top:1px;right:1px;min-width:16px;height:16px;background:var(--accent);color:#fff;border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface);line-height:1}
+html:root #topbar{position:relative;overflow:visible;height:var(--topbar-h);padding:0 18px;gap:18px;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent),color-mix(in srgb,var(--bg) 45%,transparent)),var(--bg);
+ border-bottom:1px solid transparent!important;
+ border-image:linear-gradient(90deg,var(--au3),rgba(var(--au-rgb),.15) 40%,var(--border) 70%,transparent) 1!important}
+#topbar .earth-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#topbar .earth{position:absolute;right:18%;top:-190px;width:420px;height:420px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 40% 70%,rgba(var(--au-rgb),.18),color-mix(in srgb,var(--accent) 20%,transparent) 45%,transparent 70%)}
+#topbar>*:not(.earth-wrap){position:relative}
+
+/* logo */
+#topbar .topbar-logo{display:block;padding:0;cursor:pointer;text-decoration:none;letter-spacing:0}
+#topbar .topbar-logo .logo{display:block;font:900 42px/1 var(--serif);letter-spacing:.01em;background:var(--logo-g);
+ -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(var(--au-rgb),.35))}
+#topbar .topbar-logo .logo small{display:block;font:700 10.5px var(--sans);letter-spacing:.42em;color:var(--au2);
+ -webkit-text-fill-color:var(--au2);margin-top:3px;padding-left:2px}
+
+/* title block — same as yapsvirtual.html .ttl (replaces the search bar) */
+#topbar .ttl{flex:0 1 auto;min-width:0;font:800 30px/1.05 var(--serif);letter-spacing:.005em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px}
+#topbar .ttl b{color:var(--au);font-weight:800}
+#topbar .ttl p{font:500 14px var(--sans);letter-spacing:.02em;color:var(--muted);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .sp{flex:1 1 0;min-width:0}
+#topbar .topbar-logo,#topbar .topbar-nav,#hamburgerBtn{flex:none}
+
+/* round gold icon buttons (.ic) */
+#topbar .topbar-nav{gap:12px}
+#topbar .topbar-icon-btn,#topbar .topbar-guest-avatar,#topbar .topbar-avatar{width:42px;height:42px;border-radius:50%;padding:0;
+ border:1.5px solid rgba(var(--au-rgb),.55);background:rgba(var(--au-rgb),.07);color:var(--au);font-size:18px;flex:none;display:grid;place-items:center;cursor:pointer;transition:all .2s}
+#topbar .topbar-avatar{font-size:13px;font-weight:800;background:linear-gradient(135deg,rgba(var(--au-rgb),.35),rgba(var(--au-rgb),.1))}
+#topbar .topbar-icon-btn:hover,#topbar .topbar-guest-avatar:hover,#topbar .topbar-avatar:hover{border-color:var(--au);background:rgba(var(--au-rgb),.16);color:var(--au2)}
+#topbar .topbar-bell-btn{position:relative}
+#topbar .tb-ico{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+#topbar .topbar-bell-badge{top:-3px;right:-3px;background:var(--au);color:#1a1204;border-color:var(--bg)}
+
+/* AI DJ + Upload pills (.aibtn) */
+#topbar .aibtn,#topbar .btn-upload-tiktok.aibtn{position:relative;display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:16px;
+ border:1.5px solid var(--au);text-align:left;cursor:pointer;color:var(--au2);transform:none;
+ background:linear-gradient(180deg,rgba(var(--au-rgb),.16),rgba(var(--au-rgb),.05));
+ box-shadow:0 0 22px rgba(var(--au-rgb),.22),inset 0 0 14px rgba(var(--au-rgb),.10)}
+#topbar .aibtn:hover{background:linear-gradient(180deg,rgba(var(--au-rgb),.26),rgba(var(--au-rgb),.1));transform:none}
+#topbar .aibtn b{display:block;font:800 15px var(--sans);letter-spacing:.02em;color:var(--au2)}
+#topbar .aibtn>span>span{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+#topbar .aibtn .ic{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--au);background:rgba(var(--au-rgb),.08);color:var(--au);display:grid;place-items:center;font-size:15px;flex:none}
+#topbar .btn-upload-arrow{width:34px;height:34px;font-size:18px;background:rgba(var(--au-rgb),.08);border:1.5px solid var(--au);color:var(--au)}
+header#topbar{flex-wrap:nowrap;min-height:var(--topbar-h);align-items:center}
+@media(min-width:561px) and (min-height:521px){html body header#topbar .ttl{display:block}}
+/* compact header sizes — same steps as studio */
+@media(max-width:1280px){#topbar .ttl{font-size:24px}#topbar .ttl p{display:none}}
+@media(max-width:820px){
+ #topbar .ttl{font-size:20px}
+ :root{--topbar-h:56px}
+ html:root #topbar{padding:0 10px;gap:8px}
+ #topbar .topbar-logo .logo{font-size:30px}
+ #topbar .aibtn,#topbar .btn-upload-tiktok.aibtn{padding:3px 10px;border-radius:12px;gap:8px}
+ #topbar .aibtn .ic,#topbar .btn-upload-arrow{width:26px;height:26px;font-size:13px}
+ #topbar .aibtn b{font-size:13px}#topbar .aibtn>span>span{display:none}
+ #topbar .topbar-icon-btn,#topbar .topbar-guest-avatar,#topbar .topbar-avatar{width:34px;height:34px;font-size:15px}
+ #topbar .topbar-nav{gap:8px}
+ #topbar .earth-wrap{display:none}
+}
+@media(max-width:560px){#topbar .ttl{display:none}}
+@media(orientation:portrait) and (max-width:820px){#topbar .topbar-logo .logo{font-size:26px}#topbar .topbar-logo .logo small{display:none}}
+/* Small phones: keep AI DJ, Upload, Sign-in, Notifications and Settings ALL visible.
+   Nothing is hidden any more - the buttons just shrink (labels turn into icons) so the row always fits. */
+@media(max-width:480px){
+ :root{--topbar-h:50px}
+ html:root #topbar{padding:0 8px;gap:6px}
+ #topbar #fsBtn{display:none}                       /* fullscreen is not supported on most phones */
+ #topbar #aiTop{display:flex}                       /* AI DJ stays visible (was display:none) */
+ #topbar #aiTop>span:last-child{display:none}       /* ...as an icon-only button */
+ #topbar #aiTop{padding:3px;border-radius:50%}
+ #topbar .btn-upload-tiktok.aibtn b{font-size:12px}
+ #topbar .topbar-nav{gap:5px;min-width:0;flex:0 0 auto}
+ #topbar .topbar-logo .logo{font-size:23px}
+ #topbar .topbar-icon-btn,#topbar .topbar-guest-avatar,#topbar .topbar-avatar{width:32px;height:32px;font-size:14px}
+}
+@media(max-width:400px){
+ #topbar .btn-upload-tiktok.aibtn>span:last-child{display:none}   /* Upload becomes icon-only */
+ #topbar .btn-upload-tiktok.aibtn{padding:3px;border-radius:50%}
+ #topbar .aibtn .ic,#topbar .btn-upload-arrow{width:24px;height:24px;font-size:12px}
+ #topbar .topbar-nav{gap:4px}
+ #topbar .topbar-logo .logo{font-size:21px}
+}
+@media(max-width:340px){
+ html:root #topbar{padding:0 6px;gap:4px}
+ #topbar .topbar-logo .logo{font-size:19px}
+ #topbar .topbar-icon-btn,#topbar .topbar-guest-avatar,#topbar .topbar-avatar{width:30px;height:30px}
+ #topbar .aibtn .ic,#topbar .btn-upload-arrow{width:22px;height:22px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ :root{--topbar-h:46px}
+ #topbar .ttl{font-size:17px}
+ #topbar .topbar-logo .logo{font-size:24px}#topbar .topbar-logo .logo small{display:none}
+}
+
+
+/* ── Small phones: the top-bar icon row swipes left/right so every feature is reachable ── */
+#topbar .tb-extra{display:none}
+html #topbar > .dropdown{position:absolute;top:100%;right:8px}
+@media(max-width:560px){
+  html #topbar .sp{display:none}
+  html #topbar .topbar-nav{
+    flex:1 1 0; min-width:0; margin-left:0; gap:8px; padding:5px 4px; margin-top:-5px; margin-bottom:-5px;
+    overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity; touch-action:pan-x; scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+            mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);
+  }
+  html #topbar .topbar-nav.tb-end{-webkit-mask-image:none;mask-image:none}
+  html #topbar .topbar-nav::-webkit-scrollbar{display:none}
+  html #topbar .topbar-nav > *{flex:none;scroll-snap-align:start}
+  html #topbar .topbar-nav > :first-child{margin-left:auto}
+  html #topbar .tb-extra{display:grid}
+  html #topbar #fsBtn{display:none}
+}
+
+/* Small devices: top header keeps only Settings, Notifications and Profile */
+@media(max-width:560px){
+  html body #topbar .topbar-nav > .aibtn,
+  html body #topbar .topbar-nav > .btn-upload-tiktok,
+  html body #topbar .topbar-nav > .tb-extra,
+  html body #topbar .topbar-nav > #fsBtn{display:none !important}
+  html body #topbar .topbar-nav{
+    flex:1 1 auto;justify-content:flex-end;gap:10px;overflow:visible;
+    -webkit-mask-image:none;mask-image:none;margin-left:auto;touch-action:auto}
+  html body #topbar .topbar-nav > button[onclick="openSettings()"]{order:1}
+  html body #topbar .topbar-nav > .topbar-bell-btn{order:2}
+  html body #topbar .topbar-nav > #topbarSigninBtn,
+  html body #topbar .topbar-nav > #topbarAvatar{order:3}
+}
+
+
+/* ===== YAPSMUSIC brand: YAPS icon + 3D lettering, copied from index.html ===== */
+:root{--yaps-icon:url("data:image/webp;base64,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")}
+html:root #topbar .topbar-logo .logo{display:inline-flex;align-items:center;gap:.2em;font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:40px;font-weight:900;letter-spacing:.005em;line-height:1;
+ background:linear-gradient(180deg,#fff 0%,#fff 45%,#d4c4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(1px 1px 0 #7a4cf0) drop-shadow(2px 2px 0 #5a32c8) drop-shadow(3px 3px 0 #43229c) drop-shadow(4px 4px 0 #2c1470) drop-shadow(0 8px 10px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(224,64,251,.45))}
+html:root #topbar .topbar-logo .logo::before{content:"";flex:none;width:1.05em;height:1.05em;background:var(--yaps-icon) center/contain no-repeat;-webkit-text-fill-color:initial}
+html:root #topbar .topbar-logo .logo small{display:inline;margin:0;padding:0;font:900 1em var(--sans);letter-spacing:.005em;
+ background:linear-gradient(100deg,#19e68c,#19c3ff 35%,#8b5cf6 68%,#e040fb);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html:root #topbar .ttl{font-family:'Archivo',system-ui,sans-serif;font-weight:900;letter-spacing:.04em;
+ background:linear-gradient(180deg,#fff,#e9e0ff 60%,#b9a2ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(1px 1px 0 #6a3fe0) drop-shadow(2px 2px 0 #4a28b0) drop-shadow(3px 3px 0 #301a80) drop-shadow(0 6px 8px rgba(0,0,0,.65))}
+html:root #topbar .ttl b{background:linear-gradient(180deg,#cfffe9 0%,#19e68c 45%,#19c3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900}
+@media(max-width:820px){html:root #topbar .topbar-logo .logo{font-size:30px}}
+@media(orientation:portrait) and (max-width:820px){html:root #topbar .topbar-logo .logo{font-size:21px}html:root #topbar .ttl{display:none}}
+@media(orientation:landscape) and (max-height:520px){html:root #topbar .topbar-logo .logo{font-size:24px}}
+html[data-mode="light"] #topbar .topbar-logo .logo{background:linear-gradient(180deg,#2a1b6e 0%,#1b1f4b 55%,#3b2a8c 100%);-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(1px 1px 0 #c9bdf5) drop-shadow(2px 2px 0 #b3a2ee) drop-shadow(3px 3px 0 #9d88e6) drop-shadow(0 6px 8px rgba(11,26,61,.22))}
+html[data-mode="light"] #topbar .topbar-logo .logo small{background:linear-gradient(100deg,#0ea66b,#0891b2 35%,#6d28d9 68%,#c026d3);-webkit-background-clip:text;background-clip:text}
+
+/* ===== SIDEBAR LOOK: copied from index.html (aurora glow, icon tiles, gradient header, SVG footer icons) ===== */
+:root{--aurora-btn:linear-gradient(100deg,#0ea66b 0%,#0891b2 35%,#7c3aed 68%,#c026d3 100%)}
+.sb-ico { width: 18px; height: 18px; flex-shrink: 0; filter: drop-shadow(0 0 3px var(--accent-dim)); transition: filter 0.25s, transform 0.25s; overflow: visible; }
+.sb-ico .f { fill: url(#bnIconGrad); stroke: none; }
+.sb-ico .s { fill: none; stroke: url(#bnIconGrad); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.sidebar-item.active .sb-ico { filter: drop-shadow(0 0 6px var(--accent-glow)); transform: scale(1.08); }
+.sidebar-item.active .sb-ico .f { fill: url(#bnIconGradActive); }
+.sidebar-item.active .sb-ico .s { stroke: url(#bnIconGradActive); }
+.sidebar-label .sb-ico { width: 14px; height: 14px; margin-right: 2px; vertical-align: -2px; }
+.sidebar-footer .sidebar-item.logout-item .sb-ico { filter: drop-shadow(0 0 3px rgba(255,92,92,.35)); }
+.sidebar-footer .sidebar-item.logout-item .sb-ico .f { fill: #ff5c5c; }
+.sidebar-footer .sidebar-item.logout-item .sb-ico .s { stroke: #ff5c5c; }
+
+
+
+/* Sidebar uses the exact dark-blue background of the app (all screen sizes) */
+html body nav#mainNav{background:var(--bg)!important;background-color:var(--bg)!important;border-right:1px solid var(--border)!important;box-shadow:none!important}
+html body nav#mainNav .sidebar-footer{background:var(--bg)!important;border-top-color:var(--border)!important}
+html body nav#mainNav .sidebar-section + .sidebar-section,html body nav#mainNav .sbn-group + .sbn-group{border-top-color:var(--border)!important}
+@media (max-width:899px){html body nav#mainNav{box-shadow:4px 0 24px rgba(0,0,0,.5)!important}}
+
+
+/* Sidebar icons sit on small dark-blue tiles that match the app background family */
+html body nav#mainNav .sbn-ico,html body nav#mainNav .sidebar-item > i{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;font-size:15px;
+  background:var(--surface);border:1px solid var(--border);color:var(--accent-lighter,var(--accent))}
+html body nav#mainNav .sidebar-item .sb-ico,html body nav#mainNav .sb-home-svg{box-sizing:content-box;width:16px;height:16px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+html body nav#mainNav .sidebar-label .sb-ico{width:12px;height:12px;padding:5px;border-radius:8px}
+html body nav#mainNav .sbn-group.here > .sbn-head .sbn-ico,html body nav#mainNav .sidebar-item.active .sb-ico,html body nav#mainNav .sbn-solo.here .sbn-ico{border-color:var(--accent);background:var(--accent-dim)}
+html body nav#mainNav .sidebar-footer .sidebar-item.logout-item .sb-ico{border-color:rgba(255,92,92,.45)}
+
+
+/* Sidebar background = Aurora glow (green · cyan · purple · magenta) over the app's dark base */
+html body nav#mainNav{
+  background-color:var(--bg)!important;
+  background-image:
+    radial-gradient(120% 38% at 0% 0%,   rgba(25,230,140,.30) 0%, transparent 70%),
+    radial-gradient(110% 34% at 100% 30%, rgba(224,64,251,.24) 0%, transparent 70%),
+    radial-gradient(130% 40% at 0% 68%,  rgba(34,211,238,.18) 0%, transparent 70%),
+    radial-gradient(140% 44% at 100% 100%, rgba(139,92,246,.34) 0%, transparent 72%)!important;
+  background-repeat:no-repeat!important;
+}
+html body nav#mainNav .sidebar-footer{background:linear-gradient(180deg,transparent,rgba(5,7,18,.55))!important}
+html[data-mode="light"] body #sidebar{background-image:
+    radial-gradient(120% 38% at 0% 0%,   rgba(25,230,140,.22) 0%, transparent 70%),
+    radial-gradient(110% 34% at 100% 30%, rgba(224,64,251,.16) 0%, transparent 70%),
+    radial-gradient(130% 40% at 0% 68%,  rgba(34,211,238,.16) 0%, transparent 70%),
+    radial-gradient(140% 44% at 100% 100%, rgba(139,92,246,.22) 0%, transparent 72%)!important}
+html[data-mode="light"] body #sidebar .sidebar-footer{background:transparent!important}
+
+html[data-theme="aurora"] nav#mainNav .sidebar-header{background-image:var(--aurora-btn)}
+html[data-prem="1"] nav#mainNav .sidebar-header-info .u-plan{background:var(--aurora-btn);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 0 12px rgba(139,92,246,.6)}
+nav#mainNav .sidebar-footer .sidebar-item{gap:10px}
+@media(min-width:1440px){#app{grid-template-columns:244px 1fr}}
+@media(min-width:1920px){#app{grid-template-columns:268px 1fr}}
 </style>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bnIconGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:var(--accent-light)"/><stop offset="45%" style="stop-color:var(--accent)"/><stop offset="100%" style="stop-color:var(--accent-dark)"/></linearGradient><linearGradient id="bnIconGradActive" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:var(--accent-lighter)"/><stop offset="45%" style="stop-color:var(--accent-light)"/><stop offset="100%" style="stop-color:var(--accent)"/></linearGradient></defs></svg><div id="app">
-<header><div class="earth"></div>
- <a class="ic" id="homeBtn" href="index.html" aria-label="Go back to where you were" title="Back"><i class="fas fa-arrow-left" aria-hidden="true"></i></a>
- <button class="ic" id="navBtn" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow">MENU</button>
- <a class="logo" href="index.html" aria-label="YAPSMusic home" style="text-decoration:none">YAPS<small>MUSIC</small></a>
- <div class="ttl">VIRTUAL <b>DJ STUDIO</b><p>Mix. Create. Record. Publish. Become a DJ.</p></div><div class="sp"></div>
- <a class="ic" id="prodTop" href="producer.html" aria-label="Open the Music Producer" title="Open the Music Producer" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center">🎛 PRODUCER</a><button class="aibtn" id="aiTop"><span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span><span><b>AI DJ</b><span>Automated mixing</span></span></button>
- <a class="ic" id="scTop" href="song-creator.html" aria-label="Open AI Song Creator" style="text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow"> SONG <small style="font-size:9px;letter-spacing:.08em;border:1px solid currentColor;border-radius:6px;padding:0 4px;margin-left:3px;vertical-align:middle">BETA</small></a><button class="ic" id="helpBtn" aria-label="Show tutorial">?</button><button class="ic" id="modeBtn" aria-label="Switch Beginner or Pro mode" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow">PRO</button><button class="ic" id="lmBtn" aria-label="Switch between dark and light mode" style="width:auto;border-radius:12px;padding:0 12px;font:700 13px Archivo Narrow">LIGHT</button><button class="ic hbtn" id="fsBtn" aria-label="Fullscreen and lock landscape"><i class="fas fa-expand"></i></button><button class="ic hbtn" id="toolsBtn" aria-label="Open tools: sources, AI DJ, record, export">☰</button>
- <span class="ic" role="img" aria-label="Profile"><i class="fas fa-user"></i></span><span class="ic" role="img" aria-label="Settings"><i class="fas fa-gear"></i></span></header>
-<nav aria-label="Main" id="mainNav"><div class="sbw"><a class="sidebar-header" id="sbHead" href="index.html?page=profile"><div class="sidebar-header-art" id="sbArt">G</div><div class="sidebar-header-info"><div class="u-name" id="sbName">Guest · Tap to sign in</div><div class="u-plan" id="sbPlan"><i class="fas fa-star"></i> Free plan</div></div><i class="fas fa-chevron-right sidebar-header-caret"></i></a><div id="sidebarScroll"><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-user"></i> <span>Account</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-id-badge"></i> <span>My Profile</span></a><a class="sidebar-item" href="index.html?go=editprofile"><i class="fas fa-user-edit"></i> <span>Edit Profile</span></a><a class="sidebar-item" href="index.html?go=subscription"><i class="fas fa-crown"></i> <span>Subscription</span> <span class="badge" id="subNavBadge" style="margin-left:auto">Free</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-music"></i> <span>Music</span></div><a class="sidebar-item" href="index.html?page=home"><svg class="sb-home-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.5 11h2.4v9h5.4v-6h3.4v6h5.4v-9h2.4z"/></svg> <span>Home</span></a><a class="sidebar-item" href="index.html?page=stream"><i class="fas fa-fire"></i> <span>Trending Songs</span></a><a class="sidebar-item" href="index.html?go=newreleases"><i class="fas fa-star"></i> <span>New Releases</span></a><a class="sidebar-item" href="index.html?page=charts"><i class="fas fa-chart-bar"></i> <span>Top Charts</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-compact-disc"></i> <span>Albums</span></a><a class="sidebar-item" href="index.html?page=artists"><i class="fas fa-users"></i> <span>Artists</span></a><a class="sidebar-item" href="index.html?page=search"><i class="fas fa-th-large"></i> <span>Genres</span></a><a class="sidebar-item" href="index.html?page=podcasts"><i class="fas fa-podcast"></i> <span>Podcasts</span></a><a class="sidebar-item" href="index.html?page=video"><i class="fas fa-video"></i> <span>Videos</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-book"></i> <span>My Library</span></div><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-heart"></i> <span>Liked Songs</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-list"></i> <span>Playlists</span></a><a class="sidebar-item" href="index.html?page=library&amp;go=downloads"><i class="fas fa-download"></i> <span>Downloads</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-history"></i> <span>Recently Played</span></a><a class="sidebar-item" href="index.html?page=library"><i class="fas fa-clock"></i> <span>History</span></a><a class="sidebar-item" href="index.html?go=queue"><i class="fas fa-stream"></i> <span>Queue</span></a><a class="sidebar-item" href="index.html?page=device"><i class="fas fa-mobile-alt"></i> <span>On This Device</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-microphone-alt"></i> <span>Creator Hub</span></div><a class="sidebar-item" href="yaps-ai.html"><i class="fas fa-wand-magic-sparkles"></i> <span>YAPS AI</span></a><a class="sidebar-item active" href="#" aria-current="page"><i class="fas fa-headphones"></i> <span>DJ Studio</span> </a><a class="sidebar-item" href="producer.html"><i class="fas fa-sliders-h"></i> <span>Music Producer</span></a><a class="sidebar-item" href="beats.html"><i class="fas fa-store"></i> <span>Beat Store</span></a><a class="sidebar-item" href="song-creator.html"><i class="fas fa-music"></i> <span>AI Song Creator</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-upload"></i> <span>Upload Song</span></a><a class="sidebar-item" href="index.html?page=upload"><i class="fas fa-folder-open"></i> <span>My Uploads</span></a><a class="sidebar-item" href="index.html?page=earnings"><i class="fas fa-coins"></i> <span>Earnings</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-users"></i> <span>Community</span></div><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-plus"></i> <span>Following</span></a><a class="sidebar-item" href="index.html?page=profile"><i class="fas fa-user-friends"></i> <span>Followers</span></a><a class="sidebar-item" href="index.html?page=messages"><i class="fas fa-comment-dots"></i> <span>Messages</span> <span class="badge" id="sbMsgBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=notifications"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="badge" id="sbNotifBadge" style="margin-left:auto;display:none">0</span></a><a class="sidebar-item" href="index.html?page=events"><i class="fas fa-calendar-alt"></i> <span>Events</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-cog"></i> <span>Settings</span></div><a class="sidebar-item" href="#" id="sbModeItem"><i class="fas fa-adjust"></i> <span>Dark / Light Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-sliders-h"></i> <span>Audio Quality</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-wifi"></i> <span>Offline Mode</span></a><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-database"></i> <span>Data Saver</span></a><a class="sidebar-item" href="index.html?go=language"><i class="fas fa-globe"></i> <span>Language</span></a><a class="sidebar-item" href="index.html?go=privacy"><i class="fas fa-shield-alt"></i> <span>Privacy &amp; Security</span></a></div><div class="sidebar-section"><div class="sidebar-label"><i class="fas fa-life-ring"></i> <span>Support</span></div><a class="sidebar-item" href="index.html?go=help"><i class="fas fa-question-circle"></i> <span>Help Center</span></a><a class="sidebar-item" href="index.html?go=report"><i class="fas fa-bug"></i> <span>Report a Problem</span></a><a class="sidebar-item" href="index.html?go=feedback"><i class="fas fa-comment-alt"></i> <span>Send Feedback</span></a><a class="sidebar-item" href="index.html?go=about"><i class="fas fa-info-circle"></i> <span>About YAPSMusic</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-share-alt"></i> <span>Share App</span></a><a class="sidebar-item" href="index.html?go=rate"><i class="fas fa-star-half-alt"></i> <span>Rate App</span></a><a class="sidebar-item " href="#" data-share><i class="fas fa-user-plus"></i> <span>Invite Friends</span></a></div></div><div class="sidebar-footer"><a class="sidebar-item" href="index.html?go=settings"><i class="fas fa-cog"></i> <span>Settings</span></a><a class="sidebar-item logout-item" href="index.html?go=logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></div></div></nav>
+<header id="topbar"><div class="earth-wrap" aria-hidden="true"><div class="earth"></div></div>
+ <div class="topbar-logo" onclick="location.href='index.html'" role="link" aria-label="YAPSMusic home" title="YAPSMusic" style="cursor:pointer">
+  <span class="logo">YAPS<small>MUSIC</small></span>
+ </div>
+ <div class="ttl">YOUR AUDIO <b>PLAYLIST STATION</b><p>Stream. Discover. Create. Share your sound.</p></div><div class="sp"></div>
+ <div class="topbar-nav">
+  <a class="aibtn" id="vdjTop" href="#" onclick="if(document.body.dataset.vp!=='ai'){var x=document.querySelector('#vdock [data-vp=ai]');if(x)x.click()}return false" aria-label="AI DJ" title="AI DJ"><span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span><span><b>AI DJ</b><span>Tell it what to play</span></span></a>
+  <a class="btn-upload-tiktok aibtn" href="index.html?page=upload" aria-label="Upload" title="Upload">
+   <span class="btn-upload-arrow">↑</span>
+   <span><b>Upload</b><span>Share your music</span></span>
+  </a>
+  <a id="topbarSigninBtn" class="topbar-guest-avatar" href="index.html?page=profile" title="Sign in / Profile" aria-label="Sign in or profile"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+  <a class="topbar-icon-btn topbar-bell-btn" href="index.html?page=notifications" title="Notifications" aria-label="Notifications"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.8 2H4.2z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="topbar-bell-badge" style="display:none;">0</span></a>
+  <button class="topbar-icon-btn" id="fsBtn" aria-label="Fullscreen" title="Fullscreen"><i class="fas fa-expand"></i></button>
+  <a class="topbar-icon-btn" href="index.html?go=settings" title="Settings" aria-label="Settings"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tbAuroraG" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="22" y2="21"><stop offset="0" stop-color="#19e68c"/><stop offset=".35" stop-color="#22d3ee"/><stop offset=".68" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z"/></svg></a>
+  <!-- swipe-left extras (small phones only) -->
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=explore" title="Explore" aria-label="Explore"><i class="fas fa-compass"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=charts" title="Charts" aria-label="Charts"><i class="fas fa-chart-line"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=video" title="Videos" aria-label="Videos"><i class="fas fa-video"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=library" title="Library" aria-label="Library"><i class="fas fa-music"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=playlists" title="Playlists" aria-label="Playlists"><i class="fas fa-list"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=connect" title="YAPS Connect" aria-label="YAPS Connect"><i class="fas fa-people-group"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=messages" title="Messages" aria-label="Messages"><i class="fas fa-comment-dots"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=earnings" title="Earnings" aria-label="Earnings"><i class="fas fa-coins"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=events" title="Events" aria-label="Events"><i class="fas fa-calendar-days"></i></a>
+  <a class="topbar-icon-btn tb-extra" href="index.html?page=podcasts" title="Podcasts" aria-label="Podcasts"><i class="fas fa-podcast"></i></a>
+ </div>
+ <div id="hdrKeep" hidden>
+  <button class="ic" id="navBtn" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">☰</button>
+  <button class="aibtn" id="aiTop"><span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span><span><b>AI DJ</b><span>Automated mixing</span></span></button>
+  <a class="ic" id="prodTop" href="producer.html" aria-label="Music Producer">P</a>
+  <a class="ic" id="scTop" href="song-creator.html" aria-label="AI Song Creator">S</a>
+  <button class="ic" id="helpBtn" aria-label="Show tutorial">?</button>
+  <button class="ic" id="modeBtn" aria-label="Switch Beginner or Pro mode">PRO</button>
+  <button class="ic" id="lmBtn" aria-label="Switch between dark and light mode">LIGHT</button>
+  <button class="ic hbtn" id="toolsBtn" aria-label="Open tools">☰</button>
+ </div>
+</header>
+<nav aria-label="Main" id="mainNav"><div class="sbw"><a class="sidebar-header" id="sbHead" href="index.html?page=profile"><div class="sidebar-header-art" id="sbArt">G</div><div class="sidebar-header-info"><div class="u-name" id="sbName">Guest · Tap to sign in</div><div class="u-plan" id="sbPlan"><i class="fas fa-star"></i> Free plan</div></div><i class="fas fa-chevron-right sidebar-header-caret"></i></a><div id="sidebarScroll"><div class="sidebar-section sbn"><div class="sbn-group sbn-solo" data-g="home"><a class="sbn-head" href="index.html?page=home" style="text-decoration:none"><i class="fas fa-home sbn-ico"></i><span>Home</span></a></div><div id="sbSources"><div class="sbn-group open" data-g="songs"><div class="sbn-head" onclick="sbnToggle('songs')"><i class="fas fa-headphones sbn-ico"></i><span>Load Songs</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><a class="sbn-sub" href="#" data-vsrc="lib">YAPS Library</a><a class="sbn-sub" href="#" data-vsrc="trending">Trending Songs</a><a class="sbn-sub" href="#" data-vsrc="newrel">New Releases</a><a class="sbn-sub" href="#" data-vsrc="downloads">Downloads</a><a class="sbn-sub" href="#" data-vsrc="file">Phone / Device</a><a class="sbn-sub" href="#" data-vsrc="saved">Saved Mixes</a><a class="sbn-sub" href="#" data-vsrc="uploads">My Uploads</a></div></div></div><div class="sbn-group" data-g="discover"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><a class="sbn-sub" href="index.html?page=charts">Top Charts</a><a class="sbn-sub" href="index.html?page=artists">Artists</a><a class="sbn-sub" href="index.html?page=video">Videos</a><a class="sbn-sub" href="index.html?page=search">Search</a></div></div><div class="sbn-group" data-g="studio"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><a class="sbn-sub" href="yaps-ai.html">YAPS AI</a><a class="sbn-sub" href="#" onclick="return false" aria-current="page" style="color:var(--text);font-weight:700">DJ Studio</a><a class="sbn-sub" href="producer.html">Music Producer</a><a class="sbn-sub" href="song-creator.html">Song Creator</a><a class="sbn-sub" href="index.html?page=upload">Upload Music</a><a class="sbn-sub" href="index.html?page=earnings">Earnings</a><a class="sbn-sub" href="#" data-proxy="modeBtn">Beginner / Pro Mode</a><a class="sbn-sub" href="#" id="sbModeItem">Dark / Light Mode</a><a class="sbn-sub" href="#" data-proxy="helpBtn">Tutorial</a><a class="sbn-sub" href="#" data-proxy="fsBtn">Fullscreen</a></div></div><div class="sbn-group" data-g="community"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><a class="sbn-sub" href="index.html?page=communityhub">Community Hub</a><a class="sbn-sub" href="index.html?page=community">Community Feed</a><a class="sbn-sub" href="index.html?page=connect">Listeners Hub</a><a class="sbn-sub" href="index.html?page=artists">Artists &amp; DJs</a><a class="sbn-sub" href="index.html?page=connect">Groups</a><a class="sbn-sub" href="index.html?page=messages" style="display:flex;align-items:center">Messages <span class="badge" id="sbMsgBadge" style="margin-left:auto;display:none">0</span></a><a class="sbn-sub" href="index.html?page=notifications" style="display:flex;align-items:center">Notifications <span class="badge" id="sbNotifBadge" style="margin-left:auto;display:none">0</span></a></div></div><div class="sbn-group" data-g="profile"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><a class="sbn-sub" href="index.html?page=profile">My Profile</a><a class="sbn-sub" href="index.html?page=library">Liked Songs</a><a class="sbn-sub" href="index.html?page=library">My Playlists</a><a class="sbn-sub" href="index.html?page=library&amp;go=downloads">Downloads</a><a class="sbn-sub" href="index.html?page=library">Listening History</a><a class="sbn-sub" href="index.html?go=queue">Play Queue</a><a class="sbn-sub" href="index.html?page=device">On This Device</a><a class="sbn-sub" href="index.html?go=editprofile">Edit Profile</a><a class="sbn-sub" href="index.html?go=subscription" style="display:flex;align-items:center">Subscription <span class="badge" id="subNavBadge" style="margin-left:auto">Free</span></a></div></div></div></div><div class="sidebar-footer"><a class="sidebar-item" href="index.html?go=settings"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><circle class="s" cx="12" cy="12" r="3"/><path class="s" d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4.9a7.6 7.6 0 0 0-2.6-1.5L14 2.4h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.4l-2.4-.9-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-.9a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4.9 2-3.4z"/></svg> <span>Settings</span></a><a class="sidebar-item logout-item" href="index.html?go=logout"><svg class="sb-ico " viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10"/><path class="f" d="M15 7l5.5 5-5.5 5v-3.5H9v-3h6z"/></svg> <span>Logout</span></a></div></div></nav>
 <div id="navScrim"></div>
 <main>
  <div class="rot" id="rot"><span aria-hidden="true">↻</span><span>Tip: rotate your phone for bigger decks</span><button id="rotGo">Landscape</button><button class="q" id="rotX" aria-label="Dismiss">✕</button></div>
@@ -1519,7 +1859,7 @@ html[data-mode="light"][data-prem="1"] :is(.cf,.mv){color:#26365f!important;-web
  </div>
  <section class="pn row2">
   <div id="ylLoop"><div class="hd">LOOP</div>
-   <div class="yl-r"><span class="yl-l">DECK</span><button class="sm lt-d on" data-ltd="0" aria-label="Loop tools on Deck A">A</button><button class="sm pu" data-ltd="1" aria-label="Loop tools on Deck B">B</button></div>
+   <div class="yl-r"><span class="yl-l" title="Follows the deck that is live. Tap A or B to pin one.">DECK ⟳</span><button class="sm lt-d on" data-ltd="0" aria-label="Loop tools on Deck A">A</button><button class="sm pu" data-ltd="1" aria-label="Loop tools on Deck B">B</button></div>
    <div class="yl-r"><span class="yl-l">BEATS</span><button class="sm" data-loop="1">1</button><button class="sm" data-loop="2">2</button><button class="sm" data-loop="4">4</button><button class="sm" data-loop="8">8</button><button class="sm" data-loop="16">16</button></div>
    <div class="yl-r"><button class="sm" data-yl="in" title="Mark loop start at the playhead">IN</button><button class="sm" data-yl="out" title="Mark loop end and start looping">OUT</button><button class="sm" data-yl="re" title="Jump back into the last loop">RELOOP</button><button class="sm" data-yl="exit" title="Leave the loop">EXIT</button><output class="yl-o" id="ylLoopO" aria-live="polite"></output></div></div>
   <div><div class="hd">HOT CUES</div><div class="hcw" id="hc"></div></div>
@@ -1577,13 +1917,8 @@ html[data-mode="light"][data-prem="1"] :is(.cf,.mv){color:#26365f!important;-web
  <section class="pn sc-teaser" id="scTeaser"><span class="ic" aria-hidden="true"></span><div><b>AI SONG CREATOR</b><span class="t">Turn an idea into a brand-new song: lyrics, music, vocals and cover art. AI DJ mixes songs that already exist; Song Creator makes new ones.</span></div><a class="go" id="scOpen" href="song-creator.html" style="text-decoration:none;display:inline-grid;place-items:center">Open Song Creator</a></section>
  <div class="row3" id="tools">
   <div class="sheethd"><span>TOOLS · SOURCES · AI DJ · RECORD · EXPORT</span><button class="x" id="toolsX" aria-label="Close tools">✕</button></div>
-  <section class="pn card"><h4>YOUR MUSIC SOURCES</h4>
-   <button class="src" data-src="lib"><span class="ic">♪</span><span><b>YAPS Library</b><span>Browse all YAPS songs</span></span><u>›</u></button>
-   <button class="src" data-src="file"><span class="ic">▯</span><span><b>Phone / Device</b><span>Songs and videos on your phone</span></span><u>›</u></button>
-   <button class="src" data-src="saved"><span class="ic">▤</span><span><b>Saved Mixes</b><span>Your mixes on this device</span></span><u>›</u></button>
-   <button class="src" data-src="uploads"><span class="ic">▭</span><span><b>My Uploads</b><span>Tracks you uploaded to YAPS</span></span><u>›</u></button>
-   <input type="file" id="file" accept="audio/*" hidden><input type="file" id="devFile" accept="audio/*,video/*" multiple hidden></section>
-  <section class="pn card ai"><div class="top"><span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span><div><h4>AI DJ</h4><span>Automated mixing</span></div></div>
+  <section class="pn card" id="srcCard" hidden aria-hidden="true"><input type="file" id="file" accept="audio/*" hidden><input type="file" id="devFile" accept="audio/*,video/*" multiple hidden></section>
+  <section class="pn card ai cmd"><div class="top"><span class="ic"><i class="fas fa-wand-magic-sparkles"></i></span><div><h4>AI DJ</h4><span>Tell it what to play</span></div></div><div id="aiCmd"><div class="aiRow"><input id="aiCmdIn" type="text" autocomplete="off" enterkeyhint="go" placeholder="Tell the DJ: play Yoyo, next song…" aria-label="Tell the AI DJ what to do"><button type="button" id="aiMic" class="sm" aria-label="Speak a command" title="Speak"><i class="fas fa-microphone"></i></button><button type="button" id="aiCmdGo" class="sm" aria-label="Send">Go</button></div><div class="aiChips"><button type="button" class="sm" data-cmd="next song">⏭ Next song</button><button type="button" class="sm" data-cmd="mix now">⇄ Mix now</button><button type="button" class="sm" data-cmd="auto mix">✦ Auto-mix</button><button type="button" class="sm" data-cmd="stop">■ Stop</button></div></div>
    <ul><li>Crossfades between your two decks</li><li>Detects BPM and matches tempo</li><li>Beat-aligned crossfades with bass swap</li><li>Party autopilot picks songs by itself and keeps the music going</li><li>Stop it any time with one tap</li></ul>
    <div style="display:flex;gap:8px;margin:0 auto 8px;width:90%"><select id="aiStyle" class="sm" aria-label="Transition style" style="flex:1;font-size:13px"><option value="smooth">Smooth</option><option value="club">Club</option><option value="fast">Fast</option><option value="creative">Creative</option><option value="long">Long Mix</option></select><select id="aiEnergy" class="sm" aria-label="Energy mode" style="flex:1;font-size:13px"><option value="chill">Chill</option><option value="normal" selected>Normal</option><option value="party">Party</option><option value="high">High Energy</option></select></div><div style="display:grid;gap:6px;margin:0 auto 12px;width:90%;padding:10px;border:1px solid var(--bd);border-radius:12px"><b style="font:700 14px Archivo Narrow;letter-spacing:.06em">PARTY MODE · HANDS-FREE</b><span style="color:var(--mu);font-size:12px">The system runs everything: it picks and changes songs, matches tempo, varies the mixing style and energy through the night, adds air horns and risers, keeps the screen on, locks the controls and fades out at the end. Only a 2-second hold on the exit button stops it.</span><div style="display:flex;gap:8px"><select id="pmLen" class="sm" aria-label="Party length" style="flex:1;font-size:13px"><option value="0">Until I stop it</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option></select><select id="pmArc" class="sm" aria-label="Energy over the night" style="flex:1;font-size:13px"><option value="build">Build up to a peak</option><option value="high">Keep energy high</option><option value="chill">Keep it relaxed</option></select></div><button class="go" id="pmGo">START PARTY MODE</button></div><div style="display:grid;gap:6px;margin:0 auto 10px;width:90%;font-size:12.5px"><label class="ck"><input type="checkbox" id="apOn" checked><span>Party autopilot: picks the songs itself and keeps going</span></label><label class="ck"><input type="checkbox" id="apLock"><span>Lock controls so guests can't stop the mix by touching the faders</span></label><select id="apSrc" class="sm" aria-label="Autopilot song source" style="font-size:13px"><option value="all">Songs from: whole library</option><option value="offline">Songs from: downloaded and device only (works offline)</option></select></div><div id="aiSt" aria-live="polite" style="text-align:center;color:var(--mu);font-size:12.5px;margin-bottom:10px">AI DJ is off</div><button class="go" id="aiGo">▶ Start AI DJ</button></section>
   <section class="pn card"><div class="hd2"><span class="ic"><i class="fas fa-microphone"></i></span><div><h4>RECORD MIX</h4><span>Record your DJ mix</span></div></div>
@@ -1606,7 +1941,7 @@ html[data-mode="light"][data-prem="1"] :is(.cf,.mv){color:#26365f!important;-web
 </div>
 
 <div id="scrim"></div><dialog id="libd" aria-label="Library"><div class="lh"><b>SELECT MUSIC</b><button class="x" id="libx" aria-label="Close">✕</button></div>
-<div class="libnav"><div class="navrow"><div class="tabs libmain"><button data-s="offline">Offline</button><button data-s="device">Device</button><button class="on" data-s="lib">YAPS Library</button></div><button type="button" class="x" id="libMore" aria-expanded="false" aria-controls="libMoreBox" aria-label="More: saved mixes, uploads and DJ tools" title="More">⋯</button></div><div class="libmore" id="libMoreBox" hidden><div class="tabs"><button data-s="saved">Saved Mixes</button><button data-s="uploads">My Uploads</button></div><div class="libtools" id="libTools"><button class="sm" id="libSug" aria-pressed="false">SUGGEST NEXT</button><button class="sm" id="libSort" aria-pressed="false">SORT: OFF</button><button class="sm" id="libAn">ANALYSE LIBRARY</button><span id="libSt" aria-live="polite"></span></div></div></div>
+<div class="libnav"><div class="navrow"><div class="tabs libmain"><button data-s="offline">Offline</button><button data-s="device">Device</button><button class="on" data-s="lib">YAPS Library</button></div><button type="button" class="x" id="libSrch" aria-label="Search songs" aria-expanded="false" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button type="button" class="x" id="libMore" aria-expanded="false" aria-controls="libMoreBox" aria-label="More: saved mixes, uploads and DJ tools" title="More">⋯</button></div><div class="libmore" id="libMoreBox" hidden><div class="tabs"><button data-s="saved">Saved Mixes</button><button data-s="uploads">My Uploads</button></div><div class="libtools" id="libTools"><button class="sm" id="libSug" aria-pressed="false">SUGGEST NEXT</button><button class="sm" id="libSort" aria-pressed="false">SORT: OFF</button><button class="sm" id="libAn">ANALYSE LIBRARY</button><span id="libSt" aria-live="polite"></span></div></div></div>
 <div class="sbar"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="q" placeholder="Search title, artist or genre" aria-label="Search library"></div><div id="list" aria-live="polite"></div></dialog>
 <style id="libSections">
 /* Library: three song sections (Offline | Device | YAPS Library); the other buttons live behind the ... button */
@@ -2372,7 +2707,7 @@ $('#scrim').onclick=$('#toolsX').onclick=()=>setTools(false);
 $$('#mainNav [data-share]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
  const d={title:'YAPSMusic',text:'Check out YAPSMusic — Your Audio Playlist Station',url:new URL('index.html',(()=>{try{return top.location.href}catch(e){return location.href}})()).href};
  if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.url);}));
-$('#mainNav .sidebar-item.active').addEventListener('click',e=>e.preventDefault());
+($('#mainNav .sidebar-item.active')||document.createElement('i')).addEventListener('click',e=>e.preventDefault());
 (()=>{const nav=$('#mainNav'),btn=$('#navBtn'),sc=$('#navScrim');
  const set=o=>{nav.classList.toggle('open',o);sc.classList.toggle('show',o);btn.setAttribute('aria-expanded',o)};
  btn.onclick=()=>set(!nav.classList.contains('open'));sc.onclick=()=>set(false);
@@ -2434,8 +2769,8 @@ mb.onclick=()=>setMode(!document.body.classList.contains('beginner'));try{setMod
 /* Tutorial */
 const TUT_DJ=[
 {h:'Welcome',b:'Mix two songs like a DJ. It takes about a minute to learn, and nothing is saved or published until you choose to.',n:'You start in BEGINNER mode with fewer controls. Switch to PRO any time with the button at the top.'},
-{h:'Load a song into Deck A',b:'Tap your music sources and pick a song from the YAPS Library, your phone or your saved mixes.',t:['#deckA .info','[data-src=lib]','#toolsBtn']},
-{h:'Load a song into Deck B',b:'Pick a second song. Deck B is the other side of your mix.',t:['#deckB .info','[data-src=lib]','#toolsBtn']},
+{h:'Load a song into Deck A',b:'Tap your music sources and pick a song from the YAPS Library, your phone or your saved mixes.',t:['#deckA .info','#libd','#toolsBtn']},
+{h:'Load a song into Deck B',b:'Pick a second song. Deck B is the other side of your mix.',t:['#deckB .info','#libd','#toolsBtn']},
 {h:'Press play',b:'Tap the play button on Deck A. It plays and pauses the song.',t:['#deckA [data-a=play]']},
 {h:'Match the tempo',b:'Press SYNC on Deck B so both songs run at the same speed.',t:['#deckB [data-a=sync]']},
 {h:'Blend with the crossfader',b:'Slide it from A to B to fade one song into the other. Start in the middle and move slowly.',t:['#xf']},
@@ -4214,10 +4549,12 @@ const st=document.createElement('style');st.textContent=`
 #d34 label{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.06em;flex:1 1 90px;min-width:0}
 #d34 label input{flex:1;min-width:0;accent-color:var(--c)}
 #d34 .tm4{font-variant-numeric:tabular-nums;font-size:12px;opacity:.85;margin-left:auto}
-#d4pick{display:none;padding:8px;border-top:1px solid rgba(255,255,255,.14)}
+#d4pick{display:block;padding:8px;margin:6px 0 0;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(0,0,0,.22)}
+#d4pick .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px;font-size:10px;letter-spacing:.1em}#d4pick .sh b{font:800 12px 'Archivo Narrow',sans-serif;letter-spacing:.14em}#d4pick .sh span{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#d4pick .sr{display:flex;align-items:center;gap:6px;margin:3px 0}#d4pick .sr .nm{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px;background:none;border:0;color:inherit;padding:6px 4px;cursor:pointer}#d4pick .sr .sg{flex:none;min-width:36px;padding:4px 8px;font-weight:900}
+#d4pick:empty{display:none}
 #d4pick input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#0b0f26;color:#eef3ff;font-size:14px}
-#d4pick .ls{max-height:36vh;overflow:auto;margin-top:6px}
-#d4pick .ls button{display:block;width:100%;text-align:left;margin:3px 0}
+#d4pick .ls{max-height:min(24vh,190px);overflow:auto;margin-top:6px;overscroll-behavior:contain}
 .ld.d4{min-width:34px}
 @media(max-width:520px){#d34 .g4{grid-template-columns:1fr}}
 html[data-mode="light"] #d34{background:linear-gradient(180deg,#fff,#eaf1fc);color:#0b1a3d}
@@ -4232,22 +4569,33 @@ const dkHTML=d=>`<section class="pn dk4 ${d.id}" data-k="${d.L}"><div class="wfw
 <div class="sl"><i class="fas fa-volume-high"></i><input type="range" class="v" min="0" max="100" value="80" data-in="vol" aria-label="Volume deck ${d.L}">VOLUME</div></div>
 <div class="r4"><button class="sm" data-x="eq" aria-label="Show EQ and filter">EQ</button><span style="font-size:10px;letter-spacing:.06em">XFADER</span><button class="sm" data-x="as" data-v="L" aria-label="Assign to A side">A</button><button class="sm" data-x="as" data-v="T" aria-label="Bypass crossfader">THRU</button><button class="sm" data-x="as" data-v="R" aria-label="Assign to B side">B</button></div>
 <div class="r4 eqr"><label>HI<input type="range" min="-100" max="100" value="0" data-in="hi"></label><label>MID<input type="range" min="-100" max="100" value="0" data-in="mi"></label><label>LOW<input type="range" min="-100" max="100" value="0" data-in="lo"></label><label>FILTER<input type="range" min="-100" max="100" value="0" data-in="fil"></label></div></section>`;
-box.innerHTML='<summary>＋ DECKS C · D (4-deck mode)</summary><div class="g4">'+X4.map(dkHTML).join('')+'</div><div id="d4pick"><input type="search" placeholder="Search the library…" aria-label="Search library"><div class="ls"></div></div>';
+const MIX34=`<section class="pn mix mix34" id="mix34" aria-label="Mixer for decks C and D"><div class="h34">MIXER · C D</div>
+<div class="mx34"><div class="meters" aria-hidden="true"><div><i id="mC"></i></div><div><i id="mD"></i></div></div><div class="ml34" aria-hidden="true"><span>C</span><span>D</span></div></div>
+<div class="cf">CROSSFADER<div>C<input type="range" id="xf34" min="0" max="100" value="50" aria-label="Crossfader between decks C and D">D</div></div></section>`;
+box.innerHTML='<summary>＋ DECKS C · D (4-deck mode)</summary><div class="g4">'+dkHTML(X4[0])+MIX34+dkHTML(X4[1])+'</div><div id="d4pick"><div class="sh"><b>SONGS</b><span id="d4tg">tap C or D to load a song</span></div><input type="search" placeholder="Search the library…" aria-label="Search library"><div class="ls"></div></div>';
 const anchor=$('#vdock')||$('#decks');anchor.parentNode.insertBefore(box,anchor.nextSibling);
 X4.forEach(d=>{d.el=box.querySelector('[data-k='+d.L+']');d.cv=d.el.querySelector('[data-wf]')});
+/* the C·D mixer is exactly as wide as the A·B mixer so A/C, mixer/mixer and B/D line up */
+{const g=box.querySelector('.g4'),m=document.querySelector('#decks .mix');if(g&&m){const sy=()=>{const w=m.offsetWidth;if(w>60)g.style.setProperty('--mixw',w+'px')};try{new ResizeObserver(sy).observe(m)}catch(e){}sy();addEventListener('resize',sy)}}
 /* C/D hidden by default; one always-visible toggle shows/hides the whole panel */
-const hs=document.createElement('style');hs.textContent='#d34.hid{display:none}html.emb body.vdj main>#d34{order:5}html.emb body.vdj main>#libd{order:9}html.emb body.vdj #d34{flex:none;margin:0}html.emb body.vdj main:has(#d34:not(.hid)) #slib{display:none}@media(min-width:1000px){html.emb:root body.vdj main:has(#d34:not(.hid)):has(#libd[open]){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;align-content:stretch}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>*{grid-column:1/-1}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#d34{grid-column:1;max-height:none;overflow:auto;min-height:0}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#libd.inl[open]{grid-column:2;min-height:0!important;height:auto;max-height:none;overflow:auto}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open]) #d34 .g4{grid-template-columns:1fr 1fr}}html.emb body.vdj main:has(#d34:not(.hid)) .mix .mx{grid-template-columns:1fr 1fr!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix .meters{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix :is(#eqA,#eqB){display:flex!important;flex-direction:row!important;justify-content:space-around;gap:2px}html.emb body.vdj main:has(#d34:not(.hid)) .mix .knob{width:24px!important;height:24px!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks .disc{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks input.v{height:clamp(44px,8vh,60px)!important}html.emb body.vdj main:has(#d34:not(.hid)) #libd.inl[open]{overflow:auto;min-height:130px!important;flex:1 1 0}html.emb body.vdj #d34>summary{min-height:30px;padding:4px 12px;font-size:12px}html.emb body.vdj #d34[open]{max-height:40dvh;overflow:auto;overscroll-behavior:contain}html.emb body.vdj #d34 .g4{grid-template-columns:1fr 1fr!important;gap:6px;padding:0 6px 6px}html.emb body.vdj #d34 .dk4{padding:5px 6px}html.emb body.vdj #d34 button:not(.k){min-height:28px;min-width:28px;padding:3px 8px}html.emb body.vdj #d34 .r4{margin:2px 0;gap:4px}html.emb body.vdj #libd.inl[open]{min-height:150px}#d34 #d4pick .ls{max-height:22vh}#t34{position:fixed;right:56px;bottom:10px;z-index:99990;height:38px;padding:0 12px;border-radius:19px;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;background:var(--card,#14141e);color:inherit;border:1px solid var(--bd,#555);box-shadow:0 2px 10px rgba(0,0,0,.4)}#t34.on{outline:2px solid #ffb020}body.beginner #t34{display:none!important}';document.head.appendChild(hs);
+const hs=document.createElement('style');hs.textContent='#d34.hid{display:none}html.emb body.vdj main>#d34{order:5}html.emb body.vdj main>#libd{order:9}html.emb body.vdj #d34{flex:none;margin:0}html.emb body.vdj main:has(#d34:not(.hid)) #slib{display:none}@media(min-width:1000px){html.emb:root body.vdj main:has(#d34:not(.hid)):has(#libd[open]){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;align-content:stretch}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>*{grid-column:1/-1}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#d34{grid-column:1;max-height:none;overflow:auto;min-height:0}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#libd.inl[open]{grid-column:2;min-height:0!important;height:auto;max-height:none;overflow:auto}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open]) #d34 .g4{grid-template-columns:1fr 1fr}}html.emb body.vdj main:has(#d34:not(.hid)) .mix .mx{grid-template-columns:1fr 1fr!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix .meters{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix :is(#eqA,#eqB){display:flex!important;flex-direction:row!important;justify-content:space-around;gap:2px}html.emb body.vdj main:has(#d34:not(.hid)) .mix .knob{width:24px!important;height:24px!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks .disc{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks input.v{height:clamp(44px,8vh,60px)!important}html.emb body.vdj main:has(#d34:not(.hid)) #libd.inl[open]{overflow:auto;min-height:130px!important;flex:1 1 0}html.emb body.vdj #d34>summary{min-height:30px;padding:4px 12px;font-size:12px}html.emb body.vdj #d34[open]{max-height:40dvh;overflow:auto;overscroll-behavior:contain}html.emb body.vdj #d34 .g4{grid-template-columns:1fr 1fr!important;gap:6px;padding:0 6px 6px}html.emb body.vdj #d34 .dk4{padding:5px 6px}html.emb body.vdj #d34 button:not(.k){min-height:28px;min-width:28px;padding:3px 8px}html.emb body.vdj #d34 .r4{margin:2px 0;gap:4px}html.emb body.vdj #libd.inl[open]{min-height:150px}#d34 #d4pick .ls{max-height:22vh}#t34{position:fixed;right:56px;bottom:10px;z-index:99990;height:38px;padding:0 12px;border-radius:19px;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;background:var(--card,#14141e);color:inherit;border:1px solid var(--bd,#555);box-shadow:0 2px 10px rgba(0,0,0,.4)}#t34.on{outline:2px solid #ffb020}';document.head.appendChild(hs);
 const t34=document.createElement('button');t34.type='button';t34.id='t34';t34.textContent='C·D';t34.title='Show / hide Decks C and D';document.body.appendChild(t34);
-function show34(v){box.classList.toggle('hid',!v);t34.classList.toggle('on',v);t34.setAttribute('aria-pressed',v);t34.textContent=v?'C·D ✕':'C·D';try{localStorage.setItem('yaps34',v?'1':'0')}catch(e){}}
+function show34(v){box.classList.toggle('hid',!v);if(v)box.open=true;t34.classList.toggle('on',v);t34.setAttribute('aria-pressed',v);t34.textContent=v?'C·D ✕':'C·D';try{localStorage.setItem('yaps34',v?'1':'0')}catch(e){}}
 t34.addEventListener('click',()=>{const v=box.classList.contains('hid');show34(v);if(v)box.open=true});
 let v0=false;try{v0=localStorage.getItem('yaps34')==='1'}catch(e){}show34(v0);const fixPos=()=>{const l=document.getElementById('libd');if(l&&l.parentNode===box.parentNode&&(box.compareDocumentPosition(l)&2))l.parentNode.insertBefore(box,l)};fixPos();setTimeout(fixPos,800);setTimeout(fixPos,3000);
 const byL=L=>X4[L=='C'?0:1],q=(d,s)=>d.el.querySelector(s);
 function build(d){if(d.in)return;init();d.in=C.createGain();d.lo=bq('lowshelf',200);d.mi=bq('peaking',1200);d.hi=bq('highshelf',4000);d.hp=bq('highpass',20);d.fl=bq('lowpass',22000);d.vg=C.createGain();d.xg=C.createGain();
- d.in.connect(d.lo);d.lo.connect(d.mi);d.mi.connect(d.hi);d.hi.connect(d.hp);d.hp.connect(d.fl);d.fl.connect(d.vg);d.vg.connect(d.xg);d.xg.connect(master);applyAll(d)}
+ d.in.connect(d.lo);d.lo.connect(d.mi);d.mi.connect(d.hi);d.hi.connect(d.hp);d.hp.connect(d.fl);d.fl.connect(d.vg);d.vg.connect(d.xg);d.an=C.createAnalyser();d.an.fftSize=256;d.vg.connect(d.an);d.xg.connect(master);applyAll(d)}
 function applyAll(d){if(!d.in)return;d.lo.gain.value=db(d.eq.lo);d.mi.gain.value=db(d.eq.mi);d.hi.gain.value=db(d.eq.hi);d.vg.gain.value=d.volv;
  const f=d.fv;d.fl.frequency.value=f<0?Math.max(200,22000*Math.pow(200/22000,-f)):22000;d.hp.frequency.value=f>0?20*Math.pow(8000/20,f):20;xg()}
-function xg(){X4.forEach(d=>{if(!d.xg)return;d.xg.gain.value=d.as=='L'?D[0].xg.gain.value:d.as=='R'?D[1].xg.gain.value:1;d.el.querySelectorAll('[data-x=as]').forEach(b=>b.classList.toggle('on',b.dataset.v==d.as))})}
+let cdx=.5;const cdf=d=>d.L==='C'?Math.min(1,2*(1-cdx)):Math.min(1,2*cdx);   /* C<->D crossfader: centre = both full */
+function xg(){X4.forEach(d=>{if(!d.xg)return;d.xg.gain.value=(d.as=='L'?D[0].xg.gain.value:d.as=='R'?D[1].xg.gain.value:1)*cdf(d);d.el.querySelectorAll('[data-x=as]').forEach(b=>b.classList.toggle('on',b.dataset.v==d.as))})}
 X4.forEach(xg);
+{const x34=document.getElementById('xf34');if(x34)x34.addEventListener('input',()=>{cdx=x34.value/100;xg()});
+ const mC=document.getElementById('mC'),mD=document.getElementById('mD');
+ setInterval(()=>{if(box.classList.contains('hid'))return;X4.forEach((d,i)=>{const el=i?mD:mC;if(!el)return;let v=0;
+  if(d.an&&d.on){const a=d.td||(d.td=new Uint8Array(d.an.fftSize));d.an.getByteTimeDomainData(a);let m=0;for(let j=0;j<a.length;j++){const q=Math.abs(a[j]-128);if(q>m)m=q}v=Math.min(1,m/90)}
+  el.style.transform='scaleY('+v+')'})},60)}
 const _xf=xfade;xfade=function(){_xf();xg()};   /* C and D follow the crossfader sides they are assigned to */
 const pos=d=>{if(!d.on)return d.pos;return Math.min(d.dur,d.p0+(C.currentTime-d.t0)*(1+d.pitch/100))};
 function stop(d){if(!d.on)return;d.pos=pos(d);d.on=false;if(d.src){d.src.onended=null;try{d.src.stop()}catch(e){}d.src=null}ui(d)}
@@ -4273,10 +4621,13 @@ async function load(d,t){if(t.duration){const p=String(t.duration).split(':').ma
   const x=ab.getChannelData(0),n=200,s=Math.floor(x.length/n);d.pk=Array.from({length:n},(_,i)=>{let m=0;for(let j=0;j<s;j+=40)m=Math.max(m,Math.abs(x[i*s+j]||0));return Math.max(.08,Math.min(1,m))});
   setPitch(d,0);ui(d);toast('Loaded into Deck '+d.L);try{window.__libHook&&__libHook(t,d)}catch(e){}}catch(e){console.warn(e);toast('Could not load “'+t.title+'”. Try another track.')}}
 let tgt=null;const pk=$('#d4pick'),pl=pk.querySelector('.ls'),pi=pk.querySelector('input');
-function list(){const s=pi.value.trim().toLowerCase();pl.innerHTML='';library.filter(t=>!s||(t.title+' '+(t.artist||'')).toLowerCase().includes(s)).slice(0,60).forEach(t=>{const b=document.createElement('button');b.textContent=t.title+(t.artist?' · '+t.artist:'');b.onclick=()=>{pk.style.display='none';load(tgt,t)};pl.appendChild(b)});if(!pl.children.length)pl.textContent='No tracks found.'}
-pi.addEventListener('input',list);
+function list(){const s=pi.value.trim().toLowerCase();pl.innerHTML='';const tg=document.getElementById('d4tg');if(tg)tg.textContent=tgt?'LOAD button picked Deck '+tgt.L+' · tap a title or C / D':'tap C or D to load a song';
+ library.filter(t=>!s||(t.title+' '+(t.artist||'')).toLowerCase().includes(s)).slice(0,60).forEach(t=>{const r=document.createElement('div');r.className='sr';
+  const nm=document.createElement('button');nm.type='button';nm.className='nm';nm.textContent=t.title+(t.artist?' · '+t.artist:'');nm.onclick=()=>load(tgt||X4[0],t);r.appendChild(nm);
+  ['C','D'].forEach(L=>{const b=document.createElement('button');b.type='button';b.className='sg';b.textContent=L;b.setAttribute('aria-label','Load '+t.title+' into Deck '+L);const c=byL(L).c;b.style.color=c;b.style.borderColor=c;b.onclick=()=>{tgt=byL(L);load(tgt,t)};r.appendChild(b)});pl.appendChild(r)});if(!pl.children.length)pl.textContent='No tracks found.'}
+pi.addEventListener('input',list);{let ln=-1;const rf=()=>{if(box.classList.contains('hid')||pi.value)return;if(ln!==library.length){ln=library.length;list()}};setInterval(rf,1200);setTimeout(rf,0)}
 box.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const d=byL(b.closest('.dk4').dataset.k),a=b.dataset.x;
- if(a=='load'){tgt=d;pk.style.display='block';pi.value='';list();pi.focus()}
+ if(a=='load'){tgt=d;pk.style.display='block';pi.value='';list();try{pk.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}pi.focus({preventScroll:true})}
  else if(a=='play'){d.on?stop(d):play(d)}
  else if(a=='cue'){if(d.on){stop(d);d.pos=d.cue}else if(d.buf){if(Math.abs(d.pos-d.cue)<.05){/* already at cue: nothing */}else d.cue=d.pos;ui(d)}}
  else if(a=='eq'){const sec=b.closest('.dk4');sec.classList.toggle('eqs');b.classList.toggle('on')}else if(a=='sync')doSync(d);else if(a=='rp')setPitch(d,0);
@@ -4971,4 +5322,436 @@ if(typeof o==='function'){window.proInit=function(){var r=o.apply(this,arguments
 label();paint();if(st.mode==='device')fillDevs();if(ready()){build();route()}
 })();
 </script>
+<script id="discoverSourcesJS">
+/* ══════ Sources: the first box shows whatever source is chosen (Library · Trending · New Releases · Downloads) ══════
+   Same three sidebar features as YAPS Music. They read the song list index.html shares (tags "Trending" / "New")
+   and the songs saved for offline. No Offline / Library switch: pick the source from the sidebar, the chips or the Sources sheet. */
+(function(){
+'use strict';
+const K={
+ lib:{t:'YAPS Library',ic:'fa-music',web:''},
+ trending:{t:'Trending Songs',ic:'fa-fire',web:'index.html?page=stream'},
+ newrel:{t:'New Releases',ic:'fa-star',web:'index.html?go=newreleases'},
+ downloads:{t:'Downloads',ic:'fa-download',web:'index.html?page=library&go=downloads'}};
+const DISC=['trending','newrel','downloads'],SRCS=['lib'].concat(DISC),CAP=15,DAY=864e5,NEW_DAYS=30;
+const has=(t,re)=>Array.isArray(t.tags)&&t.tags.some(x=>re.test(String(x)));
+const num=v=>{const m=String(v==null?'':v).replace(/,/g,'').match(/([\d.]+)\s*([kKmM])?/);if(!m)return 0;let n=parseFloat(m[1])||0;if(m[2])n*=/k/i.test(m[2])?1e3:1e6;return n};
+const isTrend=t=>has(t,/^(ug)?trending$/i);
+const isNew=t=>has(t,/^new$/i)&&(!t.savedAt||Date.now()-t.savedAt<NEW_DAYS*DAY);
+const pools={
+ lib:()=>library.slice(),
+ trending:()=>{const r=library.filter(isTrend);return r.some(t=>t.plays!=null)?r.slice().sort((a,b)=>num(b.plays)-num(a.plays)):r},
+ newrel:()=>{const r=library.filter(isNew);return r.some(t=>t.savedAt)?r.slice().sort((a,b)=>(b.savedAt||0)-(a.savedAt||0)):r},
+ downloads:()=>library.filter(t=>isOff(t.id))};
+let curSrc='lib',lastSrc=null,genre='All',busy=false,lastDl=0,rowsNow=[];
+const pill=(c,x)=>'<i class="pl2 '+c+'">'+x+'</i>';
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+function row(t,i){
+ const id=String(t.id),off=isOff(id),bz=offBusy.has(id);
+ const tag=curSrc==='trending'?'<em class="rk'+(i<3?' t'+(i+1):'')+'">'+(i+1)+'</em>':'';
+ const pl=curSrc==='newrel'?pill('nw','NEW'):curSrc==='downloads'?pill('dl',dlIds.has(id)&&!offIds.has(id)?'YAPS MUSIC':'STUDIO'):'';
+ const sv=t.local&&!t.dl?'':'<button class="ld sv'+(off?' on':'')+'" data-save="'+esc(t.id)+'" aria-label="'+(off?'Remove offline copy of ':'Download for offline: ')+esc(t.title)+'" title="'+(off?'Saved offline. Tap to remove':'Download for offline')+'"'+(bz?' disabled':'')+'>'+(bz?'…':off?'<i class="fas fa-check"></i>':'<i class="fas fa-download"></i>')+'</button>';
+ return '<div class="it" title="Drag onto Deck A or B"><img loading="lazy" alt="" src="'+esc(src(t.cover||''))+'" onerror="this.removeAttribute(\'src\')"><div><b>'+tag+esc(t.title)+'</b><span>'+esc(t.artist)+(t.genre?' · '+esc(t.genre):'')+(t.duration?' · '+esc(t.duration):'')+pl+'</span>'+(typeof libBadge==='function'?libBadge(t):'')+'</div>'+
+  '<button class="ld" data-d="A" data-id="'+esc(t.id)+'" aria-label="Load '+esc(t.title)+' into Deck A">A</button><button class="ld b" data-d="B" data-id="'+esc(t.id)+'" aria-label="Load '+esc(t.title)+' into Deck B">B</button>'+sv+'</div>'}
+
+function empty(q){
+ if(q)return '<div class="empty">No songs match “'+esc(q)+'”. Try a different search.</div>';
+ if(curSrc==='downloads')return '<div class="empty">No downloads yet. Open Trending or New Releases and tap the download icon next to a song to keep it for offline mixing.<br><button class="dbtn" data-disc="trending">Browse Trending</button><button class="dbtn" data-disc="newrel">Browse New Releases</button></div>';
+ if(curSrc==='trending')return '<div class="empty">No trending songs yet. Songs marked Trending in YAPS Music show up here.</div>';
+ if(curSrc==='newrel')return '<div class="empty">No new releases yet. Songs marked New in YAPS Music show up here for 30 days.</div>';
+ return '<div class="empty">The library is empty.</div>'}
+
+function fillBox(box){
+ const q=$('#q').value.trim().toLowerCase(),base=pools[curSrc]();
+ if(lastSrc!==curSrc){genre='All';lastSrc=curSrc}
+ const genres=[...new Set(base.map(t=>t.genre).filter(Boolean))].sort();
+ if(genre!=='All'&&!genres.includes(genre))genre='All';
+ let rows=base.filter(t=>(!q||[t.title,t.artist,t.genre].join(' ').toLowerCase().includes(q))&&(genre==='All'||t.genre===genre));
+ if(curSrc==='lib'&&typeof libRank==='function')rows=libRank(rows);
+ rowsNow=rows;
+ if(curSrc==='downloads'&&Date.now()-lastDl>4000){lastDl=Date.now();readDownloads().then(()=>{if(curSrc==='downloads'&&$('#libd').open)render()})}
+ const K1=K[curSrc],todo=rows.filter(t=>!isOff(t.id)&&!(t.local&&!t.dl)).length;
+ const tools=(genres.length>1?'<select id="discGenre" aria-label="Filter by genre"><option value="__all">All genres</option>'+genres.map(g=>'<option value="'+esc(g)+'"'+(g===genre?' selected':'')+'>'+esc(g)+'</option>').join('')+'</select>':'')+
+  (curSrc==='downloads'?'<span class="dsize" id="discSize">…</span>':curSrc==='lib'?'':'<button class="dbtn" id="discAll"'+(todo&&!busy?'':' disabled')+'>'+(busy?'Downloading…':'⬇ Download all'+(todo?' ('+Math.min(todo,CAP)+')':''))+'</button>');
+ box.innerHTML='<h5><span><i class="fas '+K1.ic+'" aria-hidden="true"></i>'+K1.t+'</span><em>'+rows.length+'</em></h5>'+(tools?'<div class="dtl">'+tools+'</div>':'')+
+  (rows.length?rows.map(row).join(''):empty(q))+(K1.web?'<a class="dmore" href="'+K1.web+'">Open '+K1.t+' in YAPS Music ›</a>':'');
+ if(curSrc==='downloads')sizeNote()}
+
+function syncChips(mine){
+ SRCS.forEach(k=>{const b=document.querySelector('.tabs.libdisc [data-s="'+k+'"]');if(!b)return;const e=b.querySelector('em');if(e)try{e.textContent=pools[k]().length}catch(x){}if(mine){b.classList.toggle('on',k===curSrc);if(k===curSrc&&b.parentNode)b.parentNode.scrollLeft=Math.max(0,b.offsetLeft-12)}})}
+function syncSide(mine){
+ const open=$('#libd')&&$('#libd').open;
+ document.querySelectorAll('#mainNav a[data-ysrc]').forEach(a=>a.classList.toggle('disc-on',!!(open&&mine&&a.dataset.ysrc===curSrc)))}
+async function sizeNote(){
+ const el=$('#discSize');if(!el)return;let b=0;
+ try{const all=await offTx('readonly',s=>s.getAll());(all||[]).forEach(r=>{if(r&&r.blob)b+=r.blob.size})}catch(e){}
+ const seen=new Set();dlBlobs.forEach(bl=>{if(bl&&!seen.has(bl)){seen.add(bl);b+=bl.size}});
+ const e2=$('#discSize');if(e2)e2.textContent=(b>=1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB')+' on this device'}
+
+const _r1=render;
+render=function(){
+ const l=$('#list'),m=mode;
+ if(m==='lib')curSrc='lib';else if(m==='offline')curSrc='downloads';else if(DISC.includes(m))curSrc=m;
+ const mine=m==='lib'||m==='offline'||m==='device'||DISC.includes(m);
+ if(!mine){syncChips(false);syncSide(false);return _r1.apply(this,arguments)}
+ const old=l.querySelector('.libsec[data-sec="offline"]'),st=old?old.scrollTop:0;
+ if(DISC.includes(m)){mode='lib';try{_r1.apply(this,arguments)}finally{mode=m}}else _r1.apply(this,arguments);
+ const box=l.querySelector('.libsec[data-sec="offline"]');
+ if(box){fillBox(box);box.scrollTop=st}
+ syncChips(true);syncSide(true)};
+
+async function dlAll(){
+ if(busy)return;
+ if(!navigator.onLine){toast('Go online to download songs');return}
+ const ids=rowsNow.filter(t=>!isOff(t.id)&&!(t.local&&!t.dl)).slice(0,CAP).map(t=>String(t.id));
+ if(!ids.length)return;
+ busy=true;render();let ok=0;
+ for(const id of ids){
+  if(!navigator.onLine)break;
+  if(isOff(id))continue;
+  try{await toggleOff(id)}catch(e){}
+  if(isOff(id))ok++}
+ busy=false;
+ toast(ok?plural(ok,'song')+' saved for offline':'Nothing was saved. Check your connection and storage.');
+ if($('#libd').open)render()}
+
+function go(k){
+ if(!SRCS.includes(k))return;
+ mode=k;try{libDismissed=false}catch(e){}
+ openLib();render()}
+
+/* sidebar links: use them as sources instead of leaving the studio */
+function closeNav(){const n=$('#mainNav'),s=$('#navScrim'),b=$('#navBtn');if(n)n.classList.remove('open');if(s)s.classList.remove('show');if(b)b.setAttribute('aria-expanded','false')}
+const SIDE={'index.html?page=stream':'trending','index.html?go=newreleases':'newrel','index.html?page=library&go=downloads':'downloads'};
+document.querySelectorAll('#mainNav a.sidebar-item').forEach(a=>{const k=SIDE[a.getAttribute('href')||''];if(k){a.dataset.ysrc=k;a.title='Show '+K[k].t+' in the song box'}});
+window.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[data-ysrc]');
+ if(!a||e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();e.stopPropagation();closeNav();go(a.dataset.ysrc)},true);
+/* sidebar "Load songs from": opens that source in the song box under the decks */
+window.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[data-vsrc]');
+ if(!a||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();e.stopPropagation();closeNav();
+ const k=a.dataset.vsrc;
+ if(SRCS.includes(k))go(k);else{srcPick(k);if(k==='file')setTimeout(function(){var d=document.querySelector('#list .libsec[data-sec="device"]');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},120)}
+ try{document.querySelectorAll('#sbSources .sbn-sub').forEach(x=>x.classList.toggle('active',x===a))}catch(_){}
+},true);
+(function(){
+  var nav=document.querySelector('#topbar .topbar-nav'); if(!nav) return;
+  function chk(){ nav.classList.toggle('tb-end', nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-4); }
+  nav.addEventListener('scroll',chk,{passive:true});
+  window.addEventListener('resize',chk); window.addEventListener('load',chk); chk();
+})();
+/* sidebar groups (same behaviour as index): always open on big screens, accordion on small ones */
+function sbnToggle(k){
+ if(matchMedia('(min-width:1024px) and (min-height:521px)').matches)return;
+ document.querySelectorAll('#mainNav .sbn-group').forEach(g=>{if(g.dataset.g===k)g.classList.toggle('open');else g.classList.remove('open')})}
+/* sidebar shortcuts to studio controls that used to sit in the header */
+window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-proxy]');if(!a)return;e.preventDefault();const b=document.getElementById(a.dataset.proxy);if(b)b.click()},true);
+/* phones/tablets: no menu button, swipe in from the left edge to open the sidebar, swipe back to close */
+(function(){const nav=document.getElementById('mainNav'),sc=document.getElementById('navScrim');if(!nav||!sc)return;let sx=null,sy=0;
+ const drawer=()=>matchMedia('(max-width:820px),(orientation:landscape) and (min-height:521px) and (max-width:1180px),(orientation:landscape) and (max-height:520px)').matches;
+ const set=o=>{nav.classList.toggle('open',o);sc.classList.toggle('show',o)};
+ addEventListener('touchstart',e=>{const t=e.touches[0];sx=(drawer()&&(t.clientX<28||nav.classList.contains('open')))?t.clientX:null;sy=t.clientY},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx;if(Math.abs(t.clientY-sy)<60){if(dx>70&&!nav.classList.contains('open'))set(true);else if(dx<-70&&nav.classList.contains('open'))set(false)}sx=null},{passive:true})})();
+
+/* Sources sheet */
+const _sp=srcPick;
+srcPick=function(k,a){const m=k==='new'?'newrel':k;if(DISC.includes(m)){mode=m;return openLib(a)}return _sp.apply(this,arguments)};
+
+const list=$('#list');
+list.addEventListener('change',e=>{if(e.target&&e.target.id==='discGenre'){genre=e.target.value==='__all'?'All':e.target.value;render()}});
+list.addEventListener('click',e=>{
+ if(e.target.closest('#discAll')){dlAll();return}
+ const j=e.target.closest('[data-disc]');if(j)go(j.dataset.disc)});
+
+/* Search: one icon, the bar opens only when asked */
+const ld=$('#libd'),sb=$('#libSrch'),qi=$('#q');
+const sbSync=()=>sb.classList.toggle('on',ld.classList.contains('sq')||!!qi.value.trim());
+function sq(on){ld.classList.toggle('sq',on);sb.setAttribute('aria-expanded',String(on));if(on)setTimeout(()=>qi.focus(),30);sbSync()}
+sb.addEventListener('click',()=>sq(!ld.classList.contains('sq')));
+qi.addEventListener('input',sbSync);
+qi.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();qi.value='';sq(false);render()}});
+
+/* keep lists fresh when the person comes back from YAPS Music */
+const refresh=()=>{try{readShared()}catch(e){}if(ld.open)render();else syncChips(false)};
+addEventListener('storage',e=>{if(!e.key||e.key==='yaps_shared_catalogue'||e.key==='yaps_offline_meta')refresh()});
+addEventListener('pageshow',refresh);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+try{new MutationObserver(()=>syncSide(true)).observe(ld,{attributes:true,attributeFilter:['open']})}catch(e){}
+syncChips(false);
+try{libReady.then(()=>{if(ld.open)render();else syncChips(false)})}catch(e){}
+})();
+</script>
+<script id="aiCommander">
+/* AI DJ commander: type or say what you want ("play Yoyo", "next song", "mix", "stop"). It loads songs onto the decks and mixes them by itself. */
+(function(){
+'use strict';
+var q$=function(s){return document.querySelector(s)};
+var inp=q$('#aiCmdIn');if(!inp)return;
+var working=false,rec=null;
+var STOP=/^(a|an|the|some|any|me|my|please|pls|song|songs|music|track|tracks|tune|to|on|in|deck|dj|ai|now|and|then|for|by|it|something|from|of|play|put|load|queue|drop|spin|start|give|i|want|can|you|could|would|like|hear|mix|switch|change|next|skip|another|different|else)$/;
+var norm=function(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9\u00C0-\u024F\s]/g,' ').replace(/\s+/g,' ').trim()};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function say(m){try{aiMsg(m)}catch(e){var s=q$('#aiSt');if(s)s.textContent=m}}
+function secs(t){var p=String(t.duration||'').split(':').map(Number);return p.length>1?(p[0]||0)*60+(p[1]||0):0}
+function maxLen(){return matchMedia('(pointer:coarse)').matches?360:600}
+function usable(t){return !!(t&&t.audio&&(!secs(t)||secs(t)<=maxLen()))}
+function hay(t){return norm([t.title,t.artist,t.genre].concat(Array.isArray(t.tags)?t.tags:[]).join(' '))}
+function hasTag(t,re){return Array.isArray(t.tags)&&t.tags.some(function(x){return re.test(String(x))})}
+function loadedIds(){return D.map(function(d){return d.tid==null?'':String(d.tid)}).filter(Boolean)}
+function rnd(a){return a[Math.random()*a.length|0]}
+function resolve(q){
+ var pool=library.filter(usable),avoid=loadedIds();
+ if(/\b(new (release|releases|songs?|music)|newest|latest)\b/.test(q)){pool=pool.filter(function(t){return hasTag(t,/^new$/i)});q=q.replace(/\b(new|newest|latest|release|releases)\b/g,' ')}
+ else if(/\b(downloads?|downloaded|offline)\b/.test(q)){pool=pool.filter(function(t){try{return isOff(t.id)}catch(e){return false}});q=q.replace(/\b(downloads?|downloaded|offline)\b/g,' ')}
+ var tokens=norm(q).split(' ').filter(function(w){return w&&!STOP.test(w)});
+ if(!pool.length)return null;
+ if(!tokens.length){var fresh=pool.filter(function(t){return avoid.indexOf(String(t.id))<0});return rnd(fresh.length?fresh:pool)}
+ var best=-1,top=[],phrase=tokens.join(' ');
+ pool.forEach(function(t){var h=hay(t),m=tokens.filter(function(w){return h.indexOf(w)>=0}).length;
+  if(m<tokens.length&&!(tokens.length>2&&m>=tokens.length-1))return;
+  var s=m+(norm(t.title).indexOf(phrase)>=0?3:0)+(avoid.indexOf(String(t.id))<0?.5:0);
+  if(s>best){best=s;top=[t]}else if(s===best)top.push(t)});
+ return top.length?rnd(top):null}
+function autoNext(){
+ var ref=D.find(function(d){return d.on})||(D[0].buf?D[0]:D[1].buf?D[1]:null),avoid=loadedIds();
+ var pool=library.filter(usable).filter(function(t){return avoid.indexOf(String(t.id))<0});
+ if(!pool.length)pool=library.filter(usable);
+ if(!pool.length)return null;
+ var g=ref&&ref.g?String(ref.g).toLowerCase():'',bp=ref&&ref.bpm,best=pool[0],bs=-1;
+ pool.forEach(function(t){var s=Math.random()*2;if(g&&String(t.genre||'').toLowerCase()===g)s+=2;
+  if(bp&&t.bpm){var r=bp/t.bpm;if(r>1.4)r/=2;else if(r<.7)r*=2;var d=Math.abs(r-1);s+=d<.04?4:d<.08?3:d<.16?1.5:0}
+  if(s>bs){bs=s;best=t}});
+ return best}
+async function deliver(t,letter){
+ if(typeof ai!=='undefined'&&ai)aiToggle();
+ if(MN.busy){MN.stop=true;await sleep(250)}
+ init();
+ var on=D.filter(function(d){return d.on}),target;
+ if(letter)target=dk(letter);
+ else if(on.length===1)target=on[0]===D[0]?D[1]:D[0];
+ else if(on.length===2)target=xv<.5?D[1]:D[0];
+ else target=!D[0].buf?D[0]:!D[1].buf?D[1]:D[0];
+ var other=target===D[0]?D[1]:D[0],wasOn=target.on;
+ say('Loading “'+t.title+'”…');
+ var ok=await loadTrack(target.L,t);
+ if(!ok){say('Couldn’t load “'+t.title+'”. Check your connection or ask for another song.');return false}
+ if(wasOn||!other.on){xv=target===D[0]?0:1;q$('#xf').value=xv*100;xfade();play(target);say('Playing “'+t.title+'” on Deck '+target.L);return true}
+ say('Mixing in “'+t.title+'”…');q$('#mixNow').click();return true}
+async function run(raw){
+ var s=norm(raw);if(!s)return;
+ if(typeof D==='undefined'||typeof library==='undefined'||typeof loadTrack!=='function'){say('The studio is still loading. Try again in a moment.');return}
+ if(working){say('One moment…');return}
+ working=true;
+ try{
+  var autoOn=typeof ai!=='undefined'&&!!ai;
+  if(/\b(stop|off|end|quit)\b/.test(s)&&/\b(auto ?mix|auto ?pilot|auto|ai|party)\b/.test(s)){if(autoOn)aiToggle();say('Auto-mix is off');return}
+  if(s==='auto mix'&&autoOn){aiToggle();say('Auto-mix is off');return}
+  if(/\b(stop|pause|silence|hold on|quiet)\b/.test(s)){if(autoOn)aiToggle();if(MN.busy)MN.stop=true;D.forEach(function(d){if(d.on)stopD(d)});say('Paused');return}
+  if(/\bparty mode\b/.test(s)){var pm=q$('#pmGo');if(pm){pm.click();say('Party mode started')}return}
+  if(/\bauto ?pilot\b|\bauto ?(mix|dj)\b|\bkeep (it )?going\b|\btake over\b|\bstart (the )?ai\b/.test(s)){if(autoOn){say('Auto-mix is already running');return}await apStart();say('Auto-mix is running. It picks and mixes songs by itself.');return}
+  if(/^(mix|blend|crossfade|mix it|blend it|mix now|blend now)$/.test(s)){if(autoOn)aiToggle();q$('#mixNow').click();return}
+  if(/\b(louder|volume up|turn (it )?up|raise the volume)\b/.test(s)||/\b(quieter|softer|volume down|turn (it )?down|lower the volume)\b/.test(s)){var up=/\b(louder|volume up|turn (it )?up|raise)/.test(s),mv=q$('#mvol');mv.value=Math.max(0,Math.min(100,+mv.value+(up?10:-10)));mv.dispatchEvent(new Event('input',{bubbles:true}));say('Volume '+mv.value+'%');return}
+  var dm=s.match(/\bdeck ?([ab])\b|\b(?:on|to|in) ([ab])\b/),letter=dm?(dm[1]||dm[2]).toUpperCase():null;
+  var qs=s.replace(/\bdeck ?[ab]\b|\b(on|to|in) [ab]\b/g,' ');
+  var bare=norm(qs).split(' ').filter(function(w){return w&&!STOP.test(w)}).length===0&&!/\b(new|newest|latest|downloads?|downloaded|offline)\b/.test(qs);
+  var wantsNext=/\b(next|skip|change|switch|another|different|something else)\b/.test(qs);
+  if(bare&&!wantsNext&&/^(play|resume|start|go|drop it|continue)\b/.test(s)&&D.some(function(d){return d.buf})){
+   if(D.some(function(d){return d.on})){say('Already playing');return}
+   var d0=letter?dk(letter):(xv<.5?D[0]:D[1]);if(!d0.buf)d0=D[0].buf?D[0]:D[1];init();xv=d0===D[0]?0:1;q$('#xf').value=xv*100;xfade();play(d0);say('Playing Deck '+d0.L);return}
+  var t=(bare&&wantsNext)?autoNext():resolve(qs);
+  if(!t){say(bare?'No songs in the library yet.':'No song found for “'+raw.trim()+'”. Try an artist, title or genre.');return}
+  await deliver(t,letter);
+ }catch(e){say('Something went wrong. Try that again.')}
+ finally{working=false}}
+function go(){var v=inp.value;inp.value='';run(v)}
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+var gb=q$('#aiCmdGo');if(gb)gb.addEventListener('click',go);
+document.querySelectorAll('#aiCmd [data-cmd]').forEach(function(b){b.addEventListener('click',function(){run(b.dataset.cmd)})});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=q$('#aiMic');
+if(mic){if(!SR)mic.hidden=true;else mic.addEventListener('click',function(){
+ if(rec){try{rec.stop()}catch(e){}return}
+ try{rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=false;
+  rec.onresult=function(e){var tx=e.results[0][0].transcript;inp.value='';run(tx)};
+  rec.onend=function(){rec=null;mic.classList.remove('on')};
+  rec.onerror=function(){rec=null;mic.classList.remove('on');say('Couldn’t hear that. Try typing it.')};
+  mic.classList.add('on');say('Listening…');rec.start()}catch(e){rec=null;mic.classList.remove('on')}})}
+window.__aiDJ={run:run};
+})();
+</script>
+<script id="deckFollow">
+/* LIVE DECK FOLLOW: loop / roll / stutter / BPM tools, Pro pads and the Pro FX target automatically move to the deck that is in control
+   (the one playing, or the one the crossfader favours). Tapping a deck button yourself pins it until control passes to the other deck. */
+(function(){
+'use strict';
+var pinned=false,last=-1,hold=-1;
+function ctl(){
+ if(typeof D==='undefined'||!D[0]||!D[1])return -1;
+ var a=!!D[0].on,b=!!D[1].on;
+ if(a&&!b)return 0;if(b&&!a)return 1;
+ if(a&&b){if(xv<.45)return 0;if(xv>.55)return 1;return hold>=0?hold:(xv<.5?0:1)}
+ if(D[0].buf&&!D[1].buf)return 0;if(D[1].buf&&!D[0].buf)return 1;
+ if(D[0].buf&&D[1].buf)return xv<.5?0:1;
+ return -1}
+function isOn(sel){var e=document.querySelector(sel);return e?e.classList.contains('on'):null}
+function tick(){
+ var c;try{c=ctl()}catch(e){return}
+ if(c<0)return;hold=c;
+ if(c!==last){last=c;pinned=false}
+ if(pinned)return;
+ var S=window.YAPS_LOOPTOOLS&&window.YAPS_LOOPTOOLS.state;
+ if(S&&S.sel!==c)S.sel=c;
+ var want=c?'#psB':'#psA',have=isOn(want);
+ if(have===false){var b=document.querySelector(want);if(b)b.click()}
+ var L=c?'B':'A',other=c?'A':'B';
+ if(isOn('#fxt'+other)===true&&isOn('#fxt'+L)===false){var f=document.querySelector('#fxt'+L);if(f)f.click()}}
+document.addEventListener('click',function(e){
+ if(!e.isTrusted)return;
+ if(e.target.closest&&e.target.closest('[data-ltd],#psA,#psB,#psA2,#psB2,#fxtA,#fxtB'))pinned=true},true);
+setInterval(tick,300);
+window.__deckFollow={ctl:ctl,tick:tick};
+})();
+</script>
+
+
+<style id="compactDecks">
+/* COMPACT DECKS + MIXER: smaller controls so the song box and tools underneath get the room */
+html body.vdj main{gap:4px!important}
+html body.vdj .row1{grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr)!important;gap:4px!important}
+html body.vdj #decks .wfw{height:34px!important}
+html body.vdj #decks .wfw .tag{width:20px!important;font-size:12px!important}
+html body.vdj #decks .info{padding:2px 8px!important}
+html body.vdj #decks .art{width:26px!important;height:26px!important}
+html body.vdj #decks .meta b{font-size:12.5px!important}
+html body.vdj #decks .meta span,html body.vdj #decks .tm span{font-size:11px!important}
+html body.vdj #decks .ctl,html body.vdj #decks .deck.b .ctl{padding:4px 6px!important;gap:4px!important}
+html body.vdj #decks .disc{width:min(100%,84px)!important;max-width:84px!important;box-shadow:0 0 0 1px #444,0 0 0 2px #1a1a1a!important}
+html body.vdj #decks .sl{height:78px!important}
+html body.vdj #decks input.v{height:62px!important;width:20px!important}
+html body.vdj #decks .k,html body.vdj #decks .btns .k{padding:6px 2px!important;font-size:11.5px!important}
+html body.vdj .mix{padding:4px 8px!important}
+html body.vdj .mix h3{font-size:10px!important;margin:0 0 2px!important;line-height:1.1!important}
+html body.vdj .mix .meters{height:70px!important;max-height:70px!important}
+html body.vdj .mix .knob{width:24px!important;height:24px!important}
+html body.vdj .mix .cf{font-size:9.5px!important}
+html body.vdj .mix #mixNow{padding:5px 12px!important;margin-top:3px!important;font-size:11px!important}
+html body.vdj #vdock button{padding:6px 8px!important}
+#tools .card.ai.cmd>*:not(.top):not(#aiCmd):not(#aiSt){display:none!important}
+#aiCmd{display:grid;gap:8px;margin:8px 0 4px}
+#aiCmd .aiRow{display:flex;gap:6px}
+#aiCmdIn{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--s2,#1a1d26);color:inherit;font:600 14px var(--sans,sans-serif)}
+html[data-mode="light"] #aiCmdIn{background:#fff;color:#0b1a3d}
+#aiCmd .aiChips{display:flex;flex-wrap:wrap;gap:6px}
+#aiMic.on{background:var(--cy)!important;color:#032!important}
+#tools .card.ai.cmd #aiSt{margin:2px 0 0!important}
+</style>
+<style id="sidebarAuroraSolid">
+/* Sidebar = the app's dark blue background (follows the chosen theme / light-dark mode) */
+html body nav#mainNav:not(#_x){background-color:var(--bg)!important;background-image:none!important;border-right:1px solid var(--border)!important}
+html body nav#mainNav:not(#_x) .sidebar-footer{background:var(--bg)!important;border-top:1px solid var(--border)!important}
+</style>
+<style id="fit4Decks">
+/* 4-DECK FIT: when decks C and D are shown, A · B · C · D (with the mixer) fit on one screen with no scrolling */
+html body.vdj main:has(#d34:not(.hid)) > #decks{order:-7!important;position:static!important;flex:none!important;gap:6px!important;padding-bottom:0!important}
+html body.vdj main:has(#d34:not(.hid)) > #d34{order:-6!important;flex:none!important;margin:0!important;max-height:none!important;overflow:visible!important}
+html body.vdj main:has(#d34:not(.hid)) > #vdock{order:-5!important}
+html body.vdj main:has(#d34:not(.hid)) > #d34 > summary{display:none!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .g4{padding:0!important;gap:6px!important;grid-template-columns:1fr 1fr!important}
+html body.vdj main:has(#d34:not(.hid)) > #decks{min-height:0!important;height:auto!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck,html body.vdj main:has(#d34:not(.hid)) #decks .mix{min-height:0!important;height:auto!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl,html body.vdj main:has(#d34:not(.hid)) #d34 .sl{min-height:0!important;height:auto!important}
+/* mixer: crossfader + master only */
+html body.vdj main:has(#d34:not(.hid)) .mix{padding:6px 8px!important;min-height:0!important}
+html body.vdj main:has(#d34:not(.hid)) .mix h3,html body.vdj main:has(#d34:not(.hid)) .mix .mx{display:none!important}
+html body.vdj main:has(#d34:not(.hid)) .mix .cf button{margin-top:4px!important;padding:5px 10px!important}
+/* decks A / B: one slim row of controls, no jog wheel */
+html body.vdj main:has(#d34:not(.hid)) #decks .deck{padding:5px 6px!important;min-height:0!important;border-radius:12px!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck .jog{display:none!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl{display:grid!important;grid-template-columns:minmax(0,1fr) 40px 40px!important;grid-template-areas:"btn pit vol"!important;gap:6px!important;padding:2px 0 0!important;align-items:center}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:40px 40px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck canvas{height:22px!important;margin:0!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl input.v{height:48px!important}
+html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl output,html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl .sm{display:none!important}
+html body.vdj main:has(#d34:not(.hid)) .deck .art{width:34px!important;height:34px!important}
+/* decks C / D: same slim size */
+html body.vdj main:has(#d34:not(.hid)) #d34 .dk4{padding:5px 6px!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .wfw{height:26px!important;margin:0 0 4px!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .art{width:34px!important;height:34px!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .ctl4{padding:2px 0!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .sl input.v{height:44px!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .sl .sm{display:none!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .r4{margin:2px 0 0!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 button{min-height:30px!important}
+/* PHONES (portrait): A B on top, crossfader strip under them, C D below */
+@media (max-width:700px) and (min-height:521px){
+ html body.vdj main:has(#d34:not(.hid)) > #decks{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:none!important;gap:6px!important}
+ html body.vdj main:has(#d34:not(.hid)) #deckA{grid-column:1;order:1;min-width:0}
+ html body.vdj main:has(#d34:not(.hid)) #deckB{grid-column:2;order:2;min-width:0}
+ html body.vdj main:has(#d34:not(.hid)) #decks .mix{grid-column:1/-1;order:3;display:grid!important;grid-template-columns:1fr;gap:2px;padding:4px 8px!important}
+ html body.vdj main:has(#d34:not(.hid)) .mix .cf button{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) .mix .cf,html body.vdj main:has(#d34:not(.hid)) .mix .mv{margin:0!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta span,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta i,html body.vdj main:has(#d34:not(.hid)) #decks .deck .art,html body.vdj main:has(#d34:not(.hid)) #d34 .art{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .info,html body.vdj main:has(#d34:not(.hid)) #d34 .info{grid-template-columns:minmax(0,1fr) auto!important;padding:0!important;gap:4px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta b,html body.vdj main:has(#d34:not(.hid)) #d34 .meta b{font-size:12px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .tm{font-size:10px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .tm em,html body.vdj main:has(#d34:not(.hid)) #d34 .tm em{font-size:9px!important;padding:0 4px!important;white-space:nowrap}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl,html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:minmax(0,1fr) 30px!important;grid-template-areas:"btn vol"!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl:has([data-a=pitch]){display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .btns{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:3px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .btns .k{min-width:0!important;padding:6px 2px!important;font-size:11px!important;letter-spacing:0!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .btns4{grid-template-columns:1fr 1fr!important;grid-auto-rows:30px!important;gap:3px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .k{min-height:30px!important;font-size:11px!important;padding:2px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .sl:has([data-in=pitch]){display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .r4 span{display:none}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .r4 button{min-width:0!important;padding:2px 6px!important;min-height:26px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .dhint{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) > .rot{display:none!important}
+}
+
+/* PHONES (landscape / short screens): everything in two slim rows */
+@media (max-height:520px){
+ html body.vdj main:has(#d34:not(.hid)) > .rot{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)){gap:4px!important;padding:4px 8px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .art,html body.vdj main:has(#d34:not(.hid)) #d34 .art,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta span,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta i,html body.vdj main:has(#d34:not(.hid)) #decks .deck .dhint,html body.vdj main:has(#d34:not(.hid)) #decks .deck .jog,html body.vdj main:has(#d34:not(.hid)) #d34 .r4 span{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck canvas,html body.vdj main:has(#d34:not(.hid)) #d34 .wfw{height:16px!important;margin:0 0 2px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .wfw .tag,html body.vdj main:has(#d34:not(.hid)) #decks .deck .tag{width:20px!important;height:16px!important;font-size:11px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .info,html body.vdj main:has(#d34:not(.hid)) #d34 .info{padding:0!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl,html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:minmax(0,1fr) 30px 30px!important;grid-template-areas:"btn pit vol"!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:30px 30px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl input.v,html body.vdj main:has(#d34:not(.hid)) #d34 .sl input.v{height:32px!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl,html body.vdj main:has(#d34:not(.hid)) #d34 .sl{font-size:0!important;gap:0!important}
+ html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl i,html body.vdj main:has(#d34:not(.hid)) #d34 .sl i{display:none}
+ html body.vdj main:has(#d34:not(.hid)) .mix{padding:4px 8px!important;display:grid!important;align-content:center;gap:4px}
+ html body.vdj main:has(#d34:not(.hid)) .mix .cf button{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .btns4{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:28px!important;gap:3px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .k,html body.vdj main:has(#d34:not(.hid)) #d34 button{min-height:26px!important;padding:2px 4px!important;font-size:11px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .r4{margin:0!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .dk4,html body.vdj main:has(#d34:not(.hid)) #decks .deck{padding:4px 6px!important}
+}
+</style>
+<style id="deck34Mixer">
+/* DECKS C · D: same look as A · B — a mixer sits between C and D, all four decks even, songs box underneath */
+html body #d34 .g4,html body.ai4 #d34 .g4,html body.vdj main:has(#d34:not(.hid)) #d34 .g4{grid-template-columns:minmax(0,1fr) var(--mixw,160px) minmax(0,1fr)!important;align-items:stretch}
+#d34 .mix34{display:flex!important;flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:0;padding:8px 6px!important;overflow:hidden;text-align:center}
+#d34 .mix34 .h34{font:800 12px 'Archivo Narrow',sans-serif;letter-spacing:.14em;color:var(--au,var(--ma-l))}
+#d34 .mix34 .mx34{display:flex;flex-direction:column;align-items:center;gap:3px}
+#d34 .mix34 .meters{display:flex!important;height:64px!important;max-height:none!important;gap:8px;justify-content:center}
+#d34 .mix34 .meters div{width:12px!important}
+#d34 .mix34 .meters div:nth-child(2) i{background:linear-gradient(0deg,var(--pu),var(--pu) 60%,#ffd35c 85%,#ff3b5c)}
+#d34 .mix34 .ml34{display:flex;gap:8px;justify-content:center;font:800 10px 'Archivo Narrow',sans-serif;letter-spacing:.1em;opacity:.8}#d34 .mix34 .ml34 span{width:12px;text-align:center}
+#d34 .mix34 .cf{margin:0!important}#d34 .mix34 .cf div{margin-top:4px!important}
+#d34 .mix34 .cf input{min-width:0;width:0;flex:1;height:22px}
+html body.vdj main:has(#d34:not(.hid)) #d34 .mix34 .h34{display:block!important}
+@media (max-height:520px){#d34 .mix34 .meters,#d34 .mix34 .ml34{display:none!important}#d34 .mix34{gap:2px;padding:4px!important}#d4pick .ls{max-height:64px}}
+/* phones (portrait): C D side by side, the mixer strip under them, like A B */
+@media (max-width:700px) and (min-height:521px){
+ html body #d34 .g4,html body.ai4 #d34 .g4,html body.vdj main:has(#d34:not(.hid)) #d34 .g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ #d34 .dk4[data-k="C"]{grid-column:1;order:1}#d34 .dk4[data-k="D"]{grid-column:2;order:2}
+ #d34 .mix34{grid-column:1/-1;order:3;display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:4px 8px!important}
+ #d34 .mix34 .mx34{display:none}#d34 .mix34 .h34{font-size:10px}
+}
+</style>
 </body></html>

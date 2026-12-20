@@ -7887,10 +7887,10 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
       <!-- MAIN NAV: 5 main features (extras live in Settings → More features) -->
       <div class="sidebar-section sbn">
         <div class="sbn-group sbn-solo" data-g="home" data-pages="home"><div class="sbn-head" onclick="navigate('home')"><i class="fas fa-home sbn-ico"></i><span>Home</span></div></div>
-        <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')">Trending Songs</div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()">New Releases</div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')">Top Charts</div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')">Artists</div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')">Videos</div><div class="sbn-sub" data-pages="search" onclick="navigate('search')">Search</div></div></div>
-        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="" onclick="location.href='yaps-ai.html'">YAPS AI</div><div class="sbn-sub" data-pages="" onclick="openStudio()">DJ Studio</div><div class="sbn-sub" data-pages="" onclick="openSongCreator()">Song Creator</div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')">Upload Music</div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')">Earnings</div></div></div>
-        <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')">Community Hub</div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})">Community Feed</div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})">Listeners Hub</div><div class="sbn-sub" data-pages="" onclick="navigate('artists')">Artists &amp; DJs</div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')">Groups</div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')">Messages</div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')">Notifications</div></div></div>
-        <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')">My Profile</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')">Liked Songs</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')">My Playlists</div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()">Downloads</div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')">Listening History</div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();">Play Queue</div><div class="sbn-sub" data-pages="device" onclick="navigate('device')">On This Device</div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();">Edit Profile</div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();">Subscription</div></div></div>
+        <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')"><span class="sbn-cv" style="--g1:#ff5722;--g2:#ff9800;--img:url('images/trending_global.jpg')"><i class="fas fa-fire" aria-hidden="true"></i></span><span class="sbn-tx"><b>Trending Songs</b><small>What everyone is playing</small></span></div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()"><span class="sbn-cv" style="--g1:#00c6ff;--g2:#0072ff;--img:url('images/yaps-music-cover.jpg')"><i class="fas fa-compact-disc" aria-hidden="true"></i></span><span class="sbn-tx"><b>New Releases</b><small>Fresh drops this week</small></span></div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')"><span class="sbn-cv" style="--g1:#8e2de2;--g2:#4a00e0"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="sbn-tx"><b>Top Charts</b><small>Most played right now</small></span></div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f7971e;--g2:#e0a800"><i class="fas fa-microphone" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists</b><small>Browse and follow artists</small></span></div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')"><span class="sbn-cv" style="--g1:#ee0979;--g2:#ff6a00"><i class="fas fa-video" aria-hidden="true"></i></span><span class="sbn-tx"><b>Videos</b><small>Music videos and clips</small></span></div><div class="sbn-sub" data-pages="search" onclick="navigate('search')"><span class="sbn-cv" style="--g1:#11998e;--g2:#38ef7d"><i class="fas fa-search" aria-hidden="true"></i></span><span class="sbn-tx"><b>Search</b><small>Find songs, artists, albums</small></span></div></div></div>
+        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-cv="ai" data-pages="" onclick="location.href='yaps-ai.html'"><span class="sbn-cv" style="--g1:#0b3d91;--g2:#00b4ff"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sbn-tx"><b>YAPS AI</b><small>Chat, create and get ideas</small></span></div><div class="sbn-sub" data-pages="" onclick="openStudio()"><span class="sbn-cv" style="--g1:#1e3c72;--g2:#2a5298"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>DJ Studio</b><small>Mix tracks like a DJ</small></span></div><div class="sbn-sub" data-pages="" onclick="openSongCreator()"><span class="sbn-cv" style="--g1:#6a11cb;--g2:#2575fc;--img:url('images/studio-hero-melody.png')"><i class="fas fa-music" aria-hidden="true"></i></span><span class="sbn-tx"><b>Song Creator</b><small>Write and build your song</small></span></div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')"><span class="sbn-cv" style="--g1:#00b09b;--g2:#96c93d"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>Upload Music</b><small>Publish your tracks</small></span></div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')"><span class="sbn-cv" style="--g1:#f2994a;--g2:#f2c94c"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="sbn-tx"><b>Earnings</b><small>Plays, tips and payouts</small></span></div></div></div>
+        <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')"><span class="sbn-cv" style="--g1:#2193b0;--g2:#6dd5ed"><i class="fas fa-users" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Hub</b><small>The social centre of YAPS</small></span></div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})"><span class="sbn-cv" style="--g1:#4776e6;--g2:#8e54e9"><i class="fas fa-stream" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Feed</b><small>Posts from fans and artists</small></span></div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="sbn-cv" style="--g1:#ff512f;--g2:#dd2476"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listeners Hub</b><small>Chat with other listeners</small></span></div><div class="sbn-sub" data-pages="" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f12711;--g2:#f5af19"><i class="fas fa-star" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists &amp; DJs</b><small>Meet creators and DJs</small></span></div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')"><span class="sbn-cv" style="--g1:#355c7d;--g2:#6c5b7b"><i class="fas fa-user-friends" aria-hidden="true"></i></span><span class="sbn-tx"><b>Groups</b><small>Join and manage groups</small></span></div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')"><span class="sbn-cv" style="--g1:#0083b0;--g2:#00b4db"><i class="fas fa-comment-dots" aria-hidden="true"></i></span><span class="sbn-tx"><b>Messages</b><small>Private chats</small></span></div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')"><span class="sbn-cv" style="--g1:#e44d26;--g2:#f09819"><i class="fas fa-bell" aria-hidden="true"></i></span><span class="sbn-tx"><b>Notifications</b><small>Likes, follows and updates</small></span></div></div></div>
+        <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')"><span class="sbn-cv" style="--g1:#314755;--g2:#26a0da"><i class="fas fa-user-circle" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Profile</b><small>Your page and stats</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')"><span class="sbn-cv" style="--g1:#e53935;--g2:#ff6f91"><i class="fas fa-heart" aria-hidden="true"></i></span><span class="sbn-tx"><b>Liked Songs</b><small>Songs you hearted</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')"><span class="sbn-cv" style="--g1:#7f00ff;--g2:#e100ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Playlists</b><small>Your saved playlists</small></span></div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()"><span class="sbn-cv" style="--g1:#009245;--g2:#7bd36a"><i class="fas fa-download" aria-hidden="true"></i></span><span class="sbn-tx"><b>Downloads</b><small>Listen offline</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')"><span class="sbn-cv" style="--g1:#536976;--g2:#7a8fa0"><i class="fas fa-history" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listening History</b><small>What you played lately</small></span></div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();"><span class="sbn-cv" style="--g1:#3a7bd5;--g2:#00d2ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>Play Queue</b><small>Up next</small></span></div><div class="sbn-sub" data-pages="device" onclick="navigate('device')"><span class="sbn-cv" style="--g1:#485563;--g2:#29323c"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>On This Device</b><small>Music stored on your phone</small></span></div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#614385;--g2:#516395"><i class="fas fa-user-edit" aria-hidden="true"></i></span><span class="sbn-tx"><b>Edit Profile</b><small>Name, photo and bio</small></span></div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#b8860b;--g2:#ffd700"><i class="fas fa-crown" aria-hidden="true"></i></span><span class="sbn-tx"><b>Subscription</b><small>Premium plans</small></span></div></div></div>
       </div>
 
       <!-- state holders: shown/hidden by scripts for the owner account; the Profile page mirrors them -->
@@ -7967,6 +7967,31 @@ html[data-mode="light"] .sbn-head { color:var(--text); }
   .sbn-head span, .sbn-car, .sbn-kids, .sbn-group.open .sbn-kids { display:none !important; }
   .sbn-ico { font-size:19px; width:auto; }
 }
+
+/* ── Cover thumbnails on the sub-items, so people can tell which service they are opening ── */
+.sbn-sub{display:flex;align-items:center;gap:11px;padding:6px 8px;min-height:50px}
+.sbn-cv{flex:0 0 auto;width:46px;height:46px;border-radius:11px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:var(--img,linear-gradient(#0000,#0000)) center/cover no-repeat,linear-gradient(135deg,var(--g1,#2f8eff),var(--g2,#1d4ed8));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.28)}
+.sbn-cv::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.28))}
+.sbn-cv i{position:relative;font-size:18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
+.sbn-tx{min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.2}
+.sbn-tx b{font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbn-tx small{font-size:11.5px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbn-sub.active .sbn-cv{box-shadow:0 0 0 2px var(--accent,#2f8eff),0 2px 6px rgba(0,0,0,.28)}
+.sbn-sub[data-cv="ai"] .sbn-cv{--img:url("images/yaps-ai-dark.webp")}
+html[data-mode="light"] .sbn-sub[data-cv="ai"] .sbn-cv{--img:url("images/yaps-ai-light.webp")}
+html .sbn-group .sbn-kids{padding:2px 0 8px 10px}
+@media (min-width:1024px) and (min-height:521px){
+  html .sbn-group .sbn-kids{padding:0 0 4px 8px;margin-left:14px}
+  .sbn-sub{padding:5px 8px}
+}
+/* ── Clean sidebar: no divider/border lines, no boxes or highlight backgrounds behind icons ── */
+.sbn-group + .sbn-group{border-top:0 !important}
+.sbn-kids,.sbn-group .sbn-kids{border-left:0 !important}
+.sbn-cv,.sbn-sub.active .sbn-cv{box-shadow:none !important}
+.sbn-group.open > .sbn-head,.sbn-solo.here > .sbn-head,.sbn-sub.active,
+html[data-mode="light"] .sbn-group.open > .sbn-head,html[data-mode="light"] .sbn-sub.active{background:transparent !important}
+.sbn-sub.active .sbn-tx b{color:var(--accent,#2f8eff)}
 </style>
 <script>
 function sbnToggle(k){
@@ -8097,8 +8122,7 @@ function sbnMark(page){
       </div>
     </div>
 
-    <!-- TRIBUTE: Jose Chameleone (1979-2026) -->
-    <div id="homeTribute" hidden></div>
+    
 
     <!-- HOME SEARCH BAR (same look as the Search page bar) -->
     <div class="home-search">
@@ -9705,7 +9729,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})(
    <div class="np-body npx-body" id="npBody">
     <header class="npx-top">
       <button class="npx-round" onclick="closeNowPlayingScreen()" aria-label="Close player"><i class="fas fa-arrow-left"></i></button>
-      <span class="npx-badge"><i class="fas fa-music"></i>Now Playing</span>
+      <button type="button" class="npx-badge npx-cmt" onclick="if(typeof stOpenComments==='function')stOpenComments(currentTrack)" aria-label="Open comments"><i class="fas fa-comment"></i>Comments</button>
       <button class="npx-round npx-more-mobile" onclick="npToggleMore(event)" aria-label="More options"><i class="fas fa-ellipsis-h"></i></button>
     </header>
 
@@ -18188,13 +18212,8 @@ function yv2SetCategory(cat) {
   if (section) section.closest('.yv2-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Hero shows the two late artists (Jose Chameleone, King Lion), alternating; falls back to trending if none.
 function _yv2HeroSlides() {
-  const jc = _trendingVideos.filter(v => /chameleone/i.test(v.artist || ''));
-  const kl = _trendingVideos.filter(v => /king\s*lion/i.test(v.artist || ''));
-  const out = [];
-  for (let i = 0; i < 3; i++) { if (jc[i]) out.push(jc[i]); if (kl[i]) out.push(kl[i]); }
-  return out.length ? out : _trendingVideos.slice(0, 4);
+  return _trendingVideos.slice(0, 4);
 }
 function _yv2RenderHero() {
   const bg = document.getElementById('yv2HeroBg');
@@ -18205,13 +18224,7 @@ function _yv2RenderHero() {
   if (_yv2HeroIdx >= slides.length) _yv2HeroIdx = 0;
   bg.style.backgroundImage = `url('${slides[_yv2HeroIdx].img}')`;
   const _hs = slides[_yv2HeroIdx], _hr = document.getElementById('yv2Hero');
-  if (_hr && _hs && /chameleone|king\s*lion/i.test(_hs.artist || '')) {
-    const _b = _hr.querySelector('.yv2-hero-badge'), _t = _hr.querySelector('.yv2-hero-title'), _p = _hr.querySelector('.yv2-hero-sub');
-    if (_b) _b.textContent = 'IN LOVING MEMORY';
-    if (_t) { _t.textContent = ''; _t.append(_hs.artist.split(' ft')[0].split(' &')[0]); _t.appendChild(document.createElement('br')); const sp = document.createElement('span'); sp.textContent = _hs.title; _t.appendChild(sp); }
-    if (_p) _p.textContent = 'Rest in peace. Watch his music videos.';
-  }
-  dots.innerHTML = slides.map((s, i) =>
+    dots.innerHTML = slides.map((s, i) =>
     `<div class="yv2-hero-dot${i === _yv2HeroIdx ? ' active' : ''}" onclick="yv2GoHero(${i})"></div>`
   ).join('');
   clearInterval(_yv2HeroTimer);
@@ -31539,25 +31552,9 @@ async function runOfflineCheck() {
     }).join('') + '</div>';
     return out;
   }
-  /* In loving memory: music videos of Jose Chameleone and King Lion, pinned at the top of Discover. */
-  function memorialVidCard(v, badge) {
-    var th = v.img || (typeof _ytThumb === 'function' ? _ytThumb(v.youtubeId) : '');
-    return '<div class="disc-vid" role="button" tabindex="0" onclick="yv2Watch(this.dataset.y,this.dataset.t,this.dataset.a)" onkeydown="if(event.key===\'Enter\')this.click()" data-y="' + esc(v.youtubeId) + '" data-t="' + esc(v.title) + '" data-a="' + esc(v.artist) + '"><div class="disc-art"><img src="' + esc(th) + '" alt="" loading="lazy"><span class="disc-badge cat">' + (badge || 'Music video') + '</span></div><div class="disc-t">' + esc(v.title) + '</div><div class="disc-a">' + esc(v.artist) + '</div></div>';
-  }
-  function memorialHTML() {
-    var list = (typeof _trendingVideos !== 'undefined' && _trendingVideos) ? _trendingVideos : [], out = '';
-    [{ k: 'chameleone', re: /chameleone/i, n: 'Jose Chameleone', y: '1979 \u2013 2026' }, { k: 'kinglion', re: /king\s*lion/i, n: 'King Lion', y: '1995 \u2013 2026' }].forEach(function (x) {
-      var v = list.filter(function (t) { return x.re.test(t.artist || ''); });
-      var cfg = (window.YAPS_MEMORIAL_LIVE || {})[x.k] || { live: [] };
-      if (v.length) out += head('Remembering ' + x.n, null, 'In loving memory, ' + x.y + '. Rest in peace.') + '<div class="disc-row">' + v.map(memorialVidCard).join('') + '</div>';
-      if (cfg.live.length) out += head(x.n + ' \u00b7 Live', null, 'Concerts and live performances') + '<div class="disc-row">' + cfg.live.map(function (l) { return memorialVidCard(l, 'Live'); }).join('') + '</div>';
-      if (cfg.channel) out += '<div style="padding:4px 24px 10px"><a href="' + esc(cfg.channel) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:none"><i class="fab fa-youtube"></i> More of ' + esc(x.n) + ' on YouTube</a></div>';
-    });
-    return out;
-  }
   function renderHome() {
     var el = $('disc-home'); if (!el) return;
-    var rec = recommendedList(), html = memorialHTML() + recentHTML() + hotHTML() + topCardHTML();
+    var rec = recommendedList(), html = recentHTML() + hotHTML() + topCardHTML();
     html += head('Trending', 'cat', D_isLive() ? 'Most listened to on YAPS in the last 7 days' : 'Editor\'s picks. Live ranking starts once enough listens are recorded.') + '<div class="disc-row">' + trendingList().map(card).join('') + '</div>';
     html += head('New releases', 'cat') + '<div class="disc-row">' + newList().map(card).join('') + '</div>';
     html += head(rec.personal ? 'Recommended for you' : 'Popular picks', 'cat', rec.personal ? (rec.reasons.length ? 'Because you like ' + rec.reasons.join(' and ') : 'Based on what you like, follow and play') : 'Like a few songs and this row becomes personal') + '<div class="disc-row">' + rec.list.map(card).join('') + '</div>';
@@ -34377,7 +34374,7 @@ window.openCommunity = function (o) {
 .ac-title{font-size:13px;font-weight:800;line-height:1.2}
 .ac-desc{font-size:10.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.acct-card{transition:none}}
-.home-ad{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:12px 16px 0}
+.home-ad{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:transparent;border:0;border-radius:12px;padding:10px 14px;margin:12px 16px 0}
 /* Discover (Search page) bar = same size as the Home bar */
 #page-search .search-hero{padding:12px 16px}
 #page-search .search-hero h2{font-size:18px;margin-bottom:10px}
@@ -35254,7 +35251,7 @@ body.yaps-paused .qvl-eq i { animation-play-state: paused; }
 .hl-name{font-size:11.5px;font-weight:700;line-height:1.2;max-width:76px;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
 .hl-sub{font-size:10px;color:var(--muted);max-width:76px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sotd-wrap{padding:12px 16px 4px}
-.sotd{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;border:1px solid var(--border);overflow:hidden;background:linear-gradient(135deg,var(--surface,var(--bg)),var(--bg))}   /* same dark blue as the app background (follows the theme) */
+.sotd{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;border:0;overflow:hidden;background:transparent}   /* same dark blue as the app background (follows the theme) */
 .sotd>*{position:relative}
 .sotd-art{flex:0 0 96px;width:96px;height:96px;border-radius:14px;object-fit:cover;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
 .sotd-body{min-width:0;flex:1}
@@ -36516,6 +36513,11 @@ html #nowPlayingScreen .npx-body{display:flex;flex-direction:column;align-items:
 .npx-round,.npx-pillbtn,.npx-vbtn{font-family:inherit;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .npx-round{width:38px;height:38px;border-radius:50%;border:1px solid var(--npx-edge);background:color-mix(in srgb,var(--yp-navy,rgb(16,26,76)) 80%,transparent);font-size:16px;display:flex;align-items:center;justify-content:center;padding:0}
 .npx-badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,var(--npx-blue,#2f6bff),var(--yp-g));box-shadow:0 4px 16px color-mix(in srgb,var(--npx-blue,rgb(47,107,255)) 40%,transparent)}
+
+/* Player header: Comments button (replaces the old "Now Playing" label) */
+.npx-badge.npx-cmt{border:0;color:#fff;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.npx-badge.npx-cmt:active{transform:scale(.95)}
+.npx-badge.npx-cmt:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* artwork (aspect-ratio reserved so nothing shifts while it loads) */
 .npx-stage{position:relative;width:var(--npx-art);aspect-ratio:1/1;margin:0 auto;flex-shrink:0}
@@ -37880,110 +37882,8 @@ html body #page-studio-intro .sxs-dot.on { width: 20px; border-radius: 4px; back
 html body #page-studio-intro .sxs-bar { height: 3px; background: rgba(255,255,255,.12); }
 html body #page-studio-intro .sxs-bar i { background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 0 2px 2px 0; }
 </style>
-<script>
-// Tribute for Jose Chameleone (1979-2026): memorial card on Home + his songs in the usual card row.
-(function () {
-  var KEY = 'yaps_tribute_chameleone_closed';
-  function closed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  window.closeChameleoneTribute = function () {
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    var b = document.getElementById('homeTribute'); if (b) { b.hidden = true; b.innerHTML = ''; }
-  };
-  window.playChameleoneTribute = function () {
-    var t = (window.tracks || (typeof tracks !== 'undefined' ? tracks : [])) || [];
-    var i = t.findIndex(function (x) { return x && /chameleone/i.test(x.artist || ''); });
-    if (i >= 0 && typeof playTrack === 'function') playTrack(i);
-  };
-  function render() {
-    var box = document.getElementById('homeTribute'); if (!box) return;
-    if (closed()) { box.hidden = true; box.innerHTML = ''; return; }
-    var list; try { list = tracks; } catch (e) { return; }
-    if (!list || !list.length) return;
-    var songs = [];
-    list.forEach(function (t, i) { if (t && /chameleone/i.test(t.artist || '') && (t.audioSrc || t.audioUrl || t.blobUrl)) songs.push({ t: t, i: i }); });
-    var cards = '';
-    if (songs.length && typeof _homeTrackCardHTML === 'function') {
-      cards = '<div class="section-head"><h2>Remembering Jose Chameleone</h2></div>' +
-        '<div class="scroll-row" id="tribute-chameleone-row" style="gap:12px;">' +
-        songs.map(function (x) { return _homeTrackCardHTML(x.t, x.i); }).join('') + '</div>';
-    }
-    box.innerHTML =
-      '<div class="tb-card" role="region" aria-label="In loving memory of Jose Chameleone">' +
-        '<div class="tb-bg" style="background-image:url(images/Jose%20Chameleon.jpg)"></div>' +
-        '<button type="button" class="tb-x" aria-label="Dismiss" onclick="closeChameleoneTribute()"><i class="fas fa-xmark"></i></button>' +
-        '<div class="tb-body">' +
-          '<div class="tb-kicker"><i class="fas fa-dove"></i>In loving memory</div>' +
-          '<h3>Jose Chameleone</h3>' +
-          '<div class="tb-years">1979 \u2013 2026</div>' +
-          '<p>Uganda has lost a music legend. Thank you for the songs, the stage and the joy. Rest in peace.</p>' +
-          '<div class="tb-btns">' +
-            (songs.length ? '<button type="button" class="tb-play" onclick="playChameleoneTribute()"><i class="fas fa-play"></i> Play his songs</button>' : '') +
-            '<button type="button" class="tb-prof" onclick="openArtistProfileByName(\'Jose Chameleone\')">His profile</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' + cards;
-    box.hidden = false;
-  }
-  window.renderChameleoneTribute = render;
-  window.addEventListener('load', function () { [300, 1500, 4000].forEach(function (ms) { setTimeout(render, ms); }); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
-  if (typeof window.renderPersonalizedHome === 'function') {
-    var orig = window.renderPersonalizedHome;
-    window.renderPersonalizedHome = function () { var r = orig.apply(this, arguments); try { render(); } catch (e) {} return r; };
-  }
-})();
-</script>
-<script>
-// Tribute for King Lion: memorial card on Home, right under the Jose Chameleone tribute. Photo: images/King Lion.jpg (keep next to index.html).
-(function () {
-  var KEY = 'yaps_tribute_kinglion_closed';
-  function closed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-  window.closeKingLionTribute = function () {
-    try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    var b = document.getElementById('homeTributeKL'); if (b) { b.hidden = true; b.innerHTML = ''; }
-  };
-  window.playKingLionTribute = function () {
-    var t = (window.tracks || (typeof tracks !== 'undefined' ? tracks : [])) || [];
-    var i = t.findIndex(function (x) { return x && /king\s*lion/i.test(x.artist || ''); });
-    if (i >= 0 && typeof playTrack === 'function') playTrack(i);
-  };
-  function box() {
-    var b = document.getElementById('homeTributeKL');
-    if (!b) {
-      var first = document.getElementById('homeTribute'); if (!first) return null;
-      b = document.createElement('div'); b.id = 'homeTributeKL'; b.hidden = true;
-      first.parentNode.insertBefore(b, first.nextSibling);
-    }
-    return b;
-  }
-  function render() {
-    var b = box(); if (!b) return;
-    if (closed()) { b.hidden = true; b.innerHTML = ''; return; }
-    var hasSongs = false;
-    try { hasSongs = tracks.some(function (t) { return t && /king\s*lion/i.test(t.artist || '') && (t.audioSrc || t.audioUrl || t.blobUrl); }); } catch (e) {}
-    b.innerHTML =
-      '<div class="tb-card" role="region" aria-label="In loving memory of King Lion">' +
-        '<div class="tb-bg" style="background-image:url(images/King%20Lion.jpg)"></div>' +
-        '<button type="button" class="tb-x" aria-label="Dismiss" onclick="closeKingLionTribute()"><i class="fas fa-xmark"></i></button>' +
-        '<div class="tb-body">' +
-          '<div class="tb-kicker"><i class="fas fa-dove"></i>In loving memory</div>' +
-          '<h3>King Lion</h3>' +
-          '<div class="tb-years">1995 \u2013 2026</div>' +
-          '<p>Uganda has lost another musician. Thank you for the music. Rest in peace.</p>' +
-          (hasSongs ? '<div class="tb-btns"><button type="button" class="tb-play" onclick="playKingLionTribute()"><i class="fas fa-play"></i> Play his songs</button></div>' : '') +
-        '</div>' +
-      '</div>';
-    b.hidden = false;
-  }
-  window.renderKingLionTribute = render;
-  window.addEventListener('load', function () { [400, 1600, 4100].forEach(function (ms) { setTimeout(render, ms); }); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
-  if (typeof window.renderPersonalizedHome === 'function') {
-    var orig = window.renderPersonalizedHome;
-    window.renderPersonalizedHome = function () { var r = orig.apply(this, arguments); try { render(); } catch (e) {} return r; };
-  }
-})();
-</script>
+
+
 <script id="yaps-offline-messages-js">
 /* ══ OFFLINE MESSAGES ═════════════════════════════════════════════════════════
    Chats (thread list + every opened conversation) are saved on this device while
@@ -38973,5 +38873,10 @@ html body #page-studio-intro.page .stc-c .stc-art:not(:has(> img)) > i{display:b
   new MutationObserver(all).observe(H,{attributes:true,attributeFilter:['data-mode']});
 })();
 </script>
+<style id="sidebarAuroraSolid">
+/* Sidebar = the app's dark blue background (follows the chosen theme / light-dark mode) */
+html body #sidebar:not(#_x){background-color:var(--bg)!important;background-image:none!important;border-right:1px solid var(--border)!important}
+html body #sidebar:not(#_x) .sidebar-footer{background:var(--bg)!important;border-top:1px solid var(--border)!important}
+</style>
 </body>
 </html>
