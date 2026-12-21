@@ -8232,9 +8232,9 @@ function sbnMark(page){
       </div>
       <div class="scroll-row" id="trending-row"></div>
 
-    <!-- GLOBAL TOP CHARTS -->
+    <!-- CROSSOVER & SEASONAL PICKS IN ROTATION -->
     <div class="section-head" style="padding:18px 16px 10px;">
-      <h2 data-i18n="h_global_charts">Global Top Charts</h2>
+      <h2 data-i18n="h_global_charts">Crossover &amp; Seasonal Picks in Rotation</h2>
       <a href="#" onclick="navigate('charts')">See all ›</a>
     </div>
     <div class="chart-country-chips" id="chart-country-chips" style="display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;">
@@ -8716,7 +8716,7 @@ function sbnMark(page){
             <button type="button" class="up-kind" data-kind="new" onclick="_toggleKind('new')"><i class="fas fa-bolt"></i><b>New Release</b><span>Fresh song. Shows in New Releases.</span></button>
             <button type="button" class="up-kind" data-kind="trending" onclick="_toggleKind('trending')"><i class="fas fa-fire"></i><b>Trending</b><span>Hot right now. Shows in Trending Now.</span></button>
             <button type="button" class="up-kind" data-kind="ug" onclick="_toggleKind('ug')"><i class="fas fa-location-dot"></i><b>Trending in Uganda</b><span>Popular at home. Shows in Trending in Uganda.</span></button>
-            <button type="button" class="up-kind" data-kind="global" onclick="_toggleKind('global')"><i class="fas fa-globe"></i><b>Global</b><span>For the world. Shows in Global Top Charts.</span></button>
+            <button type="button" class="up-kind" data-kind="global" onclick="_toggleKind('global')"><i class="fas fa-globe"></i><b>Global</b><span>For the world. Shows in Crossover &amp; Seasonal Picks in Rotation.</span></button>
             <button type="button" class="up-kind" data-kind="exclusive" onclick="_toggleKind('exclusive')"><i class="fas fa-crown"></i><b>Exclusive Hit</b><span>A standout hit. Shows in Exclusive Hits.</span></button>
           </div>
           <div id="uploadTrendingHint" style="font-size:12px;color:var(--muted);margin-top:8px;">Tap where your song should show.</div>
@@ -12911,7 +12911,7 @@ function refreshHome() {
   renderHome();
 }
 
-// ── GLOBAL TOP CHARTS (home) ──
+// ── CROSSOVER & SEASONAL PICKS IN ROTATION (home) ──
 // Per-country charts aren't segmented yet (every track is tagged "Uganda"),
 // so non-Uganda/non-Global chips fall back to YAPS's worldwide trending
 // tracks — real music, never an empty "coming soon" row.
@@ -15471,7 +15471,7 @@ const _langMeta = {
 
 const _i18n = {
   en: {
-    h_trending_songs: 'Trending Songs on YAPSMusic', h_featured_ug: 'Featured Ugandan Artists', h_continue: 'Continue Listening', h_trending_now: 'Trending Now', h_global_charts: 'Global Top Charts', h_made_for_you: 'Made For You', h_featured_artists: 'Featured Artists', h_trending_ug: 'Trending in Uganda', h_popular_pl: 'Popular Playlists', h_search_yaps: 'Search YAPS', h_your_library: 'My Music', h_explore: 'Explore', prem_upgrade: 'Upgrade with Mobile Money', prem_extend: 'Extend Premium', prem_paid: 'I have paid', prem_received: 'Payment received', prem_received_sub: 'We will confirm it shortly and turn Premium on. You will get a notification.', prem_txn_ph: 'Transaction ID',
+    h_trending_songs: 'Trending Songs on YAPSMusic', h_featured_ug: 'Featured Ugandan Artists', h_continue: 'Continue Listening', h_trending_now: 'Trending Now', h_global_charts: 'Crossover & Seasonal Picks in Rotation', h_made_for_you: 'Made For You', h_featured_artists: 'Featured Artists', h_trending_ug: 'Trending in Uganda', h_popular_pl: 'Popular Playlists', h_search_yaps: 'Search YAPS', h_your_library: 'My Music', h_explore: 'Explore', prem_upgrade: 'Upgrade with Mobile Money', prem_extend: 'Extend Premium', prem_paid: 'I have paid', prem_received: 'Payment received', prem_received_sub: 'We will confirm it shortly and turn Premium on. You will get a notification.', prem_txn_ph: 'Transaction ID',
     lbl_account: 'Account', lbl_music: 'Music', lbl_library: 'My Library', lbl_creator: 'Creator Hub',
     lbl_community: 'Community', lbl_settings: 'Settings', lbl_support: 'Support',
     nav_myprofile: 'My Profile', nav_editprofile: 'Edit Profile', nav_subscription: 'Subscription',
@@ -15491,7 +15491,7 @@ const _i18n = {
     search_ph: 'Search artists, tracks, playlists...'
   },
   lg: {
-    h_trending_songs: 'Ennyimba Ezisinga Okwettanirwa ku YAPSMusic', h_featured_ug: 'Bayimbi ba Uganda Abalonde', h_continue: 'Weeyongere Okuwuliriza', h_trending_now: 'Ezisinga Okwettanirwa Kati', h_global_charts: 'Ennyimba Ezisinga mu Nsi Yonna', h_made_for_you: 'Ezikukoleddwa', h_featured_artists: 'Bayimbi Abalonde', h_trending_ug: 'Ezisinga Okwettanirwa mu Uganda', h_popular_pl: 'Lisiti z\u2019Ennyimba Ezettanirwa', h_search_yaps: 'Noonya ku YAPS', h_your_library: 'Omuziki Gwange', h_explore: 'Noonyereza', prem_upgrade: 'Weeyongere n\u2019Ensimbi za Mobile Money', prem_extend: 'Wanvuya Premium', prem_paid: 'Mmaze okusasula', prem_received: 'Okusasula kufuniddwa', prem_received_sub: 'Tujja kukakakasa mangu ne tukuteekako Premium. Ojja kufuna okumanyisibwa.', prem_txn_ph: 'Nnamba ya Transaction',
+    h_trending_songs: 'Ennyimba Ezisinga Okwettanirwa ku YAPSMusic', h_featured_ug: 'Bayimbi ba Uganda Abalonde', h_continue: 'Weeyongere Okuwuliriza', h_trending_now: 'Ezisinga Okwettanirwa Kati', h_global_charts: 'Crossover & Seasonal Picks in Rotation', h_made_for_you: 'Ezikukoleddwa', h_featured_artists: 'Bayimbi Abalonde', h_trending_ug: 'Ezisinga Okwettanirwa mu Uganda', h_popular_pl: 'Lisiti z\u2019Ennyimba Ezettanirwa', h_search_yaps: 'Noonya ku YAPS', h_your_library: 'Omuziki Gwange', h_explore: 'Noonyereza', prem_upgrade: 'Weeyongere n\u2019Ensimbi za Mobile Money', prem_extend: 'Wanvuya Premium', prem_paid: 'Mmaze okusasula', prem_received: 'Okusasula kufuniddwa', prem_received_sub: 'Tujja kukakakasa mangu ne tukuteekako Premium. Ojja kufuna okumanyisibwa.', prem_txn_ph: 'Nnamba ya Transaction',
     lbl_account: 'Akawunti', lbl_music: 'Ennyimba', lbl_library: 'Eby\u2019okusoma Byange', lbl_creator: 'Ekifo ky\u2019Omukoze',
     lbl_community: 'Ekitundu', lbl_settings: 'Entegeka', lbl_support: 'Obuyambi',
     nav_myprofile: 'Profayiro Yange', nav_editprofile: 'Kyusa Profayiro', nav_subscription: 'Okuwandiisa',
@@ -15511,7 +15511,7 @@ const _i18n = {
     search_ph: 'Noonya bayimbi, ennyimba, playlisti...'
   },
   sw: {
-    h_trending_songs: 'Nyimbo Zinazovuma kwenye YAPSMusic', h_featured_ug: 'Wasanii Mashuhuri wa Uganda', h_continue: 'Endelea Kusikiliza', h_trending_now: 'Zinazovuma Sasa', h_global_charts: 'Chati Bora za Dunia', h_made_for_you: 'Zimetayarishwa Kwa Ajili Yako', h_featured_artists: 'Wasanii Mashuhuri', h_trending_ug: 'Zinazovuma Uganda', h_popular_pl: 'Orodha Maarufu za Nyimbo', h_search_yaps: 'Tafuta kwenye YAPS', h_your_library: 'Muziki Wangu', h_explore: 'Gundua', prem_upgrade: 'Pandisha daraja kwa Pesa za Simu', prem_extend: 'Ongeza Muda wa Premium', prem_paid: 'Nimelipa', prem_received: 'Malipo yamepokelewa', prem_received_sub: 'Tutayathibitisha hivi karibuni na kuwasha Premium. Utapata arifa.', prem_txn_ph: 'Nambari ya Muamala',
+    h_trending_songs: 'Nyimbo Zinazovuma kwenye YAPSMusic', h_featured_ug: 'Wasanii Mashuhuri wa Uganda', h_continue: 'Endelea Kusikiliza', h_trending_now: 'Zinazovuma Sasa', h_global_charts: 'Crossover & Seasonal Picks in Rotation', h_made_for_you: 'Zimetayarishwa Kwa Ajili Yako', h_featured_artists: 'Wasanii Mashuhuri', h_trending_ug: 'Zinazovuma Uganda', h_popular_pl: 'Orodha Maarufu za Nyimbo', h_search_yaps: 'Tafuta kwenye YAPS', h_your_library: 'Muziki Wangu', h_explore: 'Gundua', prem_upgrade: 'Pandisha daraja kwa Pesa za Simu', prem_extend: 'Ongeza Muda wa Premium', prem_paid: 'Nimelipa', prem_received: 'Malipo yamepokelewa', prem_received_sub: 'Tutayathibitisha hivi karibuni na kuwasha Premium. Utapata arifa.', prem_txn_ph: 'Nambari ya Muamala',
     lbl_account: 'Akaunti', lbl_music: 'Muziki', lbl_library: 'Maktaba Yangu', lbl_creator: 'Kituo cha Muumbaji',
     lbl_community: 'Jumuiya', lbl_settings: 'Mipangilio', lbl_support: 'Msaada',
     nav_myprofile: 'Wasifu Wangu', nav_editprofile: 'Hariri Wasifu', nav_subscription: 'Usajili',
@@ -16749,7 +16749,7 @@ function renderExploreSection(section) {
 // Owner dashboard: one tile per Home row with the number of uploaded songs currently placed in it.
 function _dashHomeRows() {
   const el = document.getElementById('dashHomeRows'); if (!el) return;
-  const rows = [['New','New Releases','new-releases-home-row','fa-bolt'],['Trending','Trending Now','trending-row','fa-fire'],['UgTrending','Trending in Uganda','uganda-trending-row','fa-location-dot'],['Global','Global Top Charts','global-charts-row','fa-globe'],['Exclusive','Exclusive Hits','exclusive-hits-row','fa-crown']];
+  const rows = [['New','New Releases','new-releases-home-row','fa-bolt'],['Trending','Trending Now','trending-row','fa-fire'],['UgTrending','Trending in Uganda','uganda-trending-row','fa-location-dot'],['Global','Crossover & Seasonal Picks in Rotation','global-charts-row','fa-globe'],['Exclusive','Exclusive Hits','exclusive-hits-row','fa-crown']];
   const ups = tracks.filter(_isUp);
   el.innerHTML = rows.map(([tag, label, rowId, ic]) => {
     const list = ups.filter(t => _hasKind(t, tag)).sort((a, b) => b.savedAt - a.savedAt);
@@ -17344,12 +17344,12 @@ function clearUploadFile() {
 // ── UPLOAD WIZARD (Step 1: Upload · Step 2: Details · Step 3: Artwork & Rights) ──
 let _uploadTrending = false;
 // Song kinds the uploader picked. Each kind maps to ONE Home section so different songs fill different rows.
-//   new -> New Releases · trending -> Trending Now · ug -> Trending in Uganda · global -> Global Top Charts · exclusive -> Exclusive Hits
+//   new -> New Releases · trending -> Trending Now · ug -> Trending in Uganda · global -> Crossover & Seasonal Picks in Rotation · exclusive -> Exclusive Hits
 // "new" goes live with the normal approval. The others are promotions: the owner's pick is applied straight away,
 // anyone else sends a request (tag ending in "Request") that the owner confirms in the review queue.
 const _KIND_TAG = { new: 'New', trending: 'Trending', ug: 'UgTrending', global: 'Global', exclusive: 'Exclusive' };
 const _KIND_LABEL = { new: 'New Release', trending: 'Trending', ug: 'Trending in Uganda', global: 'Global', exclusive: 'Exclusive Hit' };
-const _KIND_ROW = { new: 'New Releases', trending: 'Trending Now', ug: 'Trending in Uganda', global: 'Global Top Charts', exclusive: 'Exclusive Hits' };
+const _KIND_ROW = { new: 'New Releases', trending: 'Trending Now', ug: 'Trending in Uganda', global: 'Crossover & Seasonal Picks in Rotation', exclusive: 'Exclusive Hits' };
 let _uploadKinds = new Set();   // nothing is pre-selected: a song only shows in the rows the uploader taps
 function _renderKinds() {
   document.querySelectorAll('#uploadKinds .up-kind').forEach(b => b.classList.toggle('selected', _uploadKinds.has(b.dataset.kind)));
