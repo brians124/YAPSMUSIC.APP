@@ -8856,7 +8856,7 @@ a.djx-row{color:inherit;text-decoration:none}
           <button type="button" class="yai-icon-btn" onclick="clearDJChat()" title="Start a new chat" aria-label="Start a new chat"><i class="fas fa-rotate-left"></i></button>
         </header>
         <div class="chat-off" role="status"><i class="fas fa-wifi" aria-hidden="true"></i><span>You're offline. Some features may be limited.</span><button type="button" onclick="window.openOfflineOptions&amp;&amp;openOfflineOptions()">Options</button></div>
-        <div class="yai-chips" role="group" aria-label="Quick prompts"><button type="button" class="dj-prompt-chip new" data-q="What can you do?" onclick="sendDJPrompt(this.dataset.q)">What can you do?</button><button type="button" class="dj-prompt-chip" data-q="Songs like Yoyo" onclick="sendDJPrompt(this.dataset.q)">Songs like Yoyo</button><button type="button" class="dj-prompt-chip" data-q="Where are my downloads?" onclick="sendDJPrompt(this.dataset.q)">Where are my downloads?</button><button type="button" class="dj-prompt-chip" data-q="How do I make a song?" onclick="sendDJPrompt(this.dataset.q)">How do I make a song?</button><button type="button" class="dj-prompt-chip" data-q="Open settings" onclick="sendDJPrompt(this.dataset.q)">Open settings</button><button type="button" class="dj-prompt-chip" data-q="Chill Sunday vibes" onclick="sendDJPrompt(this.dataset.q)">Chill Sunday vibes</button><button type="button" class="dj-prompt-chip" data-q="Hype me up" onclick="sendDJPrompt(this.dataset.q)">Hype me up</button><button type="button" class="dj-prompt-chip" data-q="Kampala nights" onclick="sendDJPrompt(this.dataset.q)">Kampala nights</button><button type="button" class="dj-prompt-chip" data-q="What's new" onclick="sendDJPrompt(this.dataset.q)">What's new</button></div>
+        
         <div class="dj-chat-area" id="djChatArea" role="log" aria-live="polite">
           <div class="dj-message"><div class="dj-msg-avatar"></div><div class="dj-msg-bubble">Sssup! I'm YAPS AI, built right into the app. Ask me for music by mood, artist or length, or ask how to do anything in YAPSMusic and I'll show you.</div></div>
           <div class="yai-caps" id="yaiCaps"></div>
@@ -39282,7 +39282,7 @@ function start(){
   timer=setTimeout(done,answer.length*110+4000);
  }
  var addMsg=window.addDJMessage,addRes=window.addDJResponse,clear=window.clearDJChat;
- window.addDJMessage=function(m,isUser){var r=addMsg.apply(this,arguments);if(isUser&&_djCtx!=='hero'&&_djIsThinking!==undefined){stop();question=plain(m);q.textContent='You asked: '+question;a.textContent='Let me think…';answer='';asked=Date.now();pose('think')}return r};
+ window.addDJMessage=function(m,isUser){var r=addMsg.apply(this,arguments);if(isUser&&_djCtx!=='hero'&&_djIsThinking!==undefined){stop();question=plain(m);q.textContent='You asked: '+question;a.textContent='Let me think…';answer='';asked=Date.now();pose('talk');wait=setTimeout(function(){pose('listen')},12000)}return r};
  window.addDJResponse=function(m){var r=addRes.apply(this,arguments);if(_djCtx!=='hero'&&question){clearTimeout(wait);wait=setTimeout(function(){answer=plain(m);a.textContent=answer;a.scrollTop=0;speak()},Math.max(0,asked+1600-Date.now()))}return r};
  window.clearDJChat=function(){var r=clear.apply(this,arguments);stop();question=answer='';q.textContent='';a.textContent='Hi! Ask me anything and I will tell you about it.';return r};
  box.querySelector('.gf').onclick=speak;
@@ -39298,5 +39298,24 @@ if(document.readyState==='complete')start();else addEventListener('load',start);
 /* The orb and "Try YAPS AI" open the YAPS AI page, so the top bar and sidebar stay on screen (instead of a pop-up over them) */
 window.heroChatOpen=function(){navigate('ai-dj')};
 </script>
+<style id="yai-chatgpt-css">
+/* YAPS AI: gift on top, then a clean ChatGPT-style chat */
+#page-ai-dj #yaiCaps,#page-ai-dj #yaiGift .say{display:none!important}
+#page-ai-dj #yaiGift{justify-content:center;position:relative}
+#page-ai-dj #yaiGift .snd{position:absolute;right:12px;top:8px}
+/* before the first message: only the gift and the typing box */
+#page-ai-dj #djChatArea .dj-message:not(.user):not(.dj-message.user ~ .dj-message){display:none!important}
+html body #page-ai-dj#page-ai-dj .dj-chat-area{padding:12px 16px;gap:18px}
+html body #page-ai-dj#page-ai-dj .dj-message{max-width:760px;width:100%;margin:0 auto;display:flex;justify-content:flex-start}
+html body #page-ai-dj#page-ai-dj .dj-message.user{justify-content:flex-end}
+html body #page-ai-dj#page-ai-dj .dj-msg-avatar{display:none}
+html body #page-ai-dj#page-ai-dj .dj-msg-bubble{background:none;border:0;box-shadow:none;padding:0;max-width:100%;font-size:15px;line-height:1.6;color:var(--text)}
+html body #page-ai-dj#page-ai-dj .dj-message.user .dj-msg-bubble{background:var(--card2);padding:10px 16px;border-radius:20px;max-width:80%}
+/* one rounded typing box with mic and send inside */
+html body #page-ai-dj#page-ai-dj .yai-composer{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);max-width:760px;margin:0 auto 12px;padding:6px 6px 6px 8px;background:var(--card2);border:1px solid var(--border);border-radius:30px}
+html body #page-ai-dj#page-ai-dj .yai-composer input{flex:1;min-width:0;background:none;border:0;outline:0}
+html body #page-ai-dj#page-ai-dj .yai-composer:focus-within{border-color:var(--accent)}
+html body #page-ai-dj#page-ai-dj .yai-composer button{flex:none;width:42px;height:42px;border-radius:50%}
+</style>
 </body>
 </html>
