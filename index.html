@@ -7337,6 +7337,23 @@ html.yl-reveal #main{animation:ylIn .55s .16s ease backwards}
 html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s ease backwards}
 @keyframes ylIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html.yl-reveal #topbar,html.yl-reveal #sidebar,html.yl-reveal #main,html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:none!important}}
+/* ══ Christmas greeting (large screens, 1 Dec to 6 Jan) ══ */
+#yapsLoader .yl-mary,#yapsLoader .yl-xmas{display:none}
+@media (min-width:900px){
+  #yapsLoader.yl-season .yl-mary{display:block;position:absolute;z-index:3;bottom:clamp(22px,7vh,60px);height:min(68vh,36vw);aspect-ratio:516/780;pointer-events:none;
+    background:url(images/mary.webp) center bottom/contain no-repeat;filter:drop-shadow(0 0 22px rgba(255,205,90,.38));animation:ylCineIn .9s .2s ease both}
+  #yapsLoader .yl-mary.l{left:2vw;transform:scaleX(-1)}
+  #yapsLoader .yl-mary.r{right:2vw}
+  #yapsLoader.yl-season .yl-xmas{display:block;position:relative;z-index:4;margin-top:clamp(12px,2.4vh,22px);font:italic 700 clamp(30px,3.2vw,54px)/1.2 Georgia,'Times New Roman',serif;
+    color:#ffd874;text-shadow:0 2px 0 #7a4b00,0 0 22px rgba(255,190,60,.55);white-space:nowrap;animation:ylTag .8s .3s ease both}
+}
+html[data-mode="light"] #yapsLoader .yl-xmas{color:#9a6500;text-shadow:0 1px 0 #fff}
+@media (prefers-reduced-motion:reduce){#yapsLoader .yl-mary,#yapsLoader .yl-xmas{animation:none!important}}
+/* Christmas background (all screens, in season) */
+#yapsLoader.yl-season{background:radial-gradient(ellipse 34% 46% at 50% 48%,rgba(0,4,40,.72),rgba(0,4,40,0) 100%),#0a1f9e url(images/christmas-bg.webp) 25% bottom/cover no-repeat}
+#yapsLoader.yl-season .yl-beams,#yapsLoader.yl-season .yl-floor,#yapsLoader.yl-season .yl-vig{display:none}
+#yapsLoader.yl-season .yl-tag{color:#fff;text-shadow:0 1px 6px rgba(0,0,40,.8)}
+html[data-mode="light"] #yapsLoader.yl-season .yl-xmas{color:#ffd874;text-shadow:0 2px 0 #7a4b00}
 </style>
 
 <div class="yl-cine" aria-hidden="true"><div class="yl-beams"></div><div class="yl-floor"><div class="yl-grid"></div></div><div class="yl-flow"><div class="yl-card" style="--x:-36vw;--y:-20vh;--ry:28deg;--d:0"><img src="images/Fik_Fameica.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Fik Fameica</span></div><div class="yl-card" style="--x:30vw;--y:12vh;--ry:-28deg;--d:1"><img src="images/Vinka.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Vinka</span></div><div class="yl-card" style="--x:-26vw;--y:18vh;--ry:28deg;--d:2"><img src="images/Spice_Diana.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Spice Diana</span></div><div class="yl-card" style="--x:38vw;--y:-22vh;--ry:-28deg;--d:3"><img src="images/Rema_Namakula.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Rema</span></div><div class="yl-card" style="--x:-40vw;--y:4vh;--ry:28deg;--d:4"><img src="images/Joshua_Baraka.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Joshua Baraka</span></div><div class="yl-card" style="--x:26vw;--y:-12vh;--ry:-28deg;--d:5"><img src="images/Sheebah.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Sheebah</span></div><div class="yl-card" style="--x:-31vw;--y:-4vh;--ry:28deg;--d:6"><img src="images/Azawi.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Azawi</span></div><div class="yl-card" style="--x:34vw;--y:22vh;--ry:-28deg;--d:7"><img src="images/pallaso.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Pallaso</span></div><div class="yl-card" style="--x:-24vw;--y:-26vh;--ry:28deg;--d:8"><img src="images/bobi_wine.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Bobi Wine</span></div><div class="yl-card" style="--x:41vw;--y:14vh;--ry:-28deg;--d:9"><img src="images/Kapeke.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Kapeke</span></div><div class="yl-card" style="--x:-28vw;--y:-14vh;--ry:28deg;--d:10"><img src="images/Vyroota.png" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Vyroota</span></div><div class="yl-card" style="--x:35vw;--y:6vh;--ry:-28deg;--d:11"><img src="images/Pawaboy.jpg" alt="" decoding="async" fetchpriority="low" onload="this.classList.add('on')" onerror="this.parentNode.remove()"><span>Pawaboy</span></div></div><div class="yl-vig"></div><div class="yl-eq"><u style="--k:0"></u><u style="--k:1"></u><u style="--k:2"></u><u style="--k:3"></u><u style="--k:4"></u><u style="--k:5"></u><u style="--k:6"></u><u style="--k:7"></u><u style="--k:8"></u><u style="--k:9"></u><u style="--k:10"></u><u style="--k:11"></u><u style="--k:12"></u><u style="--k:13"></u><u style="--k:14"></u><u style="--k:15"></u><u style="--k:16"></u><u style="--k:17"></u><u style="--k:18"></u><u style="--k:19"></u><u style="--k:20"></u><u style="--k:21"></u><u style="--k:22"></u><u style="--k:23"></u><u style="--k:24"></u><u style="--k:25"></u></div><div class="yl-bar t"></div><div class="yl-bar b"></div></div>
@@ -7400,6 +7417,9 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 <div class="yl-name" aria-hidden="true"><span class="yl-y"><i style="--i:0">Y</i><i style="--i:1">A</i><i style="--i:2">P</i><i style="--i:3">S</i></span><span class="yl-m"><i style="--i:4;--j:0">M</i><i style="--i:5;--j:1">U</i><i style="--i:6;--j:2">S</i><i style="--i:7;--j:3">I</i><i style="--i:8;--j:4">C</i></span></div>
 <div class="yl-tag" aria-hidden="true">Your audio playlist station</div>
 <div class="yl-spin" aria-hidden="true"><b></b></div>
+<div class="yl-xmas">Merry Christmas</div>
+<div class="yl-mary l" aria-hidden="true"></div><div class="yl-mary r" aria-hidden="true"></div>
+<script>(function(){var n=new Date(),m=n.getMonth();if(m===11||(m===0&&n.getDate()<=6))document.getElementById('yapsLoader').classList.add('yl-season');})();</script>
 <noscript><style>#yapsLoader{display:none!important}</style></noscript>
 
 <script>
@@ -7887,10 +7907,10 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
       <!-- MAIN NAV: 5 main features (extras live in Settings → More features) -->
       <div class="sidebar-section sbn">
         <div class="sbn-group sbn-solo" data-g="home" data-pages="home"><div class="sbn-head" onclick="navigate('home')"><i class="fas fa-home sbn-ico"></i><span>Home</span></div></div>
-        <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')"><span class="sbn-cv" style="--g1:#ff5722;--g2:#ff9800"><i class="fas fa-fire" aria-hidden="true"></i></span><span class="sbn-tx"><b>Trending Songs</b><small>What everyone is playing</small></span></div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()"><span class="sbn-cv" style="--g1:#00c6ff;--g2:#0072ff"><i class="fas fa-compact-disc" aria-hidden="true"></i></span><span class="sbn-tx"><b>New Releases</b><small>Fresh drops this week</small></span></div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')"><span class="sbn-cv" style="--g1:#8e2de2;--g2:#4a00e0"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="sbn-tx"><b>Top Charts</b><small>Most played right now</small></span></div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f7971e;--g2:#e0a800"><i class="fas fa-microphone" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists</b><small>Browse and follow artists</small></span></div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')"><span class="sbn-cv" style="--g1:#ee0979;--g2:#ff6a00"><i class="fas fa-video" aria-hidden="true"></i></span><span class="sbn-tx"><b>Videos</b><small>Music videos and clips</small></span></div><div class="sbn-sub" data-pages="search" onclick="navigate('search')"><span class="sbn-cv" style="--g1:#11998e;--g2:#38ef7d"><i class="fas fa-search" aria-hidden="true"></i></span><span class="sbn-tx"><b>Search</b><small>Find songs, artists, albums</small></span></div></div></div>
-        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-cv="ai" data-pages="" onclick="location.href='yaps-ai.html'"><span class="sbn-cv" style="--g1:#0b3d91;--g2:#00b4ff"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sbn-tx"><b>YAPS AI</b><small>Chat, create and get ideas</small></span></div><div class="sbn-sub" data-pages="" onclick="openStudio()"><span class="sbn-cv" style="--g1:#1e3c72;--g2:#2a5298"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>DJ Studio</b><small>Mix tracks like a DJ</small></span></div><div class="sbn-sub" data-pages="" onclick="openSongCreator()"><span class="sbn-cv" style="--g1:#6a11cb;--g2:#2575fc"><i class="fas fa-music" aria-hidden="true"></i></span><span class="sbn-tx"><b>Song Creator</b><small>Write and build your song</small></span></div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')"><span class="sbn-cv" style="--g1:#00b09b;--g2:#96c93d"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>Upload Music</b><small>Publish your tracks</small></span></div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')"><span class="sbn-cv" style="--g1:#f2994a;--g2:#f2c94c"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="sbn-tx"><b>Earnings</b><small>Plays, tips and payouts</small></span></div></div></div>
-        <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')"><span class="sbn-cv" style="--g1:#2193b0;--g2:#6dd5ed"><i class="fas fa-users" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Hub</b><small>The social centre of YAPS</small></span></div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})"><span class="sbn-cv" style="--g1:#4776e6;--g2:#8e54e9"><i class="fas fa-stream" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Feed</b><small>Posts from fans and artists</small></span></div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="sbn-cv" style="--g1:#ff512f;--g2:#dd2476"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listeners Hub</b><small>Chat with other listeners</small></span></div><div class="sbn-sub" data-pages="" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f12711;--g2:#f5af19"><i class="fas fa-star" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists &amp; DJs</b><small>Meet creators and DJs</small></span></div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')"><span class="sbn-cv" style="--g1:#355c7d;--g2:#6c5b7b"><i class="fas fa-user-friends" aria-hidden="true"></i></span><span class="sbn-tx"><b>Groups</b><small>Join and manage groups</small></span></div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')"><span class="sbn-cv" style="--g1:#0083b0;--g2:#00b4db"><i class="fas fa-comment-dots" aria-hidden="true"></i></span><span class="sbn-tx"><b>Messages</b><small>Private chats</small></span></div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')"><span class="sbn-cv" style="--g1:#e44d26;--g2:#f09819"><i class="fas fa-bell" aria-hidden="true"></i></span><span class="sbn-tx"><b>Notifications</b><small>Likes, follows and updates</small></span></div></div></div>
-        <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')"><span class="sbn-cv" style="--g1:#314755;--g2:#26a0da"><i class="fas fa-user-circle" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Profile</b><small>Your page and stats</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')"><span class="sbn-cv" style="--g1:#e53935;--g2:#ff6f91"><i class="fas fa-heart" aria-hidden="true"></i></span><span class="sbn-tx"><b>Liked Songs</b><small>Songs you hearted</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')"><span class="sbn-cv" style="--g1:#7f00ff;--g2:#e100ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Playlists</b><small>Your saved playlists</small></span></div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()"><span class="sbn-cv" style="--g1:#009245;--g2:#7bd36a"><i class="fas fa-download" aria-hidden="true"></i></span><span class="sbn-tx"><b>Downloads</b><small>Listen offline</small></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')"><span class="sbn-cv" style="--g1:#536976;--g2:#7a8fa0"><i class="fas fa-history" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listening History</b><small>What you played lately</small></span></div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();"><span class="sbn-cv" style="--g1:#3a7bd5;--g2:#00d2ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>Play Queue</b><small>Up next</small></span></div><div class="sbn-sub" data-pages="device" onclick="navigate('device')"><span class="sbn-cv" style="--g1:#485563;--g2:#29323c"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>On This Device</b><small>Music stored on your phone</small></span></div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#614385;--g2:#516395"><i class="fas fa-user-edit" aria-hidden="true"></i></span><span class="sbn-tx"><b>Edit Profile</b><small>Name, photo and bio</small></span></div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#b8860b;--g2:#ffd700"><i class="fas fa-crown" aria-hidden="true"></i></span><span class="sbn-tx"><b>Subscription</b><small>Premium plans</small></span></div></div></div>
+        <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')"><span class="sbn-cv" style="--g1:#ff5722;--g2:#ff9800"><i class="fas fa-fire" aria-hidden="true"></i></span><span class="sbn-tx"><b>Trending Songs</b></span></div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()"><span class="sbn-cv" style="--g1:#00c6ff;--g2:#0072ff"><i class="fas fa-compact-disc" aria-hidden="true"></i></span><span class="sbn-tx"><b>New Releases</b></span></div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')"><span class="sbn-cv" style="--g1:#8e2de2;--g2:#4a00e0"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="sbn-tx"><b>Top Charts</b></span></div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f7971e;--g2:#e0a800"><i class="fas fa-microphone" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists</b></span></div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')"><span class="sbn-cv" style="--g1:#ee0979;--g2:#ff6a00"><i class="fas fa-video" aria-hidden="true"></i></span><span class="sbn-tx"><b>Videos</b></span></div><div class="sbn-sub" data-pages="search" onclick="navigate('search')"><span class="sbn-cv" style="--g1:#11998e;--g2:#38ef7d"><i class="fas fa-search" aria-hidden="true"></i></span><span class="sbn-tx"><b>Search</b></span></div></div></div>
+        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-cv="ai" data-pages="" onclick="location.href='yaps-ai.html'"><span class="sbn-cv" style="--g1:#0b3d91;--g2:#00b4ff"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sbn-tx"><b>YAPS AI</b></span></div><div class="sbn-sub" data-pages="" onclick="openStudio()"><span class="sbn-cv" style="--g1:#1e3c72;--g2:#2a5298"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>DJ Studio</b></span></div><div class="sbn-sub" data-pages="" onclick="openSongCreator()"><span class="sbn-cv" style="--g1:#6a11cb;--g2:#2575fc"><i class="fas fa-music" aria-hidden="true"></i></span><span class="sbn-tx"><b>Song Creator</b></span></div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')"><span class="sbn-cv" style="--g1:#00b09b;--g2:#96c93d"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>Upload Music</b></span></div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')"><span class="sbn-cv" style="--g1:#f2994a;--g2:#f2c94c"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="sbn-tx"><b>Earnings</b></span></div></div></div>
+        <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')"><span class="sbn-cv" style="--g1:#2193b0;--g2:#6dd5ed"><i class="fas fa-users" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Hub</b></span></div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})"><span class="sbn-cv" style="--g1:#4776e6;--g2:#8e54e9"><i class="fas fa-stream" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Feed</b></span></div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="sbn-cv" style="--g1:#ff512f;--g2:#dd2476"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listeners Hub</b></span></div><div class="sbn-sub" data-pages="" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f12711;--g2:#f5af19"><i class="fas fa-star" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists &amp; DJs</b></span></div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')"><span class="sbn-cv" style="--g1:#355c7d;--g2:#6c5b7b"><i class="fas fa-user-friends" aria-hidden="true"></i></span><span class="sbn-tx"><b>Groups</b></span></div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')"><span class="sbn-cv" style="--g1:#0083b0;--g2:#00b4db"><i class="fas fa-comment-dots" aria-hidden="true"></i></span><span class="sbn-tx"><b>Messages</b></span></div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')"><span class="sbn-cv" style="--g1:#e44d26;--g2:#f09819"><i class="fas fa-bell" aria-hidden="true"></i></span><span class="sbn-tx"><b>Notifications</b></span></div></div></div>
+        <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')"><span class="sbn-cv" style="--g1:#314755;--g2:#26a0da"><i class="fas fa-user-circle" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Profile</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')"><span class="sbn-cv" style="--g1:#e53935;--g2:#ff6f91"><i class="fas fa-heart" aria-hidden="true"></i></span><span class="sbn-tx"><b>Liked Songs</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')"><span class="sbn-cv" style="--g1:#7f00ff;--g2:#e100ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Playlists</b></span></div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()"><span class="sbn-cv" style="--g1:#009245;--g2:#7bd36a"><i class="fas fa-download" aria-hidden="true"></i></span><span class="sbn-tx"><b>Downloads</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')"><span class="sbn-cv" style="--g1:#536976;--g2:#7a8fa0"><i class="fas fa-history" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listening History</b></span></div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();"><span class="sbn-cv" style="--g1:#3a7bd5;--g2:#00d2ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>Play Queue</b></span></div><div class="sbn-sub" data-pages="device" onclick="navigate('device')"><span class="sbn-cv" style="--g1:#485563;--g2:#29323c"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>On This Device</b></span></div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#614385;--g2:#516395"><i class="fas fa-user-edit" aria-hidden="true"></i></span><span class="sbn-tx"><b>Edit Profile</b></span></div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#b8860b;--g2:#ffd700"><i class="fas fa-crown" aria-hidden="true"></i></span><span class="sbn-tx"><b>Subscription</b></span></div></div></div>
       </div>
 
       <!-- state holders: shown/hidden by scripts for the owner account; the Profile page mirrors them -->
@@ -11574,73 +11594,7 @@ window.addEventListener('DOMContentLoaded', () => {
 // The Anthropic key now lives on the server (ANTHROPIC_API_KEY in the API's .env). Never put it in this file.
 
 // ── DATA ──
-const tracks = [
-  // Ranked by current Uganda charts (Audiomack Weekly 100 Oct 7 2026, YouTube Uganda music trending Oct 9, Apple Music Uganda Aug 2026, radio airplay).
-  // #1-#30 are chart-ranked; everything after that is not on any chart found and keeps its previous order.
-  { id:28, title:"Wewe", artist:"King Saha", img:"images/king saha.jpg", genre:"Luganda Pop", plays:"1.0M", likes:"19K", duration:"3:54", audioSrc:"audio/King_Saha_-_Wewe.mp3", tags:["Uganda","Luganda"], region:"Central", youtubeId:"R5P_-lEws6Q" },
-  { id:202, title:"Buntu Butono", artist:"King Saha & Dokta Brain", img:"images/king saha.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:12", audioSrc:"audio/King_Saha_Dokta_Brain_-_Buntu_Butono.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), startAt: 7, youtubeId:"7CboKWkT5U0" },
-  { id:197, title:"Finally", artist:"Spice Diana", img:"images/Spice_Diana.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:51", audioSrc:"audio/Spice Diana - Finally.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"kmEt-GrhOmw" },
-  { id:203, title:"Wansigalamu", artist:"Crysto Panda ft. Lutty Neika & Pawaboy AB", img:"images/Anaconda_Lutty_Neika_Bravion_Emcee.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:24", audioSrc:"audio/Crysto_Panda_Lutty_Neika_Pawaboy_AB_-_Wansigalamu.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"5UlxPomGGlg" },
-  { id:3, title:"Kunsi", artist:"Vyroota", img:"images/Vyroota.png", genre:"Luganda Pop", plays:"1.7M", likes:"31K", duration:"3:28", audioSrc:"audio/Vyroota - Kunsi.mp3", tags:["Uganda","Trending","Luganda"], region:"Central", youtubeId:"j8yrA_VqIx4" },
-  { id:4, title:"Toma", artist:"Vyroota", img:"images/Vyroota.png", genre:"Luganda Pop", plays:"1.4M", likes:"26K", duration:"3:24", audioSrc:"audio/Vyroota - Toma.mp3", tags:["Uganda","Trending","Luganda"], region:"Central", youtubeId:"dGEqQK3Z4LE" },
-  { id:199, title:"Sikiwa", artist:"Fik Fameica", img:"images/Fik_Fameica.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:13", audioSrc:"audio/Fik Fameica - Sikiwa.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"zmL2NtUx4TM" },
-  { id:201, title:"Yoyo", artist:"Joshua Baraka", img:"images/Joshua_Baraka.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:25", audioSrc:"audio/Joshua Baraka - Yoyo.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"GIH4nhli-AU" },
-  { id:162, title:"Chap Chap", artist:"Lutty Neika", img:"images/Anaconda_Lutty_Neika_Bravion_Emcee.png", genre:"Afropop", plays:"0", likes:"0", duration:"2:57", audioSrc:"audio/Lutty Neika - Chap Chap.mp3", tags:["Uganda","Trending","New","Afropop"], region:"Central", savedAt: Date.now(), youtubeId:"7kiNpn0dv5k" },
-  { id:200, title:"Sissa", artist:"Dax Vibez", img:"images/yaps-music-cover.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:37", audioSrc:"audio/Dax Vibez - Sissa.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"dLAeg2T36ww" },
-  { id:37, title:"Anaconda", artist:"Lutty Neika & Bravion Emcee", img:"images/Anaconda_Lutty_Neika_Bravion_Emcee.png", genre:"Afrobeats", plays:"810K", likes:"15K", duration:"3:26", audioSrc:"audio/Anaconda.mp3", tags:["Uganda","Trending","Collab"], region:"Central", youtubeId:"MCxuPwjDDcs" },
-  { id:13, title:"This Time", artist:"Joshua Baraka", img:"images/Joshua_Baraka.png", genre:"R&B", plays:"1.1M", likes:"20K", duration:"3:47", audioSrc:"audio/Joshua Baraka - This Time.mp3", tags:["Uganda","Trending","TikTok"], region:"Central", youtubeId:"Gh8iiBYbkOw" },
-  { id:12, title:"Wrong Places", artist:"Joshua Baraka & JAE5", img:"images/Joshua Baraka.png", genre:"Afrobeats", plays:"1.3M", likes:"24K", duration:"3:37", audioSrc:"audio/Joshua Baraka - Wrong Places.mp3", tags:["Uganda","Trending","Afrobeats"], region:"Central", youtubeId:"UEw79RUpK6w" },
-  { id:164, title:"Bikyaganye", artist:"Dokta Brain", img:"images/Dokta_Brain.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:29", audioSrc:"audio/Dokta Brain - Bikyaganye.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"vFN9-sjbODM" },
-  { id:198, title:"Yeffe", artist:"Jose Chameleone ft. Jeff Kiwa", img:"images/Jose Chameleon.jpg", genre:"Luganda Pop", plays:"0", likes:"0", duration:"2:57", audioSrc:"audio/Jose Chameleone Ft Jeff Kiwa - Yeffe.mp3", tags:["Uganda","Trending","New","Luganda","Collab"], region:"Central", savedAt: Date.now(), youtubeId:"kTz9eOpSxA4" },
-  { id:159, title:"Nassanga (Remix)", artist:"Kalifah AgaNaga ft. Eddy Kenzo, Winnie Nwagi, Lil Pazo & Weasel", img:"images/nassanga_remix.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:44", audioSrc:"audio/Kalifah AgaNaga ft. Eddy Kenzo, Winnie Nwagi, Lil Pazo & Weasel - Nassanga (Remix).mp3", tags:["Uganda","Trending","New","Collab","Remix"], region:"Central", savedAt: Date.now(), youtubeId:"Oo4FWZItRG4" },
-  { id:157, title:"Temutuloga", artist:"Sqoop Larma", img:"images/Sqoop_Larma_Temutuloga.webp", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:00", audioSrc:"audio/Sqoop Larma - Temutuloga.mp3", tags:["Uganda","Trending","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"n4MrmTP8r6I" },
-  { id:161, title:"Stress Killer", artist:"Sheebah Karungi", img:"images/Sheebah.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:50", audioSrc:"audio/Sheebah Karungi - Stress Killer.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"CxjS1kHXYaM" },
-  { id:11, title:"See You Tonight", artist:"Omega 256 ft. Cindy Sanyu", img:"images/see you tonight.jpg", genre:"R&B", plays:"870K", likes:"16K", duration:"3:44", audioSrc:"audio/See You Tonight - Omega 256 & Cindy Sanyu (erycom)_1755435655.mp3", tags:["Uganda","Trending","RnB"], region:"Central", youtubeId:"Op-oQS0up7M" },
-  { id:166, title:"Middle", artist:"Vinka", img:"images/Vinka.png", genre:"Afropop", plays:"210K", likes:"11K", duration:"2:47", audioSrc:"audio/Middle - Vinka.mp3", tags:["Uganda","Popular","Afropop"], region:"Central", savedAt: Date.now(), youtubeId:"KBmzuYfeUBs" },
-  { id:205, title:"AK", artist:"Kapeke", img:"images/yaps-music-cover.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:20", audioSrc:"audio/Kapeke_-_AK.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"Nh_shd3tSgc" },
-  { id:156, title:"Daddy", artist:"Da Agent", img:"images/Da_Agent.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"3:30", audioSrc:"audio/Da_Agent_Daddy.mp3", tags:["Uganda","Trending","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"EnqwpH-o8Vk" },
-  { id:170, title:"Calm Down", artist:"Vyroota", img:"images/Vyroota.png", genre:"Luganda Pop", plays:"0", likes:"0", duration:"2:40", audioSrc:"audio/Vyroota - Calm Down.mp3", tags:["Uganda","New","Luganda"], region:"Central", savedAt: Date.now(), youtubeId:"UvtavP_kAEE" },
-  { id:5, title:"Champion Gal", artist:"Fik Fameica", img:"images/Fik_Fameica.png", genre:"Afrobeats", plays:"1.6M", likes:"30K", duration:"3:29", audioSrc:"audio/Fik Fameica - Champion Gal.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", youtubeId:"OvlZ8F3jw40" },
-  { id:25, title:"Nzalina", artist:"Feffe Bussi ft. Winnie Nwagi, Spice Diana, Kapeke & Dax Vibez", img:"images/Nzalina.jpg", genre:"Afrobeats", plays:"1.2M", likes:"23K", duration:"4:01", audioSrc:"audio/Feffe Bussi Ft Winnie Nwagi, Spice Diana, Dax Vibez, Kapeke - Nzalina.mp3", tags:["Uganda","Collab","TikTok"], region:"Central", youtubeId:"waQJd7hDRv8" },
-  { id:207, title:"My Man", artist:"Winnie Wa Mummy", img:"images/taste-hero.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:52", audioSrc:"audio/Winnie_Wa_Mummy_My_Man.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"XmzXgqN3Cyo" },
-  { id:167, title:"Onzise", artist:"Dax Vibez & Rema Namakula", img:"images/Rema_Namakula.png", genre:"Afropop", plays:"185K", likes:"9.4K", duration:"2:52", audioSrc:"audio/Dax Vibez & Rema Namakula - Onzise.mp3", tags:["Uganda","Popular","Afropop","Collab"], region:"Central", savedAt: Date.now(), youtubeId:"wcNjCH6r6M4" },
-  { id:26, title:"Tema Ensingo Kaba", artist:"Kapeke", img:"images/Kapeke.png", genre:"Luganda Pop", plays:"670K", likes:"12K", duration:"3:29", audioSrc:"audio/Kapeke - Kaba.mp3", tags:["Uganda","Luganda"], region:"Central", youtubeId:"QeQM5nKMIQw" },
-  { id:6, title:"Angella", artist:"John Blaq", img:"images/John blaq.png", genre:"Afropop", plays:"1.8M", likes:"33K", duration:"3:41", audioSrc:"audio/John Blaq - Angella.mp3", tags:["Uganda","Trending","New","Afropop"], region:"Central", youtubeId:"swx07W7bbXM" },
-  { id:7, title:"Mine", artist:"Vinka", img:"images/Vinka.png", genre:"Afropop", plays:"1.2M", likes:"22K", duration:"3:33", audioSrc:"audio/Mine - Vinka (erycom)_1775090955.mp3", tags:["Uganda","Trending","Afropop"], region:"Central", youtubeId:"q7nDibNmIRA" },
-  { id:206, title:"Malidadi", artist:"Mimi Kampala ft. Pallaso", img:"images/yaps-music-cover.jpg", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:39", audioSrc:"audio/Mimi_Kampala__Pallaso_-_Malidadi.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"N8FrVBQG1EU" },
-  { id:204, title:"Mukomboti", artist:"Ava Peace", img:"images/Ava peace.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:52", audioSrc:"audio/Ava_Peace_-_Mukomboti.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"v-LBkRJadQE" },
-  { id:169, title:"Dangerous", artist:"Ceaserous", img:"images/Ceaserous - Dangerous.jpg", genre:"Afrobeats", plays:"1.5M", likes:"28K", duration:"3:27", audioSrc:"audio/Ceaserous - Dangerous.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"D-6fppei-Sg" },
-  { id:168, title:"Ndi Omu", artist:"Ava Peace", img:"images/Ava peace.png", genre:"Afrobeats", plays:"120K", likes:"6.2K", duration:"2:55", audioSrc:"audio/Ava Peace - Ndi Omu.mp3", tags:["Uganda","Popular","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"X4dgo2yx49s" },
-  { id:165, title:"Miracles (Extended)", artist:"James Ploh ft. A Pass & Kiboo", img:"images/Apass.png", genre:"Dancehall", plays:"0", likes:"0", duration:"2:56", audioSrc:"audio/James_Ploh_Official_-_Miracles_Extended_-_A_Pass___Kiboo.mp3", tags:["Uganda","Trending","New","Dancehall","Collab"], region:"Central", savedAt: Date.now(), youtubeId:"dAvMAr1dr_I" },
-  { id:163, title:"Moni Ami", artist:"Gloria Bugie", img:"images/Gloria_Bugie.png", genre:"Afropop", plays:"0", likes:"0", duration:"3:58", audioSrc:"audio/Gloria Bugie - Moni Ami.mp3", tags:["Uganda","Trending","New","Afropop"], region:"Central", savedAt: Date.now(), youtubeId:"aj0auhHZS3g" },
-  { id:160, title:"Nebirungi Byogere", artist:"Sqoop Larma", img:"images/Sqoop_Larma_Temutuloga.webp", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:41", audioSrc:"audio/Sqoop Larma - Nebirungi Byogere.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"INlruGe9YXk" },
-  { id:158, title:"Nigina", artist:"Hoozambe D.Star", img:"images/1000014852.png", genre:"Afrobeats", plays:"0", likes:"0", duration:"2:25", audioSrc:"audio/Hoozambe-DStar-Nigina.mp3", tags:["Uganda","Trending","New","Afrobeats"], region:"Central", savedAt: Date.now(), youtubeId:"fZMd6ykSwU0" },
-  { id:1, title:"P2", artist:"King Saha", img:"images/King_Saha_-_P2.jpg", genre:"Luganda Pop", plays:"2.3M", likes:"41K", duration:"3:52", audioSrc:"audio/King_Saha_-_P2.mp3", tags:["Uganda","Trending","Luganda"], region:"Central", youtubeId:"LBcF336FgLU" },
-  { id:2, title:"Wano Wano", artist:"Rema Namakula", img:"images/Rema_Namakula.png", genre:"Afropop", plays:"1.9M", likes:"35K", duration:"4:05", audioSrc:"audio/Rema - Wano Wano.mp3", tags:["Uganda","Trending","Afropop"], region:"Central", youtubeId:"iK3pZsh_VUg" },
-  { id:8, title:"Ngezaako", artist:"John Blaq", img:"images/John blaq.png", genre:"Luganda Pop", plays:"2.0M", likes:"38K", duration:"3:58", audioSrc:"audio/John Blaq - Ngezaako.mp3", tags:["Uganda","Trending","Luganda","TikTok"], region:"Central", youtubeId:"uW92OYG1zgk" },
-  { id:9, title:"Nsi Namba", artist:"TPaul ft. Sheebah", img:"images/T-Paul.png", genre:"Afrobeats", plays:"1.5M", likes:"28K", duration:"3:35", audioSrc:"audio/Sheebah Ft Tpaul 256 - Nsi Namba.mp3", tags:["Uganda","Trending","TikTok"], region:"Central", youtubeId:"013iZB8p8UU" },
-  { id:10, title:"Daily Bundle", artist:"Elijah Kitaka", img:"images/Eliaja Kitaka.png", genre:"Afropop", plays:"980K", likes:"18K", duration:"3:18", audioSrc:"audio/Elijah Kitaka - Daily bundle.mp3", tags:["Uganda","Trending"], region:"Central", youtubeId:"xwoF10P279Q" },
-  { id:14, title:"Siaka", artist:"Fik Fameica & Mejja", img:"images/Fik_Fameica.png", genre:"Afrobeats", plays:"1.0M", likes:"19K", duration:"3:31", audioSrc:"audio/Fik Fameica, Mejja - Siaka.mp3", tags:["Uganda","Trending","Collab"], region:"Central", youtubeId:"hcAV2lxaT2E" },
-  { id:15, title:"London", artist:"Kapeke", img:"images/Kapeke.png", genre:"Afropop", plays:"760K", likes:"14K", duration:"3:22", audioSrc:"audio/Kapeke - London.mp3", tags:["Uganda","Trending","Afropop"], region:"Central", youtubeId:"oTkPkFStEmc" },
-  { id:16, title:"Ntwala", artist:"Pawaboy & Jowy Landa", img:"images/Pawaboy.jpg", genre:"Luganda Pop", plays:"840K", likes:"15K", duration:"3:41", audioSrc:"audio/Pawaboy, Jowy Landa - Ntwala.mp3", tags:["Uganda","Trending","Luganda"], region:"Central", youtubeId:"ta_83nBJwRc" },
-  { id:17, title:"Nalokinga", artist:"Pawaboy", img:"images/Pawaboy.jpg", genre:"Luganda Pop", plays:"910K", likes:"17K", duration:"3:36", audioSrc:"audio/Pawaboy - Nalokinga.mp3", tags:["Uganda","Trending","Luganda"], region:"Central", youtubeId:"wnepiQ1VBCE" },
-  { id:18, title:"Oyaya", artist:"Lutty Neika", img:"images/Neika Oyaya.jpg", genre:"Afropop", plays:"690K", likes:"13K", duration:"3:19", audioSrc:"audio/Lutty Neika - Oyaya.mp3", tags:["Uganda","Trending"], region:"Central", youtubeId:"0QFll0AevhA" },
-  { id:19, title:"Yandalula", artist:"Pawaboy", img:"images/Pawaboy.jpg", genre:"Afropop", plays:"690K", likes:"13K", duration:"3:19", audioSrc:"audio/Pawaboy - Yandalula.mp3", tags:["Uganda","Trending"], region:"Central", youtubeId:"vtIc5wNj7vA" },
-  { id:21, title:"Addict", artist:"Azawi", img:"images/Azawi.png", genre:"Afrobeats", plays:"1.4M", likes:"26K", duration:"3:45", audioSrc:"audio/Addict - Azawi (erycom)_1774696906.mp3", tags:["Uganda","Trending","Afrobeats"], region:"Central", youtubeId:"xM8ka6vdreA" },
-  { id:23, title:"Go", artist:"Karole Kasita", img:"images/Karole kasita.jpg", genre:"Afropop", plays:"820K", likes:"15K", duration:"3:27", audioSrc:"audio/Karole Kasita ft Elijah Kitaka - Go (Remix).mp3", tags:["Uganda","Trending","New","Afropop"], region:"Central", youtubeId:"iNg24Ka0lxY" },
-  { id:32, title:"Biggwa", artist:"Liam Voice & Fik Fameica", img:"images/Liam_Voice.png", genre:"Afropop", plays:"880K", likes:"16K", duration:"3:42", audioSrc:"audio/Liam Voice & Fik Fameica - Biggwa.mp3", tags:["Uganda","Collab","Afropop"], region:"Central", youtubeId:"ZQliCRDaTvo" },
-  { id:51, title:"Baddie Remix", artist:"Shannon ft. Fik Fameica, AaronX, Tojo & DJ Lito", img:"images/Fik_Fameica.png", genre:"Afropop", plays:"540K", likes:"10K", duration:"3:45", audioSrc:"audio/Shannon ft. Fik Fameica, AaronX, Tojo & DJ Lito - Baddie Remix.mp3", tags:["Uganda","Remix","Collab","TikTok"], region:"Central", youtubeId:"WG0OIU90JB8" },
-  { id:52, title:"Tobingamba", artist:"Acidic Vokoz & Ava Peace", img:"images/Ava peace.png", genre:"Afrobeats", plays:"430K", likes:"8K", duration:"3:22", audioSrc:"audio/Acidic Vokoz, Ava Peace - Tobingamba.mp3", tags:["Uganda","Afrobeats"], region:"Central", youtubeId:"HGC_XLqoy8E" },
-  { id:54, title:"Gundi (Remix)", artist:"Kapeke & Mimi Kampala", img:"images/Kapeke.png", genre:"Afrobeats", plays:"590K", likes:"11K", duration:"3:28", audioSrc:"audio/Kapeke & Mimi Kampala - Gundi (Remix).mp3", tags:["Uganda","Remix","Collab"], region:"Central", youtubeId:"xifCRIIPiLM" },
-  { id:55, title:"Nze Nakiriza", artist:"Spice Diana & Vyroota", img:"images/Spice_Diana.png", genre:"Afrobeats", plays:"720K", likes:"14K", duration:"3:38", audioSrc:"audio/Spice Diana & Vyroota - Nze Nakiriza.mp3", tags:["Uganda","Collab","New","Afrobeats"], region:"Central", youtubeId:"ZXWU94BqOO4" },
-  { id:58,  title:"Valu Valu",    artist:"Jose Chameleone", img:"images/Jose Chameleon.jpg", genre:"Luganda Pop", plays:"4.1M", likes:"72K", duration:"4:02", audioSrc:"audio/Jose_Chameleone_Valu_Valu.mp3", tags:["Uganda","Classic","AllTime","Luganda"], region:"Central", youtubeId:"VzKhEPuSl3U" },
-  { id:83,  title:"Love You Everyday", artist:"Bebe Cool", img:"images/Bebe Cool.png", genre:"Afropop",   plays:"2.9M", likes:"52K", duration:"3:59", audioSrc:"audio/Love_you_everyday.mp3", tags:["Uganda","AllTime","Classic"], region:"Central", youtubeId:"tRG5g0iDy5E" },
-  { id:117, title:"Kampala", artist:"Pallaso", img:"images/pallaso.jpg", genre:"Afropop",   plays:"1.4M", likes:"26K", duration:"3:58", audioSrc:"audio/Pallaso_Kampala.mp3", tags:["Uganda","AllTime","Classic"], region:"Central", youtubeId:"_PBrUNGVBng" },
-  { id:150, title:"Sirubala",   artist:"Vinka", img:"images/Vinka.png", genre:"Afropop",    plays:"1.3M", likes:"24K", duration:"3:35", audioSrc:"audio/Vinka_Sirubala.mp3", tags:["Uganda","AllTime","Classic"], region:"Central", youtubeId:"xQWscMFREV4" },
-  // ── TRENDING GLOBAL (pinned first in Home > Global Top Charts > "Global Top 50") ──
-  { id:208, title:"VALHALLA CALLING", artist:"Ragal Ironbull", img:"images/trending_global.jpg", genre:"Rock", plays:"0", likes:"0", duration:"3:16", audioSrc:"audio/Ragal_Ironbull_-_VALHALLA_CALLING.mp3", tags:["Global","Trending","New"], region:"International", savedAt: Date.now(), youtubeId:"HW2x--ePbE8" },
-  { id:209, title:"Bring Me Back (Enox Mantano Remix – Slowed)", artist:"Miles Away ft. Claire Ridgely", img:"images/trending_global.jpg", genre:"Electronic", plays:"0", likes:"0", duration:"3:43", audioSrc:"audio/Miles_Away_-_Bring_Me_Back_Enox_Mantano_Remix_Slowed.mp3", tags:["Global","Trending","New"], region:"International", savedAt: Date.now(), youtubeId:"96Eqw4aJiK0" },
-]
+const tracks = [];
 
 // ── REGION HELPERS ──
 // region values used above: "Central" | "Western" | "Eastern" | "Northern" | "EastAfrica" | "International"
@@ -11661,14 +11615,14 @@ function regionsAvailable() {
 // ── QUICK VIBES — curated mood playlists (instant, no AI DJ) ──
 // trackIndices reference positions in the tracks[] array above (0-based).
 const _quickVibePlaylists = [
-  { id:'qv-chill',     emoji:'', name:'Chill Sunday Vibes', trackIndices:[17] },
-  { id:'qv-hype',      emoji:'', name:'Hype Me Up',         trackIndices:[37,15] },
-  { id:'qv-heartbreak',emoji:'', name:'Heartbreak Hour',    trackIndices:[1] },
-  { id:'qv-kampala',   emoji:'', name:'Kampala Nights',     trackIndices:[14,2] },
-  { id:'qv-party',     emoji:'', name:'Party Starter',      trackIndices:[8,37] },
-  { id:'qv-rainy',     emoji:'', name:'Rainy Day Feels',    trackIndices:[17] },
+  { id:'qv-chill',     emoji:'', name:'Chill Sunday Vibes', trackIndices:[] },
+  { id:'qv-hype',      emoji:'', name:'Hype Me Up',         trackIndices:[] },
+  { id:'qv-heartbreak',emoji:'', name:'Heartbreak Hour',    trackIndices:[] },
+  { id:'qv-kampala',   emoji:'', name:'Kampala Nights',     trackIndices:[] },
+  { id:'qv-party',     emoji:'', name:'Party Starter',      trackIndices:[] },
+  { id:'qv-rainy',     emoji:'', name:'Rainy Day Feels',    trackIndices:[] },
   { id:'qv-workout',   emoji:'', name:'Workout Mode',       trackIndices:[] },
-  { id:'qv-latenight', emoji:'', name:'Late Night Drive',   trackIndices:[17,1] },
+  { id:'qv-latenight', emoji:'', name:'Late Night Drive',   trackIndices:[] },
 ];
 
 // Returns { pl, curated } — looks up a playlist by id from user playlists first,
@@ -11709,32 +11663,11 @@ const AUDIO_BASE_URL = '';
 
 // ── REAL AUDIO FILE MAPPING ──
 // Maps track title/artist → exact MP3 filename
-const _audioFileMap = [
-  { match: t => t.title === "Champion Gal" && t.artist.includes("Fik"),                                      file: "Fik_Fameica_-_Champion_Gal.mp3" },
-  { match: t => t.title === "Kunsi",                                                                          file: "Vyroota_-_Kunsi.mp3" },
-  { match: t => t.title === "Toma",                                                                           file: "Vyroota_-_Toma.mp3" },
-  { match: t => t.title === "Angella",                                                                        file: "John_Blaq_-_Angella.mp3" },
-  { match: t => t.title === "Ngezaako",                                                                       file: "John_Blaq_-_Ngezaako.mp3" },
-  { match: t => t.title === "Nalokinga",                                                                      file: "Pawaboy_-_Nalokinga.mp3" },
-  { match: t => t.title === "Wano Wano",                                                                      file: "Rema_-_Wano_Wano.mp3" },
-  { match: t => t.title === "Gutujja",                                                                        file: "Rema_Namakula_ft_B2C_Ent_-_Gutujja.mp3" },
-  { match: t => t.title.includes("Dance For The Lord"),                                                       file: "Sheebah__Bentrom_-_Dance_For_The_Lord__Remix_.mp3" },
-  { match: t => t.title.includes("Nze Nakiriza"),                                                             file: "Spice_Diana___Vyroota_-_Nze_Nakiriza.mp3" },
-  { match: t => t.title.includes("Simanyi") || (t.artist.includes("Kapeke") && !t.title.includes("Gundi")), file: "Kapeke_-_Simanyi.mp3" },
-  { match: t => t.title.includes("Gundi"),                                                                    file: "Kapeke___Mimi_Kampala_-_Gundi__Remix_.mp3" },
-  { match: t => t.title.includes("Time Temala"),                                                              file: "Gloria_Bugie_-_Time_Temala.mp3" },
-  { match: t => t.title.includes("Owomesa"),                                                                  file: "African_Echo_-_Owomesa.mp3" },
-  { match: t => t.title.includes("Tobingamba"),                                                               file: "Acidic_Vokoz__Ava_Peace_-_Tobingamba.mp3" },
-  { match: t => t.title === "Wewe" && t.artist.includes("King Saha"),                                         file: "King_Saha_-_Wewe.mp3" },
-  { match: t => t.title.includes("Baddie") || (t.artist.includes("Shannon") && t.title.includes("Remix")),   file: "Shannon_ft__Fik_Fameica__AaronX__Tojo___DJ_Lito_-_Baddie_Remix.mp3" },
-];
+const _audioFileMap = [];
 
 // Extra uploaded tracks — only ones NOT already in the main tracks[] array above.
 // These will be appended dynamically when their audio file is found.
-const _extraUploadedFiles = [
-  { file: "Kapeke_-_Simanyi.mp3", title: "Simanyi", artist: "Kapeke", genre: "Afropop", tags: ["Uganda","Afropop"] },
-  { file: "King_Saha_-_P2.mp3",   title: "P2 (Audio)", artist: "King Saha", genre: "Luganda Pop", tags: ["Uganda","Luganda"] },
-];
+const _extraUploadedFiles = [];
 
 // Cover image pool for extra tracks
 const _coverPool = [
@@ -11991,14 +11924,14 @@ function _catalogPlaylist(id) {
 }
 
 const quickVibes = [
-  { id:"qv-chill",      cls:"qv-c-chill",      title:"Chill Sunday vibes", tracks:25, artistNames:["Joshua Baraka","Ben Hunter","Rema Namakula","Winnie Nwagi"] },
-  { id:"qv-hype",       cls:"qv-c-hype",       title:"Hype me up",         tracks:30, artistNames:["Fik Fameica","A Pass","Feffe Bussi","Vyroota"] },
-  { id:"qv-heartbreak", cls:"qv-c-heartbreak", title:"Heartbreak hour",    tracks:20, artistNames:["Levixone","Ben Hunter","Joshua Baraka","Rema Namakula"] },
-  { id:"qv-kampala",    cls:"qv-c-kampala",    title:"Kampala nights",     tracks:28, artistNames:["King Saha","John Blaq","Vyroota","Pawaboy"] },
-  { id:"qv-party",      cls:"qv-c-party",      title:"Party starter",      tracks:35, artistNames:["Sheebah","Spice Diana","Vinka","Azawi"] },
-  { id:"qv-rainy",      cls:"qv-c-rainy",      title:"Rainy day feels",    tracks:18, artistNames:["Joshua Baraka","Winnie Nwagi","Ben Hunter","Rema Namakula"] },
-  { id:"qv-workout",    cls:"qv-c-workout",    title:"Workout mode",       tracks:26, artistNames:["Fik Fameica","A Pass","Alien Skin","Liam Voice"] },
-  { id:"qv-latenight",  cls:"qv-c-latenight",  title:"Late night drive",   tracks:21, artistNames:["Vinka","Azawi","Sheebah","Kapeke"] },
+  { id:"qv-chill",      cls:"qv-c-chill",      title:"Chill Sunday vibes", tracks:0, artistNames:["Joshua Baraka","Ben Hunter","Rema Namakula","Winnie Nwagi"] },
+  { id:"qv-hype",       cls:"qv-c-hype",       title:"Hype me up",         tracks:0, artistNames:["Fik Fameica","A Pass","Feffe Bussi","Vyroota"] },
+  { id:"qv-heartbreak", cls:"qv-c-heartbreak", title:"Heartbreak hour",    tracks:0, artistNames:["Levixone","Ben Hunter","Joshua Baraka","Rema Namakula"] },
+  { id:"qv-kampala",    cls:"qv-c-kampala",    title:"Kampala nights",     tracks:0, artistNames:["King Saha","John Blaq","Vyroota","Pawaboy"] },
+  { id:"qv-party",      cls:"qv-c-party",      title:"Party starter",      tracks:0, artistNames:["Sheebah","Spice Diana","Vinka","Azawi"] },
+  { id:"qv-rainy",      cls:"qv-c-rainy",      title:"Rainy day feels",    tracks:0, artistNames:["Joshua Baraka","Winnie Nwagi","Ben Hunter","Rema Namakula"] },
+  { id:"qv-workout",    cls:"qv-c-workout",    title:"Workout mode",       tracks:0, artistNames:["Fik Fameica","A Pass","Alien Skin","Liam Voice"] },
+  { id:"qv-latenight",  cls:"qv-c-latenight",  title:"Late night drive",   tracks:0, artistNames:["Vinka","Azawi","Sheebah","Kapeke"] },
 ];
 
 const genres = [
@@ -12434,22 +12367,7 @@ const _PPL_BGS = ['#d4f56b','#ff6f5e','#b8a6ff','#ffd166','#6fe0c0','#ff9ccc','#
 function _pplEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function pplFilter(cat) { _pplCat = cat; renderPopularPlaylists(); }
 function pplPlay(ev, id) { if (ev) ev.stopPropagation(); playPlaylistAll(id); }
-function renderPopularPlaylists() {
-  const row = document.getElementById('playlists-row');
-  const chipsEl = document.getElementById('pplChips');
-  if (!row || typeof playlists === 'undefined') return;
-  // chips: All + every category that exists, in order of first appearance
-  const cats = ['All'];
-  playlists.forEach(p => (p.cats || []).forEach(c => { if (!cats.includes(c)) cats.push(c); }));
-  if (!cats.includes(_pplCat)) _pplCat = 'All';
-  if (chipsEl) {
-    chipsEl.innerHTML = cats.map(c =>
-      `<div class="ppl-chip${c === _pplCat ? ' active' : ''}" role="tab" aria-selected="${c === _pplCat}" onclick="pplFilter(${_pplEsc(JSON.stringify(c))})">${_pplEsc(c)}</div>`
-    ).join('');
-  }
-  const list = playlists.filter(p => _pplCat === 'All' || (p.cats || []).includes(_pplCat));
-  if (!list.length) { row.innerHTML = '<div class="ppl-empty">No playlists in this category yet.</div>'; return; }
-  row.innerHTML = list.map(p => {
+function _pplCover(p) {
     const bg = _PPL_BGS[playlists.indexOf(p) % _PPL_BGS.length];
     const idAttr = _pplEsc(JSON.stringify(p.id));
     // artists in this playlist, most-featured first (collabs split into individual names)
@@ -12474,16 +12392,38 @@ function renderPopularPlaylists() {
       ? `<div class="ppl-pic ${cls}"><img src="${_pplEsc(src)}" alt="" loading="lazy" decoding="async"></div>`
       : `<div class="ppl-pic ${cls}"></div>`;
     const sub = names.length ? names.join(', ') : (p.desc || '');
-    return `
-    <div class="ppl-item" role="button" tabindex="0" aria-label="${_pplEsc(p.title)} playlist"
-         onclick="openPlaylist(${idAttr})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openPlaylist(${idAttr})}">
+    return { sub, html: `
       <div class="ppl-card" style="--bg:${bg};">
         <div class="ppl-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.6A3.5 3.5 0 1 0 11 18V8h6V3z"/></svg></div>
         <div class="ppl-kind">Playlist</div>
         ${pic('l', pics[1] || pics[0])}${pic('r', pics[2] || pics[0])}${pic('c', pics[0])}
         <div class="ppl-title">${_pplEsc(p.title)}</div>
-        <button class="ppl-play" aria-label="Play ${_pplEsc(p.title)}" onclick="pplPlay(event,${idAttr})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="ppl-play" aria-label="Play ${_pplEsc(p.title)}" data-id="${_pplEsc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
       </div>
+` };
+}
+function renderPopularPlaylists() {
+  const row = document.getElementById('playlists-row');
+  const chipsEl = document.getElementById('pplChips');
+  if (!row || typeof playlists === 'undefined') return;
+  // chips: All + every category that exists, in order of first appearance
+  const cats = ['All'];
+  playlists.forEach(p => (p.cats || []).forEach(c => { if (!cats.includes(c)) cats.push(c); }));
+  if (!cats.includes(_pplCat)) _pplCat = 'All';
+  if (chipsEl) {
+    chipsEl.innerHTML = cats.map(c =>
+      `<div class="ppl-chip${c === _pplCat ? ' active' : ''}" role="tab" aria-selected="${c === _pplCat}" onclick="pplFilter(${_pplEsc(JSON.stringify(c))})">${_pplEsc(c)}</div>`
+    ).join('');
+  }
+  const list = playlists.filter(p => _pplCat === 'All' || (p.cats || []).includes(_pplCat));
+  if (!list.length) { row.innerHTML = '<div class="ppl-empty">No playlists in this category yet.</div>'; return; }
+  row.innerHTML = list.map(p => {
+    const idAttr = _pplEsc(JSON.stringify(p.id));
+    const { sub, html } = _pplCover(p);
+    return `
+    <div class="ppl-item" role="button" tabindex="0" aria-label="${_pplEsc(p.title)} playlist"
+         onclick="openPlaylist(${idAttr})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openPlaylist(${idAttr})}">
+      ${html.replace('data-id=', 'onclick="pplPlay(event,' + idAttr + ')" data-id=')}
       <div class="ppl-sub">${_pplEsc(sub)}</div>
     </div>`;
   }).join('');
@@ -12751,7 +12691,12 @@ function renderQuickVibes() {
   _qv3dLayout();
   _qv3dBindDrag(stage);
 
+  // Phone browsers fire resize whenever the address bar slides in or out while
+  // scrolling. Only redo the carousel when the width actually changes.
+  let lastW = window.innerWidth;
   window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
     _qv3dApplySizeVars();
     _qv3dLayout();
   });
@@ -12783,7 +12728,7 @@ function _qv3dLayout() {
     if (sub) {
       const idx = parseInt(card.dataset.idx, 10);
       const v = quickVibes[idx];
-      sub.textContent = isActive ? `${v.tracks} tracks \u2022 Playlist` : 'Playlist';
+      sub.textContent = isActive && v.tracks ? `${v.tracks} tracks \u2022 Playlist` : 'Playlist';
     }
 
     if (abs > s.maxOffset) {
@@ -18053,7 +17998,7 @@ function _trendingCardHTML(t, i) {
 // actually tagged "Trending" in the catalog are shown here, so this grid
 // stays current rather than mixing in decade-old classics. Thumbnails are
 // pulled directly from YouTube's own CDN, so there's nothing extra to host.
-const _trendingVideoTrackIds = [37, 1, 53, 2, 8, 34, 166, 21, 5, 6, 12, 23, 55, 83, 4, 13, 7, 161, 14, 162];
+const _trendingVideoTrackIds = [];
 let _trendingVideos = _trendingVideoTrackIds.map(id => {
   const t = tracks.find(tr => tr.id === id);
   if (!t || !t.youtubeId) return null;
@@ -22498,7 +22443,7 @@ window._yapsDeepLink = function (page, go, clean) {
         editprofile: () => openEditProfileModal(), subscription: () => openSubscriptionModal(),
         queue: () => toggleQueue(), newreleases: () => nrpOpen(), language: () => openModal('language'),
         privacy: () => openLegal('privacypolicy'), help: () => openHelpCenter(), about: () => openModal('about'),
-        djmixes: () => sapOpen('dj-mixes'), rate: () => openRateAppModal(), report: () => openFeedback('bug'),
+        djmixes: () => sapOpen('dj-mixes'), trending: () => sapOpen('trending'), rate: () => openRateAppModal(), report: () => openFeedback('bug'),
         feedback: () => openFeedback('feedback'), logout: () => _confirmSidebarLogout()
       };
       if (_acts[go]) setTimeout(function () { try { _acts[go](); } catch (e) { console.warn('go action failed:', go, e); } }, 200);
@@ -22788,17 +22733,10 @@ function _plpRender() {
     const n = _plpTrackCount(p);
     const nTxt = n + (n === 1 ? ' track' : ' tracks');
     const id = _plpEsc(p.id);
-    const art = [0,1,2,3].map(k => {
-      const src = p.imgs && p.imgs[k];
-      // always show a picture: a missing/broken image becomes a generated cover (never a blank tile)
-      const cov = window._yapsCover ? window._yapsCover(p.title + ' ' + k, p.title) : '';
-      return `<img src="${src ? _plpEsc(src) : cov}" data-t="${_plpEsc(p.title + ' ' + k)}" data-a="${_plpEsc(p.title)}" alt="" loading="eager" decoding="async" onerror="window._yapsImgErr&&window._yapsImgErr(this)">`;
-    }).join('');
-    return `<li class="plp-card" style="--i:${Math.min(i, 12)}">
-      <div class="plp-art">${art}<span class="plp-shade"></span>
-        <button type="button" class="plp-play" data-id="${id}" aria-label="Play ${name}"><i class="fas fa-play" aria-hidden="true"></i></button>
-      </div>
-      <div class="plp-info"><div class="plp-name">${name}</div><div class="plp-meta">${nTxt}</div>${p.desc ? `<div class="plp-desc">${_plpEsc(p.desc)}</div>` : ''}</div>
+    const { sub, html } = _pplCover(p);
+    return `<li class="plp-card plp-cover" style="--i:${Math.min(i, 12)}">
+      ${html.replace('class="ppl-play"', 'type="button" class="ppl-play"')}
+      <div class="plp-info"><div class="plp-desc">${_pplEsc(sub)}</div><div class="plp-meta">${nTxt}</div></div>
       <button type="button" class="plp-open" data-id="${id}" aria-label="Open ${name}, ${nTxt}"></button>
     </li>`;
   }).join('');
@@ -22850,7 +22788,7 @@ function _plpBind() {
     n.focus(); n.click();
   });
   document.getElementById('plpGrid').addEventListener('click', e => {
-    const play = e.target.closest('.plp-play');
+    const play = e.target.closest('.ppl-play');
     if (play) { e.stopPropagation(); openQuickVibe(play.dataset.id); return; }
     const open = e.target.closest('.plp-open');
     if (open) openPlaylist(open.dataset.id);
@@ -23747,41 +23685,6 @@ let _videoData = [
     isDemo: true,
     img:'images/img-13-cad966f8.jpg',
     avatar:'images/img-13-cad966f8.jpg' },
-  { artist:'Sheebah Karungi', handle:'@SheebahK', verified:true, time:'5h ago',
-    location:'Kampala, Uganda', desc:'Friday vibes only latest drop hitting different',
-    hashtags:'#Sheebah #Afrobeats #Uganda',
-    sound:'Give Me Love, Sheebah',
-    likes:'9.8K', comments:'218', shares:'870',
-    img:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=70&auto=format',
-    avatar:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=100&q=70&auto=format' },
-  { artist:'Bobi Wine', handle:'@BobiWine', verified:true, time:'1d ago',
-    location:'Kampala, Uganda', desc:'Tewali Suubi, for the people',
-    hashtags:'#BobiWine #TewaliSuubi #UgandanMusic',
-    sound:'Tewali Suubi, Bobi Wine',
-    likes:'21.7K', comments:'604', shares:'3.1K',
-    img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=70&auto=format',
-    avatar:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=100&q=70&auto=format' },
-  { artist:'Azawi', handle:'@AzawiOfficial', verified:true, time:'2d ago',
-    location:'Kampala, Uganda', desc:'Addict new visuals are live now!!',
-    hashtags:'#Azawi #Addict #AfrobeatsUganda',
-    sound:'Addict, Azawi',
-    likes:'15.2K', comments:'389', shares:'1.8K',
-    img:'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=800&q=70&auto=format',
-    avatar:'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=100&q=70&auto=format' },
-  { artist:'John Blaq', handle:'@JohnBlaq', verified:true, time:'3d ago',
-    location:'Kampala, Uganda', desc:'Angella thank you for the love fam',
-    hashtags:'#JohnBlaq #Angella #Luganda',
-    sound:'Angella, John Blaq',
-    likes:'8.7K', comments:'196', shares:'960',
-    img:'https://images.unsplash.com/photo-1499364615650-ec38552f4f34?w=800&q=70&auto=format',
-    avatar:'https://images.unsplash.com/photo-1499364615650-ec38552f4f34?w=100&q=70&auto=format' },
-  { artist:'Winnie Nwagi', handle:'@WinnieNwagi', verified:false, time:'4d ago',
-    location:'Kampala, Uganda', desc:'Safari loading…',
-    hashtags:'#WinnieNwagi #Safari #Uganda',
-    sound:'Safari, Winnie Nwagi',
-    likes:'6.3K', comments:'141', shares:'540',
-    img:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=70&auto=format',
-    avatar:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=100&q=70&auto=format' },
 ];
 
 // ── Fold Trending Videos into the swipeable YAPS VIDEO feed ──
@@ -39290,6 +39193,139 @@ function heroChatVoice(){
     setTimeout(function(){ panel.style.transform = ''; panel.style.transition = ''; }, 200);
   });
 })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="auSbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19e68c"/><stop offset=".38" stop-color="#19c3ff"/><stop offset=".7" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e040fb"/></linearGradient></defs></svg>
+<style id="sidebarAuroraIcons">
+html body #sidebar i.sbn-ico::before,html body #sidebar .sbn-cv i::before,html body #sidebar .sidebar-item>i::before,html body #sidebar .sidebar-label i::before,html body #sidebar .sidebar-header-info .u-plan i::before{background:linear-gradient(135deg,#19e68c 0%,#19c3ff 38%,#8b5cf6 70%,#e040fb 100%)!important}
+html body #sidebar .sb-ico .f,html body #sidebar .sb-home-svg path{fill:url(#auSbGrad)!important}
+html body #sidebar .sb-ico .s{stroke:url(#auSbGrad)!important}
+</style>
+<style id="plpCoverCards">
+html body .page .plp-card.plp-cover{padding:0;background:none!important;border:0!important;box-shadow:none!important}
+html body #page-playlists .plp-cover button.plp-open:not(#_a):not(#_b){background:transparent!important;box-shadow:none!important;border:0!important;text-shadow:none!important}
+.plp-cover .ppl-card{z-index:2;pointer-events:none}
+.plp-cover .ppl-play{pointer-events:auto}
+.plp-cover:hover .ppl-play,.plp-cover:focus-within .ppl-play{opacity:1;transform:none}
+html body .plp-cover .ppl-play{background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#0891b2 35%,#7c3aed 68%,#c026d3))!important;color:#fff!important}
+.plp-cover .plp-desc{margin-top:0}
+@media (hover:hover){.plp-cover:hover .ppl-card{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.4)}}
+</style>
+<style id="offlineResponsive">
+/* "You're offline" page: fits any screen, scrolls when the screen is too short */
+html body #offlineOptionsScreen{--u:clamp(1px,0.135vmin,1.5px);overflow-y:auto;overscroll-behavior:contain;align-items:flex-start;
+  padding:max(56px,calc(env(safe-area-inset-top,0px) + 52px)) max(clamp(12px,4vw,32px),env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(clamp(12px,4vw,32px),env(safe-area-inset-left,0px))}
+#offlineOptionsScreen .oos-inner{margin:auto;max-width:min(100%,600px);min-width:0}
+#offlineOptionsScreen .oos-close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;z-index:2}
+#offlineOptionsScreen .oos-title{font-size:clamp(20px,calc(var(--u)*23),32px)}
+#offlineOptionsScreen .oos-sub{font-size:clamp(13px,calc(var(--u)*13.5),18px);max-width:34em}
+#offlineOptionsScreen .oos-status,#offlineOptionsScreen .oos-btn{font-size:clamp(13px,calc(var(--u)*13.5),17px)}
+#offlineOptionsScreen .oos-btn{min-height:48px}
+#offlineOptionsScreen .oos-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,14px)}
+#offlineOptionsScreen .oos-opt{min-width:0}
+#offlineOptionsScreen .oos-opt-label{font-size:clamp(11px,calc(var(--u)*11.5),15px)}
+#offlineOptionsScreen .oos-hint{font-size:clamp(11.5px,calc(var(--u)*12),15px)}
+@media (max-width:420px){#offlineOptionsScreen .oos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phones turned sideways: message on the left, choices on the right */
+@media (orientation:landscape) and (max-height:520px){
+  html body #offlineOptionsScreen{padding-top:12px;padding-bottom:12px;padding-right:max(68px,env(safe-area-inset-right,0px))}
+  #offlineOptionsScreen .oos-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:repeat(4,auto);column-gap:24px;align-items:center;align-content:center;max-width:900px}
+  #offlineOptionsScreen .oos-inner>*{grid-column:1;margin-top:0;margin-bottom:8px}
+  #offlineOptionsScreen .oos-icon-wrap{grid-row:1;justify-self:center;zoom:.7}
+  #offlineOptionsScreen .oos-title{grid-row:2}
+  #offlineOptionsScreen .oos-sub{grid-row:3}
+  #offlineOptionsScreen .oos-status{grid-row:4;justify-self:center}
+  #offlineOptionsScreen .oos-grid{grid-column:2;grid-row:1 / 3;grid-template-columns:repeat(4,minmax(0,1fr));align-self:end}
+  #offlineOptionsScreen .oos-actions{grid-column:2;grid-row:3}
+  #offlineOptionsScreen .oos-hint{grid-column:2;grid-row:4;align-self:start}
+}
+</style>
+<style id="noDividerLines">
+/* no divider lines on the top bar or sidebar */
+html body #topbar:not(#_a):not(#_b){border:0!important;border-image:none!important;box-shadow:none!important}
+html body #sidebar .sidebar-footer:not(#_a):not(#_b){border:0!important;box-shadow:none!important}
+html body #sidebar:not(#_a):not(#_b),html body #sidebar .sidebar-footer,html body #sidebar .sidebar-header,html body #sidebar .sidebar-label,html body #sidebar .sbn-group,html body #sidebar #sbSources,html body #sidebar .sidebar-item:not(#_a){border-width:0!important;border-image:none!important;box-shadow:none!important}
+</style>
+<style id="yset-icons-aurora">
+/* Every icon on the Settings page uses the Aurora gradient (also in light mode and on danger rows) */
+html body #yset#yset i[class*="fa-"]::before,html body #ysDlg#ysDlg i[class*="fa-"]::before{
+  background:var(--aurora-grad,linear-gradient(100deg,#19e68c 0%,#22d3ee 33%,#8b5cf6 66%,#e040fb 100%))!important;
+}
+/* 'More features' had no icon shape and showed as a solid square */
+html body #yset#yset i.fa-th-large::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z'/%3E%3C/svg%3E") center/contain no-repeat!important}
+</style>
+<style id="yai-gift-css">
+#yaiGift{display:flex;align-items:center;justify-content:center;gap:16px;padding:6px 16px 2px;flex:none}
+#yaiGift .gf{flex:none;width:84px;height:88px;position:relative;border:0;background:none;padding:0;cursor:pointer;animation:gfFloat 3s ease-in-out infinite}
+#yaiGift .bx,#yaiGift .ld{position:absolute;display:block;background:linear-gradient(90deg,transparent 42%,#ffd35c 42% 58%,transparent 58%),linear-gradient(135deg,#2f7bff,#0a1f9e)}
+#yaiGift .bx{left:10px;right:10px;bottom:4px;height:52px;border-radius:6px 6px 12px 12px;box-shadow:0 8px 22px -6px #2f7bff}
+#yaiGift .ld{left:4px;right:4px;bottom:54px;height:16px;border-radius:6px;transform-origin:50% 100%}
+#yaiGift .ld::before,#yaiGift .ld::after{content:"";position:absolute;bottom:13px;width:18px;height:11px;border:4px solid #ffd35c;border-radius:50% 50% 8px 50%}
+#yaiGift .ld::before{right:50%;transform:rotate(18deg)}#yaiGift .ld::after{left:50%;transform:scaleX(-1) rotate(18deg)}
+#yaiGift .ey{position:absolute;bottom:34px;width:9px;height:11px;border-radius:50%;background:#fff;box-shadow:inset 0 -5px 0 #06103a;animation:gfBlink 4s infinite}
+#yaiGift .ey.l{left:24px}#yaiGift .ey.r{right:24px}
+#yaiGift .mo{position:absolute;left:34px;bottom:17px;width:16px;height:5px;border-radius:0 0 12px 12px;background:#fff}
+#yaiGift.talk .gf{animation:gfHop .5s ease-in-out infinite}
+#yaiGift.talk .ld{animation:gfLid .5s ease-in-out infinite}
+#yaiGift.talk .mo{animation:gfTalk .24s ease-in-out infinite alternate}
+#yaiGift .say{flex:0 1 420px;min-width:0;text-align:left}
+#yaiGift .q{font-size:12px;font-weight:700;color:#19c3ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#yaiGift .a{font-size:13.5px;line-height:1.45;max-height:4.4em;overflow:auto;color:var(--text)}
+#yaiGift .snd{flex:none;border:0;background:none;color:var(--text);font-size:20px;width:40px;height:40px;cursor:pointer}
+@keyframes gfFloat{50%{transform:translateY(-4px)}}
+@keyframes gfHop{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes gfLid{50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes gfTalk{from{height:4px}to{height:14px}}
+@keyframes gfBlink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* the character GIF */
+#yaiGift .gf{width:110px;height:96px;animation:none}
+#yaiGift .gf img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block}
+#yaiGift.talk .gf{animation:gfSpeak .6s ease-in-out infinite}
+@keyframes gfSpeak{50%{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 0 10px #19c3ff)}}
+@media (prefers-reduced-motion:reduce){#yaiGift *{animation:none!important}}
+</style>
+<script>
+(function(){
+function start(){
+ var head=document.querySelector('#page-ai-dj .yai-head');
+ if(!head||typeof addDJResponse!=='function'||document.getElementById('yaiGift'))return;
+ var box=document.createElement('div');box.id='yaiGift';
+ box.innerHTML='<button type="button" class="gf" aria-label="Hear the answer again"><img src="images/yai-listen.gif" alt=""></button><div class="say"><div class="q"></div><div class="a">Hi! Ask me anything and I will tell you about it.</div></div><button type="button" class="snd"></button>';
+ head.after(box);
+ var q=box.querySelector('.q'),a=box.querySelector('.a'),snd=box.querySelector('.snd'),ss=window.speechSynthesis,question='',answer='',run=0,timer,muted=false;
+ try{muted=localStorage.getItem('yaps_gift_mute')==='1'}catch(e){}
+ function icon(){snd.textContent=muted?'🔇':'🔊';snd.setAttribute('aria-label',muted?'Turn voice on':'Turn voice off')}
+ var img=box.querySelector('.gf img'),wait,asked=0;
+ ['think','talk'].forEach(function(n){new Image().src='images/yai-'+n+'.gif'});
+ /* listen, then think, then talk */
+ function pose(n){var u='images/yai-'+n+'.gif';if(img.getAttribute('src')!==u)img.src=u;box.classList.toggle('talk',n==='talk')}
+ function stop(){run++;clearTimeout(timer);clearTimeout(wait);if(ss)ss.cancel();pose('listen')}
+ function plain(h){var d=document.createElement('div');d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,' ');return d.textContent.replace(/\s+/g,' ').trim()}
+ function speak(){
+  stop();if(!answer)return;var me=run,done=function(){if(me===run)pose('listen')};
+  pose('talk');
+  if(muted||!ss){timer=setTimeout(done,Math.min(8000,answer.length*55));return}
+  /* sentence by sentence, because some browsers cut off long speech */
+  var parts=answer.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/gu,'').match(/[^.!?]+[.!?]*/g)||[];
+  if(!parts.length){done();return}
+  parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.rate=1.02;u.pitch=1.15;if(i===parts.length-1){u.onend=done;u.onerror=function(){if(me!==run)return;clearTimeout(timer);timer=setTimeout(done,Math.min(8000,answer.length*55))}}ss.speak(u)});
+  timer=setTimeout(done,answer.length*110+4000);
+ }
+ var addMsg=window.addDJMessage,addRes=window.addDJResponse,clear=window.clearDJChat;
+ window.addDJMessage=function(m,isUser){var r=addMsg.apply(this,arguments);if(isUser&&_djCtx!=='hero'&&_djIsThinking!==undefined){stop();question=plain(m);q.textContent='You asked: '+question;a.textContent='Let me think…';answer='';asked=Date.now();pose('think')}return r};
+ window.addDJResponse=function(m){var r=addRes.apply(this,arguments);if(_djCtx!=='hero'&&question){clearTimeout(wait);wait=setTimeout(function(){answer=plain(m);a.textContent=answer;a.scrollTop=0;speak()},Math.max(0,asked+1600-Date.now()))}return r};
+ window.clearDJChat=function(){var r=clear.apply(this,arguments);stop();question=answer='';q.textContent='';a.textContent='Hi! Ask me anything and I will tell you about it.';return r};
+ box.querySelector('.gf').onclick=speak;
+ snd.onclick=function(){muted=!muted;try{localStorage.setItem('yaps_gift_mute',muted?'1':'0')}catch(e){}icon();if(muted)stop();else speak()};
+ /* be quiet when the person leaves the YAPS AI page */
+ setInterval(function(){if(box.classList.contains('talk')&&!box.offsetParent)stop()},500);
+ icon();
+}
+if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<script>
+/* The orb and "Try YAPS AI" open the YAPS AI page, so the top bar and sidebar stay on screen (instead of a pop-up over them) */
+window.heroChatOpen=function(){navigate('ai-dj')};
 </script>
 </body>
 </html>
