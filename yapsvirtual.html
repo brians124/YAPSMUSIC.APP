@@ -4505,7 +4505,7 @@ window.trSwap=trSwap;window.YAPS_LOOPTOOLS={state:LT,trSwap,loopSize,loopIn,loop
   if(!pend||e.pointerId!==pend.id)return;pend.x=e.clientX;pend.y=e.clientY;
   const m=Math.hypot(e.clientX-pend.x0,e.clientY-pend.y0);
   if(pend.touch){if(m>10){clearTimeout(pend.t);pend=null}}else if(m>6)begin()});
- const end=e=>{if(dg){const L=deckAt(e.clientX,e.clientY),row=dg.row;clean();if(L&&e.type==='pointerup'){const b=loadBtn(row,L);if(b){const mi=matchInfo(row,L);b.click();if(mi&&mi.pct!=null)setTimeout(()=>toast('Deck '+L+': '+mi.pct+'% match with Deck '+mi.vs),900)}}}else if(pend)clean()};
+ const end=e=>{if(dg){const L=deckAt(e.clientX,e.clientY),row=dg.row;clean();if(L&&e.type==='pointerup'){const b=loadBtn(row,L);if(b&&window.__deckBusy&&__deckBusy(L))toast('Deck '+L+' is playing. Drop on a stopped deck.');else if(b){const mi=matchInfo(row,L);b.click();if(mi&&mi.pct!=null)setTimeout(()=>toast('Deck '+L+': '+mi.pct+'% match with Deck '+mi.vs),900)}}}else if(pend)clean()};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dg)clean()});
  document.addEventListener('touchmove',e=>{if(dg&&e.cancelable)e.preventDefault()},{passive:false});
@@ -4575,16 +4575,19 @@ const dkHTML=d=>`<section class="pn dk4 ${d.id}" data-k="${d.L}"><div class="wfw
 const MIX34=`<section class="pn mix mix34" id="mix34" aria-label="Mixer for decks C and D"><div class="h34">MIXER · C D</div>
 <div class="mx34"><div class="meters" aria-hidden="true"><div><i id="mC"></i></div><div><i id="mD"></i></div></div><div class="ml34" aria-hidden="true"><span>C</span><span>D</span></div></div>
 <div class="cf">CROSSFADER<div>C<input type="range" id="xf34" min="0" max="100" value="50" aria-label="Crossfader between decks C and D">D</div></div></section>`;
-box.innerHTML='<summary>＋ DECKS C · D (4-deck mode)</summary><div class="g4">'+dkHTML(X4[0])+MIX34+dkHTML(X4[1])+'</div><div id="d4pick"><div class="sh"><b>SONGS</b><span id="d4tg">tap C or D to load a song</span></div><input type="search" placeholder="Search the library…" aria-label="Search library"><div class="ls"></div></div>';
+box.innerHTML='<summary>＋ DECKS C · D (4-deck mode)</summary><div class="g4">'+dkHTML(X4[0])+MIX34+dkHTML(X4[1])+'</div><div id="d4pick"><div class="sh"><b>SONGS</b><span id="d4tg">tap a song to load it</span></div><input type="search" placeholder="Search the library…" aria-label="Search library"><div class="ls"></div></div>';
 const anchor=$('#vdock')||$('#decks');anchor.parentNode.insertBefore(box,anchor.nextSibling);
 X4.forEach(d=>{d.el=box.querySelector('[data-k='+d.L+']');d.cv=d.el.querySelector('[data-wf]')});
 /* the C·D mixer is exactly as wide as the A·B mixer so A/C, mixer/mixer and B/D line up */
 {const g=box.querySelector('.g4'),m=document.querySelector('#decks .mix');if(g&&m){const sy=()=>{const w=m.offsetWidth;if(w>60)g.style.setProperty('--mixw',w+'px')};try{new ResizeObserver(sy).observe(m)}catch(e){}sy();addEventListener('resize',sy)}}
 /* C/D hidden by default; one always-visible toggle shows/hides the whole panel */
-const hs=document.createElement('style');hs.textContent='#d34.hid{display:none}html.emb body.vdj main>#d34{order:5}html.emb body.vdj main>#libd{order:9}html.emb body.vdj #d34{flex:none;margin:0}html.emb body.vdj main:has(#d34:not(.hid)) #slib{display:none}@media(min-width:1000px){html.emb:root body.vdj main:has(#d34:not(.hid)):has(#libd[open]){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;align-content:stretch}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>*{grid-column:1/-1}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#d34{grid-column:1;max-height:none;overflow:auto;min-height:0}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#libd.inl[open]{grid-column:2;min-height:0!important;height:auto;max-height:none;overflow:auto}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open]) #d34 .g4{grid-template-columns:1fr 1fr}}html.emb body.vdj main:has(#d34:not(.hid)) .mix .mx{grid-template-columns:1fr 1fr!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix .meters{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) .mix :is(#eqA,#eqB){display:flex!important;flex-direction:row!important;justify-content:space-around;gap:2px}html.emb body.vdj main:has(#d34:not(.hid)) .mix .knob{width:24px!important;height:24px!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks .disc{display:none!important}html.emb body.vdj main:has(#d34:not(.hid)) #decks input.v{height:clamp(44px,8vh,60px)!important}html.emb body.vdj main:has(#d34:not(.hid)) #libd.inl[open]{overflow:auto;min-height:130px!important;flex:1 1 0}html.emb body.vdj #d34>summary{min-height:30px;padding:4px 12px;font-size:12px}html.emb body.vdj #d34[open]{max-height:40dvh;overflow:auto;overscroll-behavior:contain}html.emb body.vdj #d34 .g4{grid-template-columns:1fr 1fr!important;gap:6px;padding:0 6px 6px}html.emb body.vdj #d34 .dk4{padding:5px 6px}html.emb body.vdj #d34 button:not(.k){min-height:28px;min-width:28px;padding:3px 8px}html.emb body.vdj #d34 .r4{margin:2px 0;gap:4px}html.emb body.vdj #libd.inl[open]{min-height:150px}#d34 #d4pick .ls{max-height:22vh}#t34{position:fixed;right:56px;bottom:10px;z-index:99990;height:38px;padding:0 12px;border-radius:19px;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;background:var(--card,#14141e);color:inherit;border:1px solid var(--bd,#555);box-shadow:0 2px 10px rgba(0,0,0,.4)}#t34.on{outline:2px solid #ffb020}';document.head.appendChild(hs);
+const hs=document.createElement('style');hs.textContent='#d34.hid{display:none}html.emb body.vdj main>#d34{order:5}html.emb body.vdj main>#libd{order:9}html.emb body.vdj #d34{flex:none;margin:0}html.emb body.vdj main:has(#d34:not(.hid)) #slib{display:none}@media(min-width:1000px){html.emb:root body.vdj main:has(#d34:not(.hid)):has(#libd[open]){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;align-content:stretch}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>*{grid-column:1/-1}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#d34{grid-column:1;max-height:none;overflow:auto;min-height:0}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open])>#libd.inl[open]{grid-column:2;min-height:0!important;height:auto;max-height:none;overflow:auto}html.emb body.vdj main:has(#d34:not(.hid)):has(#libd[open]) #d34 .g4{grid-template-columns:1fr 1fr}}.ab-keep-off{grid-template-columns:1fr 1fr!important}.ab-keep-off{display:none!important}.ab-keep-off{display:flex!important;flex-direction:row!important;justify-content:space-around;gap:2px}.ab-keep-off{width:24px!important;height:24px!important}.ab-keep-off{display:none!important}.ab-keep-off{height:clamp(44px,8vh,60px)!important}html.emb body.vdj main:has(#d34:not(.hid)) #libd.inl[open]{overflow:auto;min-height:130px!important;flex:1 1 0}html.emb body.vdj #d34>summary{min-height:30px;padding:4px 12px;font-size:12px}html.emb body.vdj #d34[open]{max-height:40dvh;overflow:auto;overscroll-behavior:contain}html.emb body.vdj #d34 .g4{grid-template-columns:1fr 1fr!important;gap:6px;padding:0 6px 6px}html.emb body.vdj #d34 .dk4{padding:5px 6px}html.emb body.vdj #d34 button:not(.k){min-height:28px;min-width:28px;padding:3px 8px}html.emb body.vdj #d34 .r4{margin:2px 0;gap:4px}html.emb body.vdj #libd.inl[open]{min-height:150px}#d34 #d4pick .ls{max-height:22vh}#t34{position:fixed;right:56px;bottom:10px;z-index:99990;height:38px;padding:0 12px;border-radius:19px;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;background:var(--card,#14141e);color:inherit;border:1px solid var(--bd,#555);box-shadow:0 2px 10px rgba(0,0,0,.4)}#t34.on{outline:2px solid #ffb020}';document.head.appendChild(hs);
 const t34=document.createElement('button');t34.type='button';t34.id='t34';t34.textContent='C·D';t34.title='Show / hide Decks C and D';document.body.appendChild(t34);
-function show34(v){const moved=box.dataset.ready&&box.classList.contains('hid')===!!v;box.dataset.ready=1;box.classList.toggle('hid',!v);if(moved)setTimeout(()=>{const m=box.closest('main');if(m)m.scrollTop=0;window.scrollTo(0,0)},80);if(v)box.open=true;t34.classList.toggle('on',v);t34.setAttribute('aria-pressed',v);t34.textContent=v?'C·D ✕':'C·D';try{localStorage.setItem('yaps34',v?'1':'0')}catch(e){}}
-t34.addEventListener('click',()=>{const v=box.classList.contains('hid');show34(v);if(v)box.open=true});
+/* FOUR DECKS = FREE FOR EVERYONE */
+const pro4=()=>true;
+function ask4(){const d=document.getElementById('upDlg');if(!d)return;document.getElementById('upMsg').textContent='4-deck mode (Decks C and D) is for Pro members.';if(d.open)return;try{d.showModal()}catch(e){d.setAttribute('open','')}}
+function show34(v){v=v&&pro4();const moved=box.dataset.ready&&box.classList.contains('hid')===!!v;box.dataset.ready=1;box.classList.toggle('hid',!v);if(moved)setTimeout(()=>{const m=box.closest('main');if(m)m.scrollTop=0;window.scrollTo(0,0)},80);if(v)box.open=true;t34.classList.toggle('on',v);t34.setAttribute('aria-pressed',v);t34.textContent=v?'C·D ✕':pro4()?'C·D':'C·D 🔒 PRO';if(!v)document.body.classList.remove('ai4');if(pro4())try{localStorage.setItem('yaps34',v?'1':'0')}catch(e){}}
+t34.addEventListener('click',()=>{if(!pro4()){ask4();return}const v=box.classList.contains('hid');show34(v);if(v)box.open=true});
 let v0=false;try{v0=localStorage.getItem('yaps34')==='1'}catch(e){}show34(v0);const fixPos=()=>{const l=document.getElementById('libd');if(l&&l.parentNode===box.parentNode&&(box.compareDocumentPosition(l)&2))l.parentNode.insertBefore(box,l)};fixPos();setTimeout(fixPos,800);setTimeout(fixPos,3000);
 const byL=L=>X4[L=='C'?0:1],q=(d,s)=>d.el.querySelector(s);
 function build(d){if(d.in)return;init();d.in=C.createGain();d.lo=bq('lowshelf',200);d.mi=bq('peaking',1200);d.hi=bq('highshelf',4000);d.hp=bq('highpass',20);d.fl=bq('lowpass',22000);d.vg=C.createGain();d.xg=C.createGain();
@@ -4616,7 +4619,7 @@ setInterval(()=>{if(!box.open)return;X4.forEach(d=>{if(d.on&&d.buf&&pos(d)>=d.du
 function doSync(d){const ref=D.find(x=>x.on&&eff(x))||X4.find(x=>x!==d&&x.on&&x.bpm)||D.find(x=>eff(x));
  const t=ref&&(ref.L?eff(ref)||ref.bpm*(1+ref.pitch/100):0);if(!d.bpm||!t){toast('SYNC needs a BPM on Deck '+d.L+' and on another deck. Load tracks with a known BPM.');return}
  const p=(t/d.bpm-1)*100;if(Math.abs(p)>16){toast('Tempo gap is too wide for Deck '+d.L+' (over ±16%).');return}setPitch(d,p);toast('Deck '+d.L+' matched to '+t.toFixed(1)+' BPM')}
-async function load(d,t){if(t.duration){const p=String(t.duration).split(':').map(Number);if((p[0]||0)*60+(p[1]||0)>(matchMedia('(pointer:coarse)').matches?360:600)){toast('“'+t.title+'” is too long for four decks on a phone (max 6 min).');return}}
+async function load(d,t){if(!pro4()){ask4();return}if(t.duration){const p=String(t.duration).split(':').map(Number);if((p[0]||0)*60+(p[1]||0)>(matchMedia('(pointer:coarse)').matches?360:600)){toast('“'+t.title+'” is too long for four decks on a phone (max 6 min).');return}}
  build(d);show34(true);box.open=true;toast('Loading '+t.title+'…');const tok=d.lt=(d.lt||0)+1;
  try{const raw=await getBuf(t,()=>{});if(d.lt!==tok)return;const ab=await C.decodeAudioData(raw);if(d.lt!==tok)return;
   stop(d);d.buf=ab;d.dur=ab.duration;d.pos=0;d.cue=0;d.t=t.title;d.cover=t.cover?(typeof src==='function'?src(t.cover):t.cover):'';d.ar=t.artist||'';d.bpm=t.bpm||null;d.sync=false;
@@ -4624,9 +4627,9 @@ async function load(d,t){if(t.duration){const p=String(t.duration).split(':').ma
   const x=ab.getChannelData(0),n=200,s=Math.floor(x.length/n);d.pk=Array.from({length:n},(_,i)=>{let m=0;for(let j=0;j<s;j+=40)m=Math.max(m,Math.abs(x[i*s+j]||0));return Math.max(.08,Math.min(1,m))});
   setPitch(d,0);ui(d);toast('Loaded into Deck '+d.L);try{window.__libHook&&__libHook(t,d)}catch(e){}}catch(e){console.warn(e);toast('Could not load “'+t.title+'”. Try another track.')}}
 let tgt=null;const pk=$('#d4pick'),pl=pk.querySelector('.ls'),pi=pk.querySelector('input');
-function list(){const s=pi.value.trim().toLowerCase();pl.innerHTML='';const tg=document.getElementById('d4tg');if(tg)tg.textContent=tgt?'LOAD button picked Deck '+tgt.L+' · tap a title or C / D':'tap C or D to load a song';
+function list(){const s=pi.value.trim().toLowerCase();pl.innerHTML='';const tg=document.getElementById('d4tg');if(tg)tg.textContent=tgt?'LOAD button picked Deck '+tgt.L+' · tap a title':'tap a song to load it';
  library.filter(t=>!s||(t.title+' '+(t.artist||'')).toLowerCase().includes(s)).slice(0,60).forEach(t=>{const r=document.createElement('div');r.className='sr';
-  const nm=document.createElement('button');nm.type='button';nm.className='nm';nm.textContent=t.title+(t.artist?' · '+t.artist:'');nm.onclick=()=>load(tgt||X4[0],t);r.appendChild(nm);
+  const nm=document.createElement('button');nm.type='button';nm.className='nm';nm.textContent=t.title+(t.artist?' · '+t.artist:'');nm.onclick=()=>{const d=tgt&&!tgt.on?tgt:X4.find(x=>!x.on&&!x.buf)||X4.find(x=>!x.on);tgt=null;d?load(d,t):toast('Decks C and D are playing. Stop one first.')};r.appendChild(nm);
   ['C','D'].forEach(L=>{const b=document.createElement('button');b.type='button';b.className='sg';b.textContent=L;b.setAttribute('aria-label','Load '+t.title+' into Deck '+L);const c=byL(L).c;b.style.color=c;b.style.borderColor=c;b.onclick=()=>{tgt=byL(L);load(tgt,t)};r.appendChild(b)});pl.appendChild(r)});if(!pl.children.length)pl.textContent='No tracks found.'}
 pi.addEventListener('input',list);{let ln=-1;const rf=()=>{if(box.classList.contains('hid')||pi.value)return;if(ln!==library.length){ln=library.length;list()}};setInterval(rf,1200);setTimeout(rf,0)}
 box.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const d=byL(b.closest('.dk4').dataset.k),a=b.dataset.x;
@@ -4646,8 +4649,9 @@ const lst=$('#list');if(lst){let busy=0;const add=()=>{if(busy)return;busy=1;lst
  lst.addEventListener('click',e=>{const b=e.target.closest('.d4[data-t4]');if(!b)return;e.stopPropagation();const t=library.find(x=>String(x.id)===b.dataset.t4);if(t)load(byL(b.dataset.l4),t)},true)}
 /* AI DJ / Party Mode: when it starts, show all four decks (A, B, C, D) */
 {const s4=document.createElement('style');s4.textContent='body.ai4 #d34{display:block!important}html.emb body.vdj.ai4 #d34[open]{max-height:none!important;overflow:visible!important}body.ai4 #d34 .g4{grid-template-columns:1fr 1fr!important}#d34 .dk4.dropT{outline:3px solid var(--c);box-shadow:0 0 18px var(--c)}';document.head.appendChild(s4)}
-try{if(typeof aiToggle==='function'){const _ait=aiToggle;aiToggle=function(){const was=!!ai;const r=_ait.apply(this,arguments);if(!was&&ai){show34(true);box.open=true;document.body.classList.add('ai4');setTimeout(()=>{const dk=document.getElementById('decks');if(dk)try{dk.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},250)}else if(was&&!ai){document.body.classList.remove('ai4')}return r}}}catch(e){console.warn('AI DJ C/D hook failed',e)}
-window.__d4={decks:X4,load:(L,t)=>load(byL(L),t),show:show34};
+try{if(typeof aiToggle==='function'){const _ait=aiToggle;aiToggle=function(){const was=!!ai;const r=_ait.apply(this,arguments);if(!was&&ai&&pro4()){show34(true);box.open=true;document.body.classList.add('ai4');setTimeout(()=>{const dk=document.getElementById('decks');if(dk)try{dk.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},250)}else if(was&&!ai){document.body.classList.remove('ai4')}return r}}}catch(e){console.warn('AI DJ C/D hook failed',e)}
+window.__d4={decks:X4,load:(L,t)=>{if(!pro4()){ask4();return}return load(byL(L),t)},show:show34};
+addEventListener('storage',e=>{if(!e.key||e.key==='yaps_premium'){if(!pro4())X4.forEach(d=>{if(d.on)d.el.querySelector('[data-x=play]').click()});show34(!box.classList.contains('hid'))}});
 }catch(err){console.warn('4-deck module failed',err)}})();
 
 
@@ -5657,28 +5661,13 @@ html body nav#mainNav:not(#_x){background-color:var(--bg)!important;background-i
 html body nav#mainNav:not(#_x) .sidebar-footer{background:var(--bg)!important;border-top:1px solid var(--border)!important}
 </style>
 <style id="fit4Decks">
-/* 4-DECK FIT: when decks C and D are shown, A · B · C · D (with the mixer) fit on one screen with no scrolling */
-html body.vdj main:has(#d34:not(.hid)) > #decks{order:-7!important;position:static!important;flex:none!important;gap:6px!important;padding-bottom:0!important}
+/* 4-DECK FIT: when decks C and D are shown, A · B · C · D (with the mixer) fit on one screen with no scrolling */.ab-keep-off{order:-7!important;position:static!important;flex:none!important;gap:6px!important;padding-bottom:0!important}
 html body.vdj main:has(#d34:not(.hid)) > #d34{order:-6!important;flex:none!important;margin:0!important;max-height:none!important;overflow:visible!important}
 html body.vdj main:has(#d34:not(.hid)) > #vdock{order:-5!important}
 html body.vdj main:has(#d34:not(.hid)) > #d34 > summary{display:none!important}
-html body.vdj main:has(#d34:not(.hid)) #d34 .g4{padding:0!important;gap:6px!important;grid-template-columns:1fr 1fr!important}
-html body.vdj main:has(#d34:not(.hid)) > #decks{min-height:0!important;height:auto!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck,html body.vdj main:has(#d34:not(.hid)) #decks .mix{min-height:0!important;height:auto!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl,html body.vdj main:has(#d34:not(.hid)) #d34 .sl{min-height:0!important;height:auto!important}
-/* mixer: crossfader + master only */
-html body.vdj main:has(#d34:not(.hid)) .mix{padding:6px 8px!important;min-height:0!important}
-html body.vdj main:has(#d34:not(.hid)) .mix h3,html body.vdj main:has(#d34:not(.hid)) .mix .mx{display:none!important}
-html body.vdj main:has(#d34:not(.hid)) .mix .cf button{margin-top:4px!important;padding:5px 10px!important}
-/* decks A / B: one slim row of controls, no jog wheel */
-html body.vdj main:has(#d34:not(.hid)) #decks .deck{padding:5px 6px!important;min-height:0!important;border-radius:12px!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck .jog{display:none!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl{display:grid!important;grid-template-columns:minmax(0,1fr) 40px 40px!important;grid-template-areas:"btn pit vol"!important;gap:6px!important;padding:2px 0 0!important;align-items:center}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:40px 40px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck canvas{height:22px!important;margin:0!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl input.v{height:48px!important}
-html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl output,html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl .sm{display:none!important}
-html body.vdj main:has(#d34:not(.hid)) .deck .art{width:34px!important;height:34px!important}
+html body.vdj main:has(#d34:not(.hid)) #d34 .g4{padding:0!important;gap:6px!important;grid-template-columns:1fr 1fr!important}.ab-keep-off{min-height:0!important;height:auto!important}.ab-keep-off{min-height:0!important;height:auto!important}html body.vdj main:has(#d34:not(.hid)) #d34 .sl{min-height:0!important;height:auto!important}
+/* mixer: crossfader + master only */.ab-keep-off{padding:6px 8px!important;min-height:0!important}.ab-keep-off{display:none!important}.ab-keep-off{margin-top:4px!important;padding:5px 10px!important}
+/* decks A / B: one slim row of controls, no jog wheel */.ab-keep-off{padding:5px 6px!important;min-height:0!important;border-radius:12px!important}.ab-keep-off{display:none!important}.ab-keep-off{display:grid!important;grid-template-columns:minmax(0,1fr) 40px 40px!important;grid-template-areas:"btn pit vol"!important;gap:6px!important;padding:2px 0 0!important;align-items:center}.ab-keep-off{grid-template-columns:40px 40px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}.ab-keep-off{height:22px!important;margin:0!important}.ab-keep-off{height:48px!important}.ab-keep-off{display:none!important}.ab-keep-off{width:34px!important;height:34px!important}
 /* decks C / D: same slim size */
 html body.vdj main:has(#d34:not(.hid)) #d34 .dk4{padding:5px 6px!important}
 html body.vdj main:has(#d34:not(.hid)) #d34 .wfw{height:26px!important;margin:0 0 4px!important}
@@ -5689,50 +5678,24 @@ html body.vdj main:has(#d34:not(.hid)) #d34 .sl .sm{display:none!important}
 html body.vdj main:has(#d34:not(.hid)) #d34 .r4{margin:2px 0 0!important}
 html body.vdj main:has(#d34:not(.hid)) #d34 button{min-height:30px!important}
 /* PHONES (portrait): A B on top, crossfader strip under them, C D below */
-@media (max-width:700px) and (min-height:521px){
- html body.vdj main:has(#d34:not(.hid)) > #decks{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:none!important;gap:6px!important}
- html body.vdj main:has(#d34:not(.hid)) #deckA{grid-column:1;order:1;min-width:0}
- html body.vdj main:has(#d34:not(.hid)) #deckB{grid-column:2;order:2;min-width:0}
- html body.vdj main:has(#d34:not(.hid)) #decks .mix{grid-column:1/-1;order:3;display:grid!important;grid-template-columns:1fr;gap:2px;padding:4px 8px!important}
- html body.vdj main:has(#d34:not(.hid)) .mix .cf button{display:none!important}
- html body.vdj main:has(#d34:not(.hid)) .mix .cf,html body.vdj main:has(#d34:not(.hid)) .mix .mv{margin:0!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta span,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta i,html body.vdj main:has(#d34:not(.hid)) #decks .deck .art,html body.vdj main:has(#d34:not(.hid)) #d34 .art{display:none!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .info,html body.vdj main:has(#d34:not(.hid)) #d34 .info{grid-template-columns:minmax(0,1fr) auto!important;padding:0!important;gap:4px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta b,html body.vdj main:has(#d34:not(.hid)) #d34 .meta b{font-size:12px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .tm{font-size:10px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .tm em,html body.vdj main:has(#d34:not(.hid)) #d34 .tm em{font-size:9px!important;padding:0 4px!important;white-space:nowrap}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl,html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:minmax(0,1fr) 30px!important;grid-template-areas:"btn vol"!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl:has([data-a=pitch]){display:none!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .btns{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:3px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .btns .k{min-width:0!important;padding:6px 2px!important;font-size:11px!important;letter-spacing:0!important}
+@media (max-width:700px) and (min-height:521px){.ab-keep-off{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:none!important;gap:6px!important}.ab-keep-off{grid-column:1;order:1;min-width:0}.ab-keep-off{grid-column:2;order:2;min-width:0}.ab-keep-off{grid-column:1/-1;order:3;display:grid!important;grid-template-columns:1fr;gap:2px;padding:4px 8px!important}.ab-keep-off{display:none!important}.ab-keep-off{margin:0!important}html body.vdj main:has(#d34:not(.hid)) #d34 .art{display:none!important}html body.vdj main:has(#d34:not(.hid)) #d34 .info{grid-template-columns:minmax(0,1fr) auto!important;padding:0!important;gap:4px!important}html body.vdj main:has(#d34:not(.hid)) #d34 .meta b{font-size:12px!important}.ab-keep-off{font-size:10px!important}html body.vdj main:has(#d34:not(.hid)) #d34 .tm em{font-size:9px!important;padding:0 4px!important;white-space:nowrap}.ab-keep-off{grid-template-columns:minmax(0,1fr) 30px!important;grid-template-areas:"btn vol"!important}.ab-keep-off{display:none!important}.ab-keep-off{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:3px!important}.ab-keep-off{min-width:0!important;padding:6px 2px!important;font-size:11px!important;letter-spacing:0!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .btns4{grid-template-columns:1fr 1fr!important;grid-auto-rows:30px!important;gap:3px!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .k{min-height:30px!important;font-size:11px!important;padding:2px!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .sl:has([data-in=pitch]){display:none!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .r4 span{display:none}
- html body.vdj main:has(#d34:not(.hid)) #d34 .r4 button{min-width:0!important;padding:2px 6px!important;min-height:26px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .dhint{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .r4 button{min-width:0!important;padding:2px 6px!important;min-height:26px!important}.ab-keep-off{display:none!important}
  html body.vdj main:has(#d34:not(.hid)) > .rot{display:none!important}
 }
 
 /* PHONES (landscape / short screens): everything in two slim rows */
 @media (max-height:520px){
  html body.vdj main:has(#d34:not(.hid)) > .rot{display:none!important}
- html body.vdj main:has(#d34:not(.hid)){gap:4px!important;padding:4px 8px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .art,html body.vdj main:has(#d34:not(.hid)) #d34 .art,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta span,html body.vdj main:has(#d34:not(.hid)) #decks .deck .meta i,html body.vdj main:has(#d34:not(.hid)) #decks .deck .dhint,html body.vdj main:has(#d34:not(.hid)) #decks .deck .jog,html body.vdj main:has(#d34:not(.hid)) #d34 .r4 span{display:none!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck canvas,html body.vdj main:has(#d34:not(.hid)) #d34 .wfw{height:16px!important;margin:0 0 2px!important}
- html body.vdj main:has(#d34:not(.hid)) #d34 .wfw .tag,html body.vdj main:has(#d34:not(.hid)) #decks .deck .tag{width:20px!important;height:16px!important;font-size:11px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .info,html body.vdj main:has(#d34:not(.hid)) #d34 .info{padding:0!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .ctl,html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:minmax(0,1fr) 30px 30px!important;grid-template-areas:"btn pit vol"!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck.b .ctl{grid-template-columns:30px 30px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl input.v,html body.vdj main:has(#d34:not(.hid)) #d34 .sl input.v{height:32px!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl,html body.vdj main:has(#d34:not(.hid)) #d34 .sl{font-size:0!important;gap:0!important}
- html body.vdj main:has(#d34:not(.hid)) #decks .deck .sl i,html body.vdj main:has(#d34:not(.hid)) #d34 .sl i{display:none}
- html body.vdj main:has(#d34:not(.hid)) .mix{padding:4px 8px!important;display:grid!important;align-content:center;gap:4px}
- html body.vdj main:has(#d34:not(.hid)) .mix .cf button{display:none!important}
+ html body.vdj main:has(#d34:not(.hid)){gap:4px!important;padding:4px 8px!important}html body.vdj main:has(#d34:not(.hid)) #d34 .art,html body.vdj main:has(#d34:not(.hid)) #d34 .r4 span{display:none!important}html body.vdj main:has(#d34:not(.hid)) #d34 .wfw{height:16px!important;margin:0 0 2px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .wfw .tag{width:20px!important;height:16px!important;font-size:11px!important}html body.vdj main:has(#d34:not(.hid)) #d34 .info{padding:0!important}.ab-keep-off{grid-template-columns:minmax(0,1fr) 30px 30px!important;grid-template-areas:"btn pit vol"!important}.ab-keep-off{grid-template-columns:30px 30px minmax(0,1fr)!important;grid-template-areas:"vol pit btn"!important}html body.vdj main:has(#d34:not(.hid)) #d34 .sl input.v{height:32px!important}html body.vdj main:has(#d34:not(.hid)) #d34 .sl{font-size:0!important;gap:0!important}html body.vdj main:has(#d34:not(.hid)) #d34 .sl i{display:none}.ab-keep-off{padding:4px 8px!important;display:grid!important;align-content:center;gap:4px}.ab-keep-off{display:none!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .btns4{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:28px!important;gap:3px!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .k,html body.vdj main:has(#d34:not(.hid)) #d34 button{min-height:26px!important;padding:2px 4px!important;font-size:11px!important}
  html body.vdj main:has(#d34:not(.hid)) #d34 .r4{margin:0!important}
- html body.vdj main:has(#d34:not(.hid)) #d34 .dk4,html body.vdj main:has(#d34:not(.hid)) #decks .deck{padding:4px 6px!important}
+ html body.vdj main:has(#d34:not(.hid)) #d34 .dk4{padding:4px 6px!important}
 }
 </style>
 <style id="deck34Mixer">
@@ -5863,12 +5826,7 @@ html body nav#mainNav:not(#_a):not(#_b) .sidebar-label{color:#7f8fc4!important}
 <style id="dockBetweenDecks">
 /* 4 decks open: the tool buttons (Sources, Sampler, Pads, Loop, Cues ...) sit between A·B and C·D */
 html body.vdj main:has(#d34:not(.hid)):not(#_x) > #vdock{order:-6!important;position:static!important;flex:none!important;margin:0!important}
-html body.vdj main:has(#d34:not(.hid)):not(#_x) > #d34{order:-5!important}
-</style>
-<style id="deck4Panels">
-html body.vdj.vdj main:has(#d34:not(.hid)):not(#_x) #decks .deck .ctl{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:4px 8px!important}
-html body.vdj.vdj main:has(#d34:not(.hid)):not(#_x) #decks .deck .jog{display:flex!important;order:-1;flex:0 0 100%!important;height:auto!important;aspect-ratio:auto!important;justify-content:center;margin:0!important;min-height:0!important}
-html body.vdj.vdj main:has(#d34:not(.hid)):not(#_x) #decks .deck .disc,#d34 .d4disc{display:block!important;width:clamp(46px,8vh,84px)!important;height:clamp(46px,8vh,84px)!important}
+html body.vdj main:has(#d34:not(.hid)):not(#_x) > #d34{order:-5!important}.ab-keep-off{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:4px 8px!important}.ab-keep-off{display:flex!important;order:-1;flex:0 0 100%!important;height:auto!important;aspect-ratio:auto!important;justify-content:center;margin:0!important;min-height:0!important}#d34 .d4disc{display:block!important;width:clamp(46px,8vh,84px)!important;height:clamp(46px,8vh,84px)!important}
 #d34 .d4disc{position:relative;margin:2px auto 4px;border-radius:50%;border:2px solid var(--dc);background:conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.28) 55deg,transparent 75deg 220deg,rgba(255,255,255,.18) 235deg,transparent 255deg),repeating-radial-gradient(circle,#0b0c14 0 2px,#1d2030 3px 4px);box-shadow:0 0 14px -4px var(--dc)}
 #d34 .d4disc i{position:absolute;inset:31%;border-radius:50%;background:var(--dc);color:#06030d;font:900 9px/1 Archivo,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}
 #slot34{display:none}
@@ -5911,15 +5869,14 @@ if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
 <style id="deck4OneScreen">
-html.one4,html.one4 body{overflow:hidden!important}
-html.one4 body.vdj main{overflow:hidden!important;gap:5px!important;padding-bottom:4px!important}
+html.one4 body.vdj main{overflow:auto!important;gap:5px!important;padding-bottom:4px!important}
 html.one4 body.vdj main>:not(#decks):not(#vdock):not(#d34){display:none!important}
 html.one4 #d34>summary,html.one4 #d4pick{display:none!important}
 html.one4 body #d34 .g4 .mix34.has{min-height:0!important;overflow:hidden!important;gap:3px}
 html.one4 #d34 .mix34.has #slot34{min-height:0!important;flex:1 1 0!important}
 html.one4 #d34 .mix34.has .cf{display:block!important;flex:none}
 html.one4 #slot34 #libd{border:0!important;padding:2px!important;height:auto!important}
-html.one4 #slot34 #list{max-height:none!important;overflow:visible!important}
+html.one4 #slot34{overflow:auto!important}html.one4 #slot34 #list{max-height:none!important;overflow:visible!important}
 html.one4 #vdock #t34{position:static!important;flex:0 0 auto!important;min-width:64px!important;margin:0!important;box-shadow:none!important}
 html.one4 .deck.over4,html.one4 .dk4.over4{outline:3px dashed #19e68c;outline-offset:-3px}
 @media (max-width:700px) and (min-height:521px){html.one4 body #d34 .g4{grid-template-rows:auto minmax(0,1fr)!important}}
@@ -5934,17 +5891,10 @@ function start(){
   var l=document.getElementById('libd'),b=dock.querySelector('[data-vp=sources]');
   if(on&&!dismissed&&!document.body.dataset.vp&&b&&(!l.open||!slot.contains(l)))b.click();
  }
- function fit(){
+ function fit(){ /* no zoom, so Decks A and B keep their size; the page scrolls down to C and D */
   if(!on)return;
-  main.style.zoom='';main.style.height='';g4.style.height='';window.scrollTo(0,0);main.scrollTop=0;
-  var tall=innerWidth<=700&&innerHeight>520,top=main.getBoundingClientRect().top,avail=innerHeight-top;
-  slot.style.display='none';
-  var cards=[].slice.call(g4.querySelectorAll('.dk4'));g4.style.alignItems='start';
-  var need=Math.max.apply(null,cards.map(function(c){return c.getBoundingClientRect().bottom}))-top+10+(tall?210:0);
-  g4.style.alignItems='';slot.style.display='';
-  var z=Math.min(1,avail/need);
-  main.style.zoom=z;main.style.height=(avail/z)+'px';
-  g4.style.height=Math.max(0,(innerHeight-g4.getBoundingClientRect().top-6)/z)+'px';
+  main.style.zoom='';main.style.height='';
+  g4.style.height=Math.max(innerWidth<=700?680:440,innerHeight-g4.getBoundingClientRect().top-6)+'px';
  }
  function mode(){
   var v=!d34.classList.contains('hid');if(v===on)return;on=v;R.classList.toggle('one4',v);
@@ -5972,4 +5922,126 @@ function start(){
 if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
+<style id="deckFlame">
+/* DECK FLAME: images/deck-flame.gif behind Deck A and Deck B (dark mode). The dark shade on top keeps labels readable. */
+html:not([data-mode="light"]) body.vdj #decks .deck{background:linear-gradient(180deg,rgba(5,7,18,.72),rgba(5,7,18,.42)) padding-box,url("images/deck-flame.gif") center bottom/cover no-repeat padding-box,linear-gradient(#080a16,#080a16) padding-box,linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 18%,transparent) 55%,var(--ac)) border-box!important}
+</style>
+<style id="libBare">
+/* NO OUTER BOX: the SELECT MUSIC frame and title are gone so the three boxes get the space; search, more and close stay in a slim row */
+html body.vdj #libd.inl[open]{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin-top:2px!important;row-gap:4px!important}
+html body.vdj #libd.inl[open]::before,html body.vdj #libd.inl[open]::after{display:none!important}
+html body.vdj #libd.inl>.lh b{display:none!important}
+html body.vdj #libd.inl>.lh{justify-content:flex-end;margin:0!important;padding:0!important}
+html body.vdj #libd.inl .x,html body.vdj #libd.inl #libSrch,html body.vdj #libd.inl #libMore{min-height:0!important;height:30px!important;min-width:34px!important;padding:0 8px!important}
+</style>
+<style id="deck34SameAsAB">
+/* DECKS C · D: same box size and design as A · B (tablet / desktop) */
+@media (min-width:701px) and (min-height:521px){
+#d34#d34#d34 .g4{align-items:start!important}
+#d34#d34#d34 .mix34{align-self:stretch}
+#d34#d34#d34 .dk4{--ac:var(--c);height:var(--abH,285px);box-sizing:border-box;position:relative;overflow:hidden;
+ display:grid!important;grid-template-columns:52px minmax(0,1fr) 40px 40px;grid-template-rows:auto auto minmax(0,1fr) auto;
+ grid-template-areas:"wf wf wf wf" "in in in in" "side jog pit vol" "btn btn btn btn";column-gap:4px;padding:0!important;
+ border:2px solid transparent!important;border-radius:20px!important;
+ background:linear-gradient(180deg,#151a36,#080a16) padding-box,linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 18%,transparent) 55%,var(--c)) border-box!important;
+ box-shadow:0 0 28px -8px var(--gl),inset 0 1px 0 rgba(255,255,255,.07)}
+html:not([data-mode="light"]) #d34#d34#d34 .dk4{background:linear-gradient(180deg,rgba(5,7,18,.72),rgba(5,7,18,.42)) padding-box,url("images/deck-flame.gif") center bottom/cover no-repeat padding-box,linear-gradient(#080a16,#080a16) padding-box,linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 18%,transparent) 55%,var(--c)) border-box!important}
+html[data-mode="light"] #d34#d34#d34 .dk4{background:linear-gradient(180deg,#fff,#eaf1fc) padding-box,linear-gradient(135deg,var(--c),var(--c)) border-box!important}
+#d34#d34#d34 .wfw{grid-area:wf;height:34px!important;margin:8px 8px 0!important;border-radius:14px}
+#d34#d34#d34 .dk4.d .wfw{flex-direction:row-reverse}
+#d34#d34#d34 .wfw .tag{width:20px!important;height:auto!important;font-size:12px!important}
+#d34#d34#d34 .info{grid-area:in;margin:4px 6px 0;padding:2px 8px!important}
+#d34#d34#d34 .dk4.empty .info{grid-template-columns:minmax(0,1fr) auto;outline:2px dashed color-mix(in srgb,var(--c) 55%,transparent);border-radius:14px;text-align:center;cursor:pointer}
+#d34#d34#d34 .dk4.empty .art{display:none!important}
+#d34#d34#d34 .dk4.empty .meta::after{content:"Tap here to choose a song";display:block;font:800 13px var(--sans,sans-serif);color:var(--c);text-decoration:underline}
+#d34#d34#d34 .art{width:26px!important;height:26px!important}
+#d34#d34#d34 .ctl4,#d34#d34#d34 .r4:not(.eqr){display:contents!important}
+#d34#d34#d34 .d4disc{grid-area:jog;place-self:center;width:84px!important;height:84px!important;margin:0!important;border-width:4px;box-shadow:0 0 22px -2px var(--gl),inset 0 0 26px rgba(0,0,0,.9)}
+#d34#d34#d34 .sl{align-self:center;height:auto!important;font-size:10px!important;gap:2px!important}
+#d34#d34#d34 .sl:has([data-in=pitch]){grid-area:pit}
+#d34#d34#d34 .sl:has([data-in=vol]){grid-area:vol}
+body.beginner #d34#d34#d34 .sl:has([data-in=pitch]){display:none}
+#d34#d34#d34 .dk4.c .sl:has([data-in=vol]){margin-right:8px}#d34#d34#d34 .dk4.d .sl:has([data-in=vol]){margin-left:8px}
+#d34#d34#d34 .sl input.v{height:62px!important;width:20px!important}
+#d34#d34#d34 .r4:not(.eqr)>span{display:none}
+/* EQ + crossfader assign: slim stack beside the platter */
+#d34#d34#d34 .r4:not(.eqr)>button{grid-area:side;justify-self:center;width:42px;min-height:22px!important;height:22px;padding:0!important;font-size:10px!important}
+#d34#d34#d34 .r4>[data-x=eq]{align-self:start;margin-top:4px}
+#d34#d34#d34 .r4>[data-v=L]{align-self:start;margin-top:30px}
+#d34#d34#d34 .r4>[data-v=T]{align-self:start;margin-top:56px}
+#d34#d34#d34 .r4>[data-v=R]{align-self:start;margin-top:82px}
+#d34#d34#d34 .dk4.d{grid-template-columns:40px 40px minmax(0,1fr) 52px;grid-template-areas:"wf wf wf wf" "in in in in" "vol pit jog side" "btn btn btn btn"}
+#d34#d34#d34 .btns4{grid-area:btn;display:flex!important;gap:4px!important;margin:0 8px 8px;padding:4px;border-radius:16px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.06)}
+#d34#d34#d34 .btns4 .k{flex:1;height:28px;min-height:28px!important;padding:2px!important;font:800 11.5px var(--sans,sans-serif)!important;letter-spacing:.1em;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+#d34#d34#d34 .btns4 .k.pl{flex:1.7;color:#06030d;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 0 18px var(--gl)}
+#d34#d34#d34 .eqr{position:absolute;left:8px;right:8px;bottom:50px;margin:0!important;padding:6px 8px;border-radius:12px;background:rgba(5,7,18,.95);color:#eef3ff;z-index:3;gap:4px}
+/* keep A·B and C·D together: the toolbar goes below all four decks */
+html body.vdj main:has(#d34:not(.hid)):not(#_x):not(#_y) > #d34{order:-6!important}
+html body.vdj main:has(#d34:not(.hid)):not(#_x):not(#_y) > #vdock{order:-5!important}
+#d34#d34#d34 .g4{height:var(--abH,285px)!important}
+#d34#d34#d34 .mix34{height:var(--abH,285px);box-sizing:border-box}
+#d34#d34#d34{border:0;background:none}
+}
+</style>
+<script>
+(function(){
+function start(){
+ var a=document.getElementById('deckA'),box=document.getElementById('d34');
+ if(!a||!box||!box.querySelector('.d4disc')){setTimeout(start,250);return}
+ /* copy Deck A's height to C and D */
+ function size(){if(a.offsetHeight>100)box.style.setProperty('--abH',a.offsetHeight+'px')}
+ new ResizeObserver(size).observe(a);size();
+ /* empty deck: dashed "choose a song" panel like A and B */
+ box.querySelectorAll('.dk4').forEach(function(d){
+  var t=d.querySelector('[data-t]');
+  function mark(){d.classList.toggle('empty',t.textContent==='Empty deck')}
+  new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});mark();
+  d.querySelector('.info').addEventListener('click',function(){if(d.classList.contains('empty'))d.querySelector('[data-x=load]').click()});
+ });
+}
+if(document.readyState==='complete')start();else addEventListener('load',start);
+})();
+</script>
+<style id="dockSameSize">
+/* opening C·D must not change the size of the toolbar buttons */
+html.one4 body.vdj #vdock#vdock{height:35px!important;min-height:35px!important;align-items:center}
+html.one4 body.vdj #vdock#vdock button,html.one4 body.vdj #vdock#vdock #t34{height:29px!important;min-height:29px!important;max-height:29px!important;align-self:center}
+</style>
+<script id="tapDragLoad">
+/* Song rows: no A/B/C/D buttons. Drag a song onto a deck, or tap it to load a deck that is not playing.
+   The buttons stay in the page, hidden, because drag and tap use them to load. */
+(function(){
+const list=document.getElementById('list');if(!list)return;
+const css=document.createElement('style');
+css.textContent='#list .ld[data-d],#list .ld[data-act="A"],#list .ld[data-act="B"],#list .ld.d4,#d4pick .sg{display:none!important}#list .it{cursor:grab}';
+document.head.appendChild(css);
+const decks=()=>D.slice(0,2).concat(window.__d4?__d4.decks:[]);
+window.__deckBusy=L=>decks().some(d=>d.L===L&&d.on);
+const shown=L=>{if(L==='A'||L==='B')return true;const b=document.getElementById('d34');return !!b&&!b.classList.contains('hid')};
+let last='',x=0,y=0,t0=0,moved=false;
+function tapLoad(row){
+  const free=decks().filter(d=>shown(d.L)&&!d.on).sort((a,b)=>(a.L===last)-(b.L===last)||!!a.buf-!!b.buf);
+  if(!free.length){toast('All decks are playing. Stop one first.');return}
+  const btnFor=L=>row.querySelector('.ld[data-d="'+L+'"],.ld[data-act="'+L+'"],.d4[data-l4="'+L+'"]');
+  const pick=free.find(d=>btnFor(d.L));   /* device songs and saved mixes can only go to A or B */
+  if(!pick){toast('Decks A and B are playing. Stop one to load this.');return}
+  const L=pick.L,btn=btnFor(L);
+  last=L;btn.click();
+}
+list.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY;t0=Date.now();moved=false},true);
+list.addEventListener('pointermove',e=>{if(e.buttons&&Math.hypot(e.clientX-x,e.clientY-y)>8)moved=true},true);
+list.addEventListener('click',e=>{
+  const row=e.target.closest('.it');
+  if(!row||e.target.closest('button,a,input,select,label')||moved||Date.now()-t0>250&&e.detail)return;
+  tapLoad(row);
+});
+list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();e.stopPropagation();tapLoad(e.target)}});
+const focusable=()=>list.querySelectorAll('.it').forEach(r=>r.tabIndex=0);
+new MutationObserver(focusable).observe(list,{childList:true,subtree:true});focusable();
+})();
+</script>
+<style id="deckRowSplit">
+/* When C and D are open, a divider row sets them apart from Decks A and B. */
+html body #d34:not(.hid)::before{content:"DECKS C · D";display:flex!important;align-items:center;justify-content:center;gap:12px;width:100%;flex:none;grid-column:1/-1;box-sizing:border-box;height:34px;margin:10px 0 8px;border-block:1px solid rgba(255,176,32,.55);background:linear-gradient(90deg,rgba(255,176,32,.2),rgba(255,176,32,.04) 35%,rgba(255,79,163,.04) 65%,rgba(255,79,163,.2));font:800 12px 'Archivo Narrow',sans-serif;letter-spacing:.3em;color:var(--tx2,#cfd6ee)}
+</style>
 </body></html>
