@@ -624,7 +624,7 @@ body {
 /* ── PERFORMANCE: off-screen pages skip layout & paint ── */
 .page:not(.active) { content-visibility: auto; }
 /* ── PERFORMANCE: GPU-promote key animated elements ── */
-.hero-slides { will-change: transform; }
+
 .toast { will-change: transform, opacity; }
 
 /* ── TOPBAR ── */
@@ -839,7 +839,6 @@ body {
   display: flex; height: 100%;
   width: 400%;
   transition: transform 1s cubic-bezier(0.77,0,0.18,1);
-  will-change: transform;
 }
 .hero-slide {
   width: 25%; position: relative; height: var(--hero-h, 220px);
@@ -7349,6 +7348,9 @@ html.yl-reveal #bottomNav,html.yl-reveal #player-bar{animation:ylIn .5s .26s eas
 }
 html[data-mode="light"] #yapsLoader .yl-xmas{color:#9a6500;text-shadow:0 1px 0 #fff}
 @media (prefers-reduced-motion:reduce){#yapsLoader .yl-mary,#yapsLoader .yl-xmas{animation:none!important}}
+/* Do not paint the app while the loader covers it */
+html.yl-busy #topbar,html.yl-busy #sidebar,html.yl-busy #main,html.yl-busy #bottomNav{visibility:hidden}
+#yapsLoader .yl-halo{display:none}
 /* Christmas background (all screens, in season) */
 #yapsLoader.yl-season{background:radial-gradient(ellipse 34% 46% at 50% 48%,rgba(0,4,40,.72),rgba(0,4,40,0) 100%),#0a1f9e url(images/christmas-bg.webp) 25% bottom/cover no-repeat}
 #yapsLoader.yl-season .yl-beams,#yapsLoader.yl-season .yl-floor,#yapsLoader.yl-season .yl-vig{display:none}
@@ -7389,6 +7391,8 @@ html[data-mode="light"] #yapsLoader.yl-season .yl-xmas{color:#ffd874;text-shadow
   // start the logo climb (force a style flush so the transition runs from the empty state)
   void el.offsetWidth;
   el.classList.add('yl-go');
+  el.classList.add('yl-lite');
+  root.classList.add('yl-busy');
 
   if (document.readyState === 'complete') loaded = true;
   else window.addEventListener('load', function () { loaded = true; check(); });
@@ -7405,6 +7409,7 @@ html[data-mode="light"] #yapsLoader.yl-season .yl-xmas{color:#ffd874;text-shadow
         ['search','renderSearch'], ['library','renderLibrary'], ['artists','renderArtistsPage'],
         ['explore','renderExplorePage'], ['podcasts','renderPodcastsPage'], ['events','renderEventsPage']],
       warmStarted = false, warmDone = false;
+  warmQueue.length = 0;   // pages now render when visited
 
   function warmNext() {
     if (finished) return;                       // loader already gone: each page renders when visited, as before
@@ -7495,6 +7500,7 @@ html[data-mode="light"] #yapsLoader.yl-season .yl-xmas{color:#ffd874;text-shadow
     setTimeout(function () {
       // two frames so the app underneath has painted before the loader fades off it
       requestAnimationFrame(function () { requestAnimationFrame(function () {
+        root.classList.remove('yl-busy');
         root.classList.add('yl-reveal');          // header, menu, content, bottom bar fade in in order
         el.classList.add('yl-hide');
         setTimeout(function () {
@@ -7879,7 +7885,7 @@ html[data-mode="light"] #yapsLoader.yl-season .yl-xmas{color:#ffd874;text-shadow
       <div class="sidebar-section sbn">
         <div class="sbn-group sbn-solo" data-g="home" data-pages="home"><div class="sbn-head" onclick="navigate('home')"><i class="fas fa-home sbn-ico"></i><span>Home</span></div></div>
         <div class="sbn-group" data-g="discover" data-pages="charts artists video new-videos trending-videos search"><div class="sbn-head" onclick="sbnToggle('discover')"><i class="fas fa-compass sbn-ico"></i><span>Discover</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="sa-trending" onclick="sapOpen('trending')"><span class="sbn-cv" style="--g1:#ff5722;--g2:#ff9800"><i class="fas fa-fire" aria-hidden="true"></i></span><span class="sbn-tx"><b>Trending Songs</b></span></div><div class="sbn-sub" data-pages="new-releases" onclick="nrpOpen()"><span class="sbn-cv" style="--g1:#00c6ff;--g2:#0072ff"><i class="fas fa-compact-disc" aria-hidden="true"></i></span><span class="sbn-tx"><b>New Releases</b></span></div><div class="sbn-sub" data-pages="charts" onclick="navigate('charts')"><span class="sbn-cv" style="--g1:#8e2de2;--g2:#4a00e0"><i class="fas fa-chart-line" aria-hidden="true"></i></span><span class="sbn-tx"><b>Top Charts</b></span></div><div class="sbn-sub" data-pages="artists" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f7971e;--g2:#e0a800"><i class="fas fa-microphone" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists</b></span></div><div class="sbn-sub" data-pages="video new-videos trending-videos" onclick="navigate('video')"><span class="sbn-cv" style="--g1:#ee0979;--g2:#ff6a00"><i class="fas fa-video" aria-hidden="true"></i></span><span class="sbn-tx"><b>Videos</b></span></div><div class="sbn-sub" data-pages="search" onclick="navigate('search')"><span class="sbn-cv" style="--g1:#11998e;--g2:#38ef7d"><i class="fas fa-search" aria-hidden="true"></i></span><span class="sbn-tx"><b>Search</b></span></div></div></div>
-        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-cv="ai" data-pages="" onclick="location.href='yaps-ai.html'"><span class="sbn-cv" style="--g1:#0b3d91;--g2:#00b4ff"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sbn-tx"><b>YAPS AI</b></span></div><div class="sbn-sub" data-pages="" onclick="openStudio()"><span class="sbn-cv" style="--g1:#1e3c72;--g2:#2a5298"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>DJ Studio</b></span></div><div class="sbn-sub" data-pages="" onclick="openSongCreator()"><span class="sbn-cv" style="--g1:#6a11cb;--g2:#2575fc"><i class="fas fa-music" aria-hidden="true"></i></span><span class="sbn-tx"><b>Song Creator</b></span></div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')"><span class="sbn-cv" style="--g1:#00b09b;--g2:#96c93d"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>Upload Music</b></span></div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')"><span class="sbn-cv" style="--g1:#f2994a;--g2:#f2c94c"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="sbn-tx"><b>Earnings</b></span></div></div></div>
+        <div class="sbn-group" data-g="studio" data-pages="upload earnings dashboard song-lab"><div class="sbn-head" onclick="sbnToggle('studio')"><i class="fas fa-sliders-h sbn-ico"></i><span>Studio</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-cv="ai" data-pages="ai-dj" onclick="navigate('ai-dj')"><span class="sbn-cv" style="--g1:#0b3d91;--g2:#00b4ff"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="sbn-tx"><b>YAPS AI</b></span></div><div class="sbn-sub" data-pages="" onclick="openStudio()"><span class="sbn-cv" style="--g1:#1e3c72;--g2:#2a5298"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>DJ Studio</b></span></div><div class="sbn-sub" data-pages="" onclick="openSongCreator()"><span class="sbn-cv" style="--g1:#6a11cb;--g2:#2575fc"><i class="fas fa-music" aria-hidden="true"></i></span><span class="sbn-tx"><b>Song Creator</b></span></div><div class="sbn-sub" data-pages="upload" onclick="navigate('upload')"><span class="sbn-cv" style="--g1:#00b09b;--g2:#96c93d"><i class="fas fa-cloud-upload-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>Upload Music</b></span></div><div class="sbn-sub" data-pages="earnings" onclick="navigate('earnings')"><span class="sbn-cv" style="--g1:#f2994a;--g2:#f2c94c"><i class="fas fa-coins" aria-hidden="true"></i></span><span class="sbn-tx"><b>Earnings</b></span></div></div></div>
         <div class="sbn-group" data-g="community" data-pages="communityhub community connect messages notifications"><div class="sbn-head" onclick="sbnToggle('community')"><i class="fas fa-users sbn-ico"></i><span>Community</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="communityhub" onclick="navigate('communityhub')"><span class="sbn-cv" style="--g1:#2193b0;--g2:#6dd5ed"><i class="fas fa-users" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Hub</b></span></div><div class="sbn-sub" data-pages="community" onclick="openCommunity({artist:'',c:''})"><span class="sbn-cv" style="--g1:#4776e6;--g2:#8e54e9"><i class="fas fa-stream" aria-hidden="true"></i></span><span class="sbn-tx"><b>Community Feed</b></span></div><div class="sbn-sub" data-pages="" onclick="openCommunity({artist:'',c:'yaps-connect'})"><span class="sbn-cv" style="--g1:#ff512f;--g2:#dd2476"><i class="fas fa-headphones" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listeners Hub</b></span></div><div class="sbn-sub" data-pages="" onclick="navigate('artists')"><span class="sbn-cv" style="--g1:#f12711;--g2:#f5af19"><i class="fas fa-star" aria-hidden="true"></i></span><span class="sbn-tx"><b>Artists &amp; DJs</b></span></div><div class="sbn-sub" data-pages="connect" onclick="navigate('connect')"><span class="sbn-cv" style="--g1:#355c7d;--g2:#6c5b7b"><i class="fas fa-user-friends" aria-hidden="true"></i></span><span class="sbn-tx"><b>Groups</b></span></div><div class="sbn-sub" data-pages="messages" onclick="navigate('messages')"><span class="sbn-cv" style="--g1:#0083b0;--g2:#00b4db"><i class="fas fa-comment-dots" aria-hidden="true"></i></span><span class="sbn-tx"><b>Messages</b></span></div><div class="sbn-sub" data-pages="notifications" onclick="navigate('notifications')"><span class="sbn-cv" style="--g1:#e44d26;--g2:#f09819"><i class="fas fa-bell" aria-hidden="true"></i></span><span class="sbn-tx"><b>Notifications</b></span></div></div></div>
         <div class="sbn-group" data-g="profile" data-pages="profile library device"><div class="sbn-head" onclick="sbnToggle('profile')"><i class="fas fa-user sbn-ico"></i><span>Profile</span><i class="fas fa-chevron-down sbn-car"></i></div><div class="sbn-kids"><div class="sbn-sub" data-pages="profile" onclick="navigate('profile')"><span class="sbn-cv" style="--g1:#314755;--g2:#26a0da"><i class="fas fa-user-circle" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Profile</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('liked')"><span class="sbn-cv" style="--g1:#e53935;--g2:#ff6f91"><i class="fas fa-heart" aria-hidden="true"></i></span><span class="sbn-tx"><b>Liked Songs</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('playlists')"><span class="sbn-cv" style="--g1:#7f00ff;--g2:#e100ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>My Playlists</b></span></div><div class="sbn-sub" data-pages="" onclick="_p2pGoToDownloads()"><span class="sbn-cv" style="--g1:#009245;--g2:#7bd36a"><i class="fas fa-download" aria-hidden="true"></i></span><span class="sbn-tx"><b>Downloads</b></span></div><div class="sbn-sub" data-pages="" onclick="openLibraryTab('history')"><span class="sbn-cv" style="--g1:#536976;--g2:#7a8fa0"><i class="fas fa-history" aria-hidden="true"></i></span><span class="sbn-tx"><b>Listening History</b></span></div><div class="sbn-sub" data-pages="" onclick="toggleQueue(); closeSidebar();"><span class="sbn-cv" style="--g1:#3a7bd5;--g2:#00d2ff"><i class="fas fa-list" aria-hidden="true"></i></span><span class="sbn-tx"><b>Play Queue</b></span></div><div class="sbn-sub" data-pages="device" onclick="navigate('device')"><span class="sbn-cv" style="--g1:#485563;--g2:#29323c"><i class="fas fa-mobile-alt" aria-hidden="true"></i></span><span class="sbn-tx"><b>On This Device</b></span></div><div class="sbn-sub" data-pages="" onclick="openEditProfileModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#614385;--g2:#516395"><i class="fas fa-user-edit" aria-hidden="true"></i></span><span class="sbn-tx"><b>Edit Profile</b></span></div><div class="sbn-sub" data-pages="" onclick="openSubscriptionModal(); closeSidebar();"><span class="sbn-cv" style="--g1:#b8860b;--g2:#ffd700"><i class="fas fa-crown" aria-hidden="true"></i></span><span class="sbn-tx"><b>Subscription</b></span></div></div></div>
       </div>
@@ -9416,7 +9422,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})(
           <div class="acct-group">Creator</div>
           <div class="acct-list" role="list">
           <button type="button" class="acct-card" style="--c:#f43f5e;--c2:#e040fb" onclick="navigate('notifications')"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span></span><span class="ac-title">Alerts</span><span class="ac-desc">Likes, follows and new releases.</span></button>
-          <button type="button" class="acct-card" style="--c:#19e68c;--c2:#8b5cf6" onclick="location.href='yaps-ai.html'"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span></span><span class="ac-title">YAPS AI</span><span class="ac-desc">Chat with your AI DJ.</span></button>
+          <button type="button" class="acct-card" style="--c:#19e68c;--c2:#8b5cf6" onclick="navigate('ai-dj')"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span></span><span class="ac-title">YAPS AI</span><span class="ac-desc">Chat with your AI DJ.</span></button>
           <button type="button" class="acct-card" style="--c:#22d3ee;--c2:#e040fb" onclick="openStudio()"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="9" r="2" fill="currentColor"/><circle cx="12" cy="15" r="2" fill="currentColor"/><circle cx="18" cy="8" r="2" fill="currentColor"/></svg></span></span><span class="ac-title">DJ Studio</span><span class="ac-desc">Build and publish your mixes.</span></button>
           <button type="button" class="acct-card" style="--c:#19e68c;--c2:#8b5cf6" onclick="openProducer()"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M12 5v14M19 5v14"/><rect x="3" y="8" width="4" height="3" rx="1" fill="currentColor"/><rect x="10" y="13" width="4" height="3" rx="1" fill="currentColor"/><rect x="17" y="7" width="4" height="3" rx="1" fill="currentColor"/></svg></span></span><span class="ac-title">Music Producer</span><span class="ac-desc">Make beats, record and export.</span></button>
           <button type="button" class="acct-card" style="--c:#8b5cf6;--c2:#22d3ee;display:none" data-mirror="nav-dashboard" onclick="navigate('dashboard')"><span class="ac-top"><span class="ac-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M11 20V5M17 20v-10"/><path d="M3 20h18"/></svg></span></span><span class="ac-title">Analytics</span><span class="ac-desc">Plays and audience stats.</span></button>
@@ -18102,7 +18108,22 @@ function _yv2MatchesCategory(genre, tags, cat) {
   return (genre || '').toLowerCase().includes(cat.toLowerCase()) || (tags || []).some(tg => tg.toLowerCase().includes(cat.toLowerCase()));
 }
 
+// Videos for songs marked New or Trending go first (new releases, then trending). Needs a youtubeId on the song.
+function _videosFromSongs() {
+  if (typeof tracks === 'undefined' || typeof _hasKind !== 'function') return;
+  const stamp = t => (typeof t.savedAt === 'number' ? t.savedAt : 0);
+  const newest = tracks.filter(t => t.youtubeId && _hasKind(t, 'New')).sort((a, b) => stamp(b) - stamp(a));
+  const hot = tracks.filter(t => t.youtubeId && _hasKind(t, 'Trending'));
+  const seen = new Set();
+  const first = [...newest, ...hot].filter(t => !seen.has(t.youtubeId) && seen.add(t.youtubeId))
+    .map(t => ({ trackId: t.id, title: t.title, artist: t.artist, youtubeId: t.youtubeId, views: t.plays, img: t.img }));
+  const rest = _trendingVideos.filter(v => !seen.has(v.youtubeId));
+  _trendingVideos.length = 0;
+  _trendingVideos.push(...first, ...rest);
+}
+
 function renderVideoBrowse() {
+  _videosFromSongs();
   _yv2RenderCats();
   _yv2RenderHero();
   _yv2RenderTrending();
@@ -23448,7 +23469,7 @@ function renderNewReleasesHomeRow() {
   row.innerHTML = ordered.map(({ t, i }) => `
     <div class="track-card" onclick="playTrack(${i})" style="cursor:pointer;min-width:145px;">
       <div class="tc-art" style="position:relative;border-radius:10px;overflow:hidden;">${_kindChip(t, 'New')}
-        <img src="${t.img}" alt="${t.title}" style="width:100%;aspect-ratio:1;object-fit:cover;" loading="lazy">
+        <img src="${t.img || window._yapsCover(t.title,t.artist)}" data-t="${_tvcEsc(t.title)}" data-a="${_tvcEsc(t.artist)}" onerror="window._yapsImgErr(this)" alt="${_tvcEsc(t.title)}" style="width:100%;aspect-ratio:1;object-fit:cover;" loading="lazy">
         <div class="tc-play"><i class="fas fa-play"></i></div>
       </div>
       <div class="tc-title" style="font-size:12px;font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${t.title}</div>
@@ -23476,6 +23497,7 @@ function _tvcFmt(n) {
 }
 
 function renderTrendingVideos() {
+  _videosFromSongs();
   const track = document.getElementById('tvcTrack');
   const dotsEl = document.getElementById('tvcDots');
   const wrap = document.getElementById('tvcWrap');
@@ -39316,6 +39338,26 @@ html body #page-ai-dj#page-ai-dj .yai-composer{display:flex;align-items:center;g
 html body #page-ai-dj#page-ai-dj .yai-composer input{flex:1;min-width:0;background:none;border:0;outline:0}
 html body #page-ai-dj#page-ai-dj .yai-composer:focus-within{border-color:var(--accent)}
 html body #page-ai-dj#page-ai-dj .yai-composer button{flex:none;width:42px;height:42px;border-radius:50%}
+</style>
+<style id="yaps-song-cards">
+/* the full-card tap button must stay see-through (theme button colours were hiding covers and titles) */
+html body button.nrp-open.nrp-open.nrp-open{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body button.nrp-open.nrp-open.nrp-open::before,html body button.nrp-open.nrp-open.nrp-open::after{content:none!important}
+/* Popular Playlists style: coloured square, round cover, caption below */
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n){grid-column:auto;background:none;border:0;box-shadow:none;padding:0}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-art{--bg:#d4f56b;width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;background:var(--bg);container-type:inline-size;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+2) .nrp-art{--bg:#ff6f5e}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+3) .nrp-art{--bg:#b8a6ff}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+4) .nrp-art{--bg:#ffd166}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+5) .nrp-art{--bg:#6fe0c0}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+6) .nrp-art{--bg:#ff9ccc}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n+7) .nrp-art{--bg:#8cc8ff}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(8n) .nrp-art{--bg:#f5a35c}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-art img{position:absolute;left:14%;top:17%;width:72%;height:72%;border-radius:50%;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-art::before{content:"SONG";position:absolute;right:5cqw;top:6cqw;left:auto;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#101010;font-size:6.2cqw;font-weight:900;letter-spacing:.18em;z-index:2}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-art::after{content:"\266A";position:absolute;inset:auto;left:5cqw;top:5cqw;width:11cqw;height:11cqw;border-radius:50%;background:#101010;color:#fff;display:grid;place-items:center;font-size:7cqw;z-index:2}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-play{right:6px;bottom:6px;top:auto;width:44px;height:44px;font-size:15px;background:#fff;color:#101010}
+html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-badge{top:auto;bottom:8px;left:8px}
 </style>
 </body>
 </html>
