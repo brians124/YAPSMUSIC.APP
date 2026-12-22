@@ -8109,6 +8109,14 @@ function sbnMark(page){
       </div>
       <!-- Progress bar -->
       <div class="hero-progress"><div id="hero-progress-bar"></div></div>
+      <!-- Mary, right of the hero, behind the YAPS AI circle (1 Dec to 6 Jan) -->
+      <style>
+        .hero-mary{display:none;position:absolute;right:6px;bottom:0;height:96%;aspect-ratio:516/780;z-index:2;pointer-events:none;
+          background:url(images/mary.webp) center bottom/contain no-repeat;filter:drop-shadow(0 0 16px rgba(255,205,90,.4))}
+        .hero-mary.in-season{display:block}
+      </style>
+      <div class="hero-mary" id="heroMary" aria-hidden="true"></div>
+      <script>(function(){var n=new Date(),m=n.getMonth();if(m===11||(m===0&&n.getDate()<=6))document.getElementById('heroMary').classList.add('in-season');})();</script>
       <!-- AI DJ floating orb -->
       <div class="hero-ai-dj-btn" onclick="heroChatOpen()" title="Chat with YAPS AI" role="button" tabindex="0" onkeydown="if(event.key==='Enter')heroChatOpen()">
         <div class="hero-ai-dj-inner">
@@ -9187,15 +9195,18 @@ a.djx-row{color:inherit;text-decoration:none}
     <section class="page" id="page-communityhub" aria-label="Community">
       <div class="hx-wrap">
         <header class="hx-head"><span class="hx-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 6M18 14c2 .6 3.5 2.3 3.5 5"/></svg></span><div><h2>Community</h2><p>Meet listeners, artists and DJs. Talk about the music you love.</p></div></header>
-        <div class="profile-actions hx-actions" id="hxActions"></div>
+        <h3 class="cm-h">Places to hang out</h3>
+        <div class="cm-places" id="hxActions"></div>
+        <h3 class="cm-h">People</h3>
+        <!-- NEW ON YAPS / PEOPLE YOU MAY KNOW (moved here from Profile) -->
+        <div class="pymk-wrap" id="profile-list"></div>
+        <h3 class="cm-h">Your year</h3>
         <!-- YAPS WRAPPED (same card as on Profile) -->
         <div class="wr-card" id="wrCard" onclick="openWrapped()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWrapped();}">
           <span class="wr-card-ico"><i class="fas fa-headphones"></i></span>
           <span class="wr-card-txt"><b>Your YAPS Wrapped</b><span id="wrCardSub">Your year in music, ready to share</span></span>
           <i class="fas fa-chevron-right wr-card-go"></i>
         </div>
-        <!-- NEW ON YAPS / PEOPLE YOU MAY KNOW (moved here from Profile) -->
-        <div class="pymk-wrap" id="profile-list"></div>
       </div>
     </section>
 
@@ -24196,7 +24207,7 @@ function sendCommentsDrawer() {
 function _renderCommentsList(items) {
   const list = document.getElementById('yv-comments-list');
   if (!items.length) {
-    list.innerHTML = `<div style="padding:30px;text-align:center;color:var(--dim);">No comments yet, be the first!</div>`;
+    list.innerHTML = `<div style="padding:30px;text-align:center;color:var(--dim);"><i class="far fa-comments" style="display:block;font-size:34px;margin-bottom:10px;color:var(--accent)"></i>No comments yet. Say what you think of this one.</div>`;
     return;
   }
   list.innerHTML = items.map(c => `
@@ -24207,8 +24218,8 @@ function _renderCommentsList(items) {
         <div class="yv-comment-text">${_escHtml(c.text)}</div>
         <div class="yv-comment-meta">
           <span>${c.time}</span>
-          ${c.likes != null ? `<span class="yv-comment-like" onclick="showToast('Liked comment')">${c.likes} likes</span>` : ''}
-          <span style="cursor:pointer" onclick="showToast('Replying…')">Reply</span>
+          ${c.likes != null ? `<span class="yv-comment-like" >${c.likes} likes</span>` : ''}
+          <span style="cursor:pointer" onclick="ycbReply(this)">Reply</span>
         </div>
       </div>
     </div>
@@ -34380,17 +34391,17 @@ window.openCommunity = function (o) {
 /* EVERY button / chip / pill shares the Upgrade button look (theme-aware like .sub-btn-primary).
    Left alone: icon-only round controls, big card-style rows, destructive (danger/warn/bad) and disabled buttons.
    Chips & tabs keep a white ring on the selected one so the current choice is still visible. */
-html :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
+html :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
 html :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled){background:var(--accent);color:#fff;border-color:transparent}
-html:not([data-theme]) :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
+html:not([data-theme]) :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
 html:not([data-theme]) :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled){background:var(--neon-btn);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:transparent;box-shadow:0 0 0 2px rgba(139,92,246,.25),0 6px 22px rgba(139,92,246,.35)}
-html:not([data-theme]) :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
+html:not([data-theme]) :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
 html:not([data-theme]) :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):hover{background:var(--neon-btn);color:#fff;border-color:transparent;filter:brightness(1.12)}
-html[data-theme="aurora"] :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
+html[data-theme="aurora"] :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled),
 html[data-theme="aurora"] :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled){background:var(--aurora-btn);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);border-color:transparent;box-shadow:0 0 0 2px rgba(139,92,246,.25),0 6px 22px rgba(139,92,246,.35)}
-html[data-theme="aurora"] :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
+html[data-theme="aurora"] :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
 html[data-theme="aurora"] :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):hover{background:var(--aurora-btn);color:#fff;border-color:transparent;filter:brightness(1.12)}
-html :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
+html :is(.sub-btn,.hero-btn,.qv-see-all,.btn-ghost,.btn-primary,.cn-btn,.p2p-btn,.djx-btn,.rel-btn,.hib-btn,.lib-pl-btn,.oos-btn,.ud-browse-btn,.evp-btn,.pdp-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.btn-upload-tiktok,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-rename-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv-follow-btn,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.acf-follow-btn,.settings-btn-row.pri):not(.danger):not(.warn):not(.bad):not(.on):not(.following):not(:disabled):hover,
 html :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):hover{color:#fff;border-color:transparent}
 html :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):is(.active,.on,.sel,.selected,.is-active,[aria-selected="true"],[aria-pressed="true"]):not(.danger):not(:disabled){box-shadow:0 0 0 2px var(--bg,#050712),0 0 0 4px #fff,0 6px 18px rgba(139,92,246,.45)}
 html .hero-btn{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -38522,9 +38533,12 @@ html body #page-communityhub .hx-actions button:active{transform:scale(.98)}
     var box=document.getElementById('hxActions'); if(!box)return;
     var t=''; try{ t=(window._demoUser&&_demoUser.accountType)||''; }catch(e){}
     var pro=['artist','dj','promoter'].indexOf(t)>-1;
-    var h='<button type="button" id="hxMsgCard" onclick="navigate(\'messages\')"><i class="fas fa-message"></i> Messages</button>';
-    h+='<button type="button" onclick="openCommunity({artist:\'\',c:\'yaps-connect\',join:true})"><i class="fas fa-headphones"></i> Listeners Hub</button>';
-    h+='<button type="button" onclick="openCommunityPicker()"><i class="fas fa-people-group"></i> Community</button>';
+    var tile=function(icon,name,text,act,id){return '<button type="button"'+(id?' id="'+id+'"':'')+' onclick="'+act+'"><i class="fas '+icon+'" aria-hidden="true"></i><span><b>'+name+'</b><small>'+text+'</small></span></button>';};
+    var h=tile('fa-message','Messages','Private chats',"navigate('messages')",'hxMsgCard')
+      +tile('fa-headphones','Listeners Hub','Talk about music',"openCommunity({artist:'',c:'yaps-connect',join:true})")
+      +tile('fa-people-group','Communities','Artists and DJs',"openCommunityPicker()")
+      +tile('fa-calendar-days','Events','Live nights and festivals',"navigate('events')")
+      +tile('fa-podcast','Podcasts','Stories and interviews',"navigate('podcasts')");
     box.innerHTML=h;
   }
   var _n=window.navigate;
@@ -38811,20 +38825,20 @@ html body #modalSettings .modal i[class*="fa-"]::before{
 /* ALL action buttons use the Aurora gradient (green, cyan, purple, magenta) in every theme.
    Left alone: icon-only round controls, destructive (danger/warn/bad) and disabled buttons. */
 html,html[data-theme]{--ub-bg:var(--aurora-btn);--ub-bg-hover:var(--aurora-btn);--ub-border:transparent;--ub-bar:transparent}
-html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
-html[data-theme] body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
+html[data-theme] body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled),
 html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled){
   background:var(--aurora-btn)!important;background-image:var(--aurora-btn)!important;
   color:#fff!important;border-color:transparent!important;
 }
-html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):not(.on),
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):not(.on),
 html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):not(.on){
   text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 4px 16px rgba(139,92,246,.35)!important;
 }
-html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):hover,
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled):hover,
 html body :is(.hub-tab,.filter-chip,.atp-chip,.disc-chip,.dj-prompt-chip,.dv-chip,.evp-chip,.nrp-chip,.nvp-chip,.pdp-chip,.plp-chip,.ppl-chip,.qvp-chip,.ts-chip,.tvp-chip,.yv2-cat,.disc-tabs button,.djx-tab,.ern-tab):not(.danger):not(.warn):not(.bad):not(:disabled):hover{filter:brightness(1.1)}
 /* the app's own icons inside these buttons are white so they read on the gradient */
-html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-open,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-open,.plp-reset,.pymk-cta,.qvp-open,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled) i{color:#fff}
+html body :is(.btn-primary,.btn-ghost,.btn-upload,.btn-upload-tiktok,.btn-signin,.sub-btn,.sub-btn-primary,.sub-btn-outline,.p2p-btn,.cp-btn,.djx-btn,.sl-btn,.rel-btn,.sxh-btn,.nrp-act,.evp-btn,.pdp-btn,.qvp-btn,.plp-btn,.hero-btn,.yai-btn,.wr-btn,.acf-follow-btn,.yv-follow-btn,.tip-amount-btn,.tip-method-btn,.lib-pl-btn,.pl-detail-rename-btn,.settings-btn-row button,.dj-prompt-chip,button.ghost,button.pri,button.primary,button.alt,.qv-see-all,.cn-btn,.hib-btn,.oos-btn,.ud-browse-btn,.ern-btn,.search-big button,.action-btn,.atp-empty button,.claim-btn,.dev-allow,.ern-qk button,.genre-play-all-btn,.lp-retry-btn,.notif-more,.nrp-reset,.nrp-select,.nvp-empty-btn,.pl-detail-play-btn,.pl-detail-shuffle-btn,.plp-reset,.pymk-cta,.qvp-reset,.tvc-seeall,.tvp-empty-btn,.wt-go,.yv2-hero-btn,.yv2-upload-btn,.smart-filter-btn,.settings-btn-row.pri,.gv-btn,.cc-btn):not(.danger):not(.warn):not(.bad):not(:disabled) i{color:#fff}
 /* Settings rows that become Aurora buttons: their icons turn white instead of Aurora so they stay visible */
 html body #modalSettings .settings-btn-row.pri i[class*="fa-"]::before{background:#fff!important}
 </style>
@@ -39400,6 +39414,271 @@ function tone(freq,at,len,vol,type){var o=ac.createOscillator(),g=ac.createGain(
 function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac.currentTime+.05}
 q('yx-j').onclick=function(){var t=start(),E=659,G=784,C=523,D=587,F=698;[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]].forEach(function(x){tone(x[0],t,x[1]*.25,.2,'triangle');t+=x[1]*.23})};
 q('yx-s').onclick=function(){var t=start();for(var k=0;k<8;k++)[2637,3520,4186].forEach(function(h){tone(h,t+k*.16+Math.random()*.02,.12,.05,'square')})};
+})();
+</script>
+<script>
+/* YAPS AI: Exclusive Hits (play it, list it, check if a song is in it) */
+(function(){
+  var prev = window._djDecide;
+  if (typeof prev !== 'function') return;
+  function answer(msg, exclusions){
+    var m = String(msg || '').trim();
+    var named = /\bexclusives?(\s+(hits?|songs?|tracks?|music))?\b/.test(m);
+    if (!named || /\b(upload|submit|premium|how (do|can) i)\b/.test(m)) return null;
+    if (/\b(don'?t|never|not|stop|mute|without|no more)\b/.test(m)) return null;
+    if (!window._ehIndices) renderExclusiveHits();
+    var list = (window._ehIndices || []).map(function(i){ return { index: i, reason: 'Exclusive Hit' }; });
+    list = _djFilterExcluded(list, exclusions || []);
+    var say = function(message, picks, quiet){ return { message: message, picks: picks || [], dna: null, label: 'Exclusive Hits', noAutoplay: !!quiet }; };
+    if (!list.length) return say('Exclusive Hits has no songs to play right now.', [], true);
+    if (/^is\s+(this|it|that)\b/.test(m)) {
+      var t = tracks[currentTrack];
+      if (!t) return say('Nothing is playing yet.', [], true);
+      var yes = list.some(function(p){ return p.index === currentTrack; });
+      return say(_djEsc(t.title) + (yes ? ' is in Exclusive Hits right now.' : ' is not in Exclusive Hits right now.'), [], true);
+    }
+    if (/\b(play|put on|start|queue|listen)\b/.test(m)) {
+      if (/\bshuffle/.test(m)) list = _pickRandom(list, list.length);
+      return say('Playing Exclusive Hits since 2013.', list, false);
+    }
+    return say('Yes, Exclusive Hits is on Home. It has ' + list.length + (list.length === 1 ? ' song' : ' songs') + ' right now. Say \u201cplay exclusive hits\u201d to start it.', list, true);
+  }
+  window._djDecide = function(msg, exclusions, depth){
+    if (!depth) { try { var r = answer(msg, exclusions); if (r) return r; } catch (e) { console.warn('yai exclusive', e); } }
+    return prev.apply(this, arguments);
+  };
+})();
+</script>
+<style id="profile-flat">
+/* Profile redesign: everything sits on the app's own theme background */
+html body #page-profile#page-profile{background:transparent!important;max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+html body #page-profile#page-profile :is(.acx-head,.acx-user,.acx-stats,.profile-stat,.profile-actions,#profileHub,.hx-two){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--text)!important}
+html body #page-profile#page-profile :is(.acx-head,.acx-user,.acx-stats)::before,
+html body #page-profile#page-profile :is(.acx-head,.acx-user,.acx-stats)::after{content:none!important}
+html body #page-profile#page-profile :is(.acx-head p,.profile-handle,.profile-bio,.ps-lbl){color:var(--muted)!important}
+html body #page-profile#page-profile :is(h2,.profile-name,.profile-name span,.ps-num){color:var(--text)!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}
+html body #page-profile#page-profile .profile-banner{height:120px;border-radius:20px;margin:0}
+/* centred identity */
+html body #page-profile#page-profile .acx-user{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0!important;margin:-48px 0 0!important;position:relative}
+html body #page-profile#page-profile .profile-avatar{width:96px!important;height:96px!important;border-radius:50%;border:4px solid var(--bg)!important;margin:0!important;flex:none}
+html body #page-profile#page-profile .acx-plan-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+/* stats: one quiet row between hairlines */
+html body #page-profile#page-profile .acx-stats{display:grid!important;grid-template-columns:repeat(4,1fr);margin:16px 0!important;padding:12px 0!important;border-top:1px solid var(--border)!important;border-bottom:1px solid var(--border)!important;text-align:center}
+/* buttons: outlined, theme coloured */
+html body #page-profile#page-profile .profile-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0!important}
+html body #page-profile#page-profile :is(.profile-actions button,.hx-tb,.acx-view){flex:1 1 0;min-height:44px;border-radius:999px!important;background:transparent!important;border:1px solid var(--border)!important;color:var(--text)!important;box-shadow:none!important;text-shadow:none!important}
+html body #page-profile#page-profile .acx-view{flex:none;padding:0 18px}
+html body #page-profile#page-profile .gp-card{background:var(--accent-dim)!important;border:1px solid var(--border)!important;box-shadow:none!important;border-radius:18px;margin:14px 0!important}
+html body #page-profile#page-profile .gp-card :is(.gp-title,.gp-title span,.gp-sub,.gp-sub span){color:var(--text)!important;-webkit-text-fill-color:currentColor}
+</style>
+<style id="community-places">
+html body #page-communityhub .cm-h{margin:20px 0 10px;font-size:16px;font-weight:800;color:var(--text)}
+html body #page-communityhub#page-communityhub .cm-places{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+html body #page-communityhub#page-communityhub .cm-places button{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px;text-align:left;cursor:pointer;font-family:inherit;border-radius:14px;border:1px solid var(--border)!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important}
+html body #page-communityhub .cm-places i{font-size:18px;width:24px;text-align:center;color:var(--accent-light)}
+html body #page-communityhub .cm-places b{display:block;font-size:14px}
+html body #page-communityhub .cm-places small{display:block;font-size:12px;color:var(--muted)}
+</style>
+<style id="aurora-all-buttons">
+html body button:not(:is(.nrp-open,.plp-open,.qvp-open,.chat-emoji button,.cc-emoji button,[class*="backdrop"])):not(:has(img)):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6){background:var(--aurora-btn,linear-gradient(100deg,#0ea66b,#0891b2 35%,#7c3aed 68%,#c026d3))!important;color:#fff!important;-webkit-text-fill-color:#fff;border-color:transparent!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+html body button:not(:is(.nrp-open,.plp-open,.qvp-open,.chat-emoji button,.cc-emoji button,[class*="backdrop"])):not(:has(img)):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6) :is(i,span,b,small,svg){color:#fff!important;-webkit-text-fill-color:#fff}
+html body button:not(:is(.nrp-open,.plp-open,.qvp-open,.chat-emoji button,.cc-emoji button,[class*="backdrop"])):not(:has(img)):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):is([aria-selected="true"],[aria-pressed="true"],.active,.on){box-shadow:inset 0 0 0 2px #fff!important}
+html body button:not(:is(.nrp-open,.plp-open,.qvp-open,.chat-emoji button,.cc-emoji button,[class*="backdrop"])):not(:has(img)):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):disabled{opacity:.45}
+html body button:not(:is(.nrp-open,.plp-open,.qvp-open,.chat-emoji button,.cc-emoji button,[class*="backdrop"])):not(:has(img)):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):active{filter:brightness(1.15)}
+</style>
+<style id="plain-icons">
+/* icons sit directly on the page: no border, fill or glow */
+html body button.ico-only:not([class*="play"]):not([class*="send"]):not(.nrp-open,.plp-open,.qvp-open,[class*="backdrop"]):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8),html body :is(.hx-head-ico,.acx-head-ico,.cc-ico,.wr-card-ico,.ys-ico,.pu-ico,.topbar-btn,.nrp-btn,.nrp-more):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;color:var(--text)!important;-webkit-text-fill-color:currentColor}
+html body button.ico-only:not([class*="play"]):not([class*="send"]):not(.nrp-open,.plp-open,.qvp-open,[class*="backdrop"]):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8) :is(i,svg){color:inherit!important;-webkit-text-fill-color:currentColor}
+html body button.ico-only:not([class*="play"]):not([class*="send"]):not(.nrp-open,.plp-open,.qvp-open,[class*="backdrop"]):not(#_0):not(#_1):not(#_2):not(#_3):not(#_4):not(#_5):not(#_6):not(#_7):not(#_8):is([aria-pressed="true"],[aria-selected="true"],.active,.on,.liked){color:var(--accent-light)!important}
+</style>
+<script id="plain-icons-js">
+/* tag buttons that show only an icon, including ones added later */
+(function(){
+  function tag(){document.querySelectorAll('button').forEach(function(x){
+    x.classList.toggle('ico-only', x.textContent.trim().length<2 && !x.querySelector('img'));
+  });}
+  var t; new MutationObserver(function(){clearTimeout(t);t=setTimeout(tag,120);}).observe(document.body,{childList:true,subtree:true});
+  tag();
+})();
+</script>
+<style id="searchMatchDiscover">
+/* every search bar matches the Discover bar */
+html body :is(.dev-search,.dev-all-search,.msg-search,.ys-search,.atp-search,.tvp-search,.nvp-search,.topbar-search){background-color:var(--card)!important;border:2px solid var(--accent)!important;border-radius:12px!important;box-shadow:none!important;min-height:46px}
+html body .dev-search{height:46px;padding:0 14px;gap:10px}
+html body .dev-search i{color:var(--accent);font-size:16px}
+html body :is(.dev-search,.dev-all-search,.msg-search,.ys-search,.atp-search,.tvp-search,.nvp-search,.topbar-search) input{color:var(--text);font-family:'Archivo',sans-serif;font-size:16px!important;font-weight:400}
+html body :is(.cn-search input,input.cp-in,#cpk input,input#ccPickQ){background-color:var(--card)!important;border:2px solid var(--accent)!important;border-radius:12px!important;box-shadow:none!important;min-height:46px;box-sizing:border-box;width:100%;padding:0 14px 0 42px!important;color:var(--text);font-family:'Archivo',sans-serif;font-size:16px!important;outline:none;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%238b5cf6%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2710%27%20cy%3D%2710%27%20r%3D%277%27/%3E%3Cpath%20d%3D%27m15.5%2015.5%206%206%27/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important;background-size:16px!important}
+html body .cn-search>i{display:none}
+</style>
+<style id="commentBox">
+html body #yv-comments-drawer{z-index:100001}
+html body #yv-comments-drawer .yv-comments-panel{background:var(--bg);color:var(--text);border:1px solid var(--border);border-bottom:0;border-radius:22px 22px 0 0;height:72dvh;max-height:72dvh;display:flex;flex-direction:column;overflow:hidden}
+html body #yv-comments-drawer .yv-comments-list{flex:1;min-height:0;overflow-y:auto}
+html body #yv-comments-drawer :is(.yv-comment-text,.yv-comment-name){color:var(--text);overflow-wrap:anywhere}
+html body #yv-comments-drawer :is(.yv-comment-meta,.yv-comments-close){color:var(--muted)}
+#ycbTrack{display:flex;gap:10px;align-items:center;margin:0 16px 8px;padding:8px;border-radius:12px;background:var(--card)}
+#ycbTrack[hidden]{display:none}
+#ycbTrack img{width:42px;height:42px;border-radius:8px;object-fit:cover}
+#ycbTrack div{min-width:0;font-size:12px;color:var(--muted)}
+#ycbTrack b,#ycbTrack span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ycbTrack b{font-size:14px;color:var(--text)}
+#ycbQuick{display:flex;justify-content:space-between;padding:6px 16px;border-top:1px solid var(--border)}
+#ycbQuick button{background:none;border:0;font-size:22px;padding:4px 6px;cursor:pointer}
+html body #yv-comments-drawer .yv-comments-input-row{display:flex;gap:10px;align-items:center;border:0;padding:6px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+html body #yv-comments-drawer .yv-comments-input{flex:1;min-width:0;height:46px;border-radius:999px;background:var(--card);color:var(--text);border:2px solid var(--accent);padding:0 16px;font-size:16px;outline:0}
+html body #yv-comments-drawer .yv-comments-send{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff}
+html body #yv-comments-drawer .yv-comments-send:disabled{opacity:.4}
+</style>
+<script>
+(function(){
+  var d=document.getElementById('yv-comments-drawer'); if(!d) return;
+  var inp=d.querySelector('#yv-comment-input'), send=d.querySelector('.yv-comments-send'),
+      list=d.querySelector('#yv-comments-list'), row=d.querySelector('.yv-comments-input-row');
+  inp.maxLength=500; inp.autocomplete='off'; send.setAttribute('aria-label','Post comment');
+  list.insertAdjacentHTML('beforebegin','<div id="ycbTrack" hidden><img alt=""><div><b></b><span></span></div></div>');
+  row.insertAdjacentHTML('beforebegin','<div id="ycbQuick">'+['🔥','❤️','🙌','😍','💃','🎶','👏'].map(function(e){return '<button type="button" aria-label="Add '+e+'">'+e+'</button>'}).join('')+'</div>');
+  var card=d.querySelector('#ycbTrack');
+  function sync(){send.disabled=!inp.value.trim()}
+  function add(t){inp.value=(inp.value+t).slice(0,500);sync();inp.focus()}
+  d.querySelector('#ycbQuick').onclick=function(e){var b=e.target.closest('button'); if(b) add(b.textContent)};
+  inp.addEventListener('input',sync);
+  send.addEventListener('click',function(){setTimeout(sync)});
+  inp.addEventListener('keyup',sync);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('open'))closeCommentsDrawer()});
+  window.ycbReply=function(el){inp.value='';add(el.closest('.yv-comment-item').querySelector('.yv-comment-name').textContent.trim()+' ')};
+  new MutationObserver(function(){
+    if(!d.classList.contains('open')) return;
+    var t=_commentsMode==='stream'?tracks[_stCommentsOpenIdx]:null;
+    card.hidden=!t;
+    if(t){card.querySelector('img').src=t.img||'';card.querySelector('b').textContent=t.title||'';card.querySelector('span').textContent=t.artist||''}
+    inp.value=''; sync();
+  }).observe(d,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<style id="wsCss">
+#wsRow{display:flex;gap:14px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+#wsRow button{flex:none;width:68px;background:none;border:0;color:var(--text);font:600 11px 'Archivo',sans-serif;cursor:pointer}
+#wsRow i{display:flex;align-items:center;justify-content:center;width:62px;height:62px;margin:0 auto 5px;border-radius:50%;border:3px solid var(--accent);padding:2px;font-style:normal;font-size:22px;overflow:hidden}
+#wsRow .seen i{border-color:var(--border)} #wsRow .add i{border-style:dashed}
+#wsRow img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#wsRow span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ws-who{font-weight:800;font-size:15px;margin-bottom:14px}
+#yapsWrapped [hidden]{display:none!important}
+</style>
+<script>
+(function(){
+  if(typeof _wrGo!=='function') return;
+  function me(){return typeof _demoUser!=='undefined'&&_demoUser&&_demoUser.id?_demoUser:null}
+  var row=document.createElement('div'); row.id='wsRow'; row.setAttribute('aria-label','Wrapped status');
+  var anchor=document.getElementById('homeAdBanner')||document.querySelector('.home-search');
+  if(!anchor) return; anchor.insertAdjacentElement('afterend',row);
+  function seen(){try{return JSON.parse(localStorage.getItem('yaps_ws_seen'))||[]}catch(e){return[]}}
+  function bubble(name,src,cls,fn){
+    var b=document.createElement('button'); b.type='button'; b.className=cls;
+    var ring=document.createElement('i');
+    if(/^https:\/\//.test(src||'')){var im=document.createElement('img');im.src=src;im.alt='';ring.appendChild(im)}
+    else ring.textContent=(name||'?').charAt(0).toUpperCase();
+    var t=document.createElement('span'); t.textContent=name;
+    b.append(ring,t); b.onclick=fn; row.appendChild(b);
+  }
+  async function load(){
+    var rows=[], u=me();
+    if(u&&sb){try{var q=await sb.from('wrapped_status').select('*').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false}).limit(50);if(!q.error)rows=q.data||[]}catch(e){}}
+    row.innerHTML='';
+    var mine=rows.find(function(s){return u&&s.user_id===u.id});
+    bubble(mine?'My status':'My Wrapped',u&&u.avatar,mine?'on':'add',function(){mine?view(mine):openWrapped()});
+    var done={}; 
+    rows.forEach(function(s){
+      if((u&&s.user_id===u.id)||done[s.user_id])return; done[s.user_id]=1;
+      bubble(s.user_name,s.avatar,seen().indexOf(s.id)<0?'on':'seen',function(){view(s)});
+    });
+  }
+  function view(s){
+    try{
+      var r=JSON.parse(JSON.stringify(s.data),function(k,v){return typeof v==='string'?v.replace(/[<>]/g,''):v});
+      r._status={id:s.id,name:s.user_name,mine:!!me()&&s.user_id===me().id};
+      _wrOpenStory(r);
+      var a=seen(); if(a.indexOf(s.id)<0){a.push(s.id);try{localStorage.setItem('yaps_ws_seen',JSON.stringify(a.slice(-200)))}catch(e){}}
+    }catch(e){_wrClose();showToast('Could not open this status')}
+  }
+  async function post(btn){
+    var u=me(); if(!u||!sb){showToast('Sign in to post your status');return}
+    btn.disabled=true;
+    var q=await sb.from('wrapped_status').insert({user_name:u.name,avatar:u.avatar||null,data:_wrState.r}).select('id').single();
+    if(q.error){btn.disabled=false;showToast('Could not post. Try again.');return}
+    await sb.from('wrapped_status').delete().eq('user_id',u.id).neq('id',q.data.id);
+    showToast('Posted for 24 hours'); load();
+  }
+  function button(slide,text,fn){
+    var b=document.createElement('button'); b.className='wr-btn'; b.textContent=text;
+    b.onclick=function(){fn(b)}; slide.insertBefore(b,slide.querySelector('#wrCloseBtn'));
+  }
+  var go=_wrGo, close=_wrClose;
+  _wrGo=function(n){
+    go(n); var st=_wrState; if(!st) return;
+    var slide=document.querySelector('#yapsWrapped .wr-slide'), s=st.r._status, last=st.i===st.S.length-1;
+    if(!s){ if(last&&!slide.dataset.ws){slide.dataset.ws=1;button(slide,'Post to Status',post)} return }
+    var who=document.createElement('div'); who.className='ws-who'; who.textContent=s.mine?'My status':s.name; slide.prepend(who);
+    if(!s.mine){
+      var w=document.createTreeWalker(slide,NodeFilter.SHOW_TEXT), t, m={Your:'Their',your:'their',You:'They',yours:'theirs'};
+      while((t=w.nextNode())) if(!t.parentElement.closest('.wr-list,.wr-h,.wr-chips,.ws-who')) t.nodeValue=t.nodeValue.replace(/\b(Your|your|You|yours)\b/g,function(x){return m[x]});
+    }
+    var share=slide.querySelector('#wrShareBtn'); if(share) share.hidden=true;
+    if(last&&s.mine&&!slide.dataset.ws){slide.dataset.ws=1;button(slide,'Delete status',async function(){
+      var q=await sb.from('wrapped_status').delete().eq('id',s.id);
+      if(q.error){showToast('Could not delete');return} _wrClose(); showToast('Status deleted');
+    })}
+  };
+  _wrClose=function(){close();load()};
+  setTimeout(load,2500); setInterval(function(){if(!document.hidden&&!_wrState)load()},60000);
+})();
+</script>
+<style id="ccChatsCss">
+#ccChats{flex:none;display:flex;gap:10px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--border);scrollbar-width:none}
+#ccChats[hidden]{display:none}
+#ccChats button{position:relative;flex:none;width:62px;background:none;border:0;padding:0;color:var(--text);font:600 11px 'Archivo',sans-serif;cursor:pointer}
+#ccChats i{display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin:0 auto 4px;border-radius:50%;font-style:normal;font-size:19px;color:#fff}
+#ccChats span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#ccChats em{position:absolute;top:0;right:2px;min-width:18px;padding:0 4px;border-radius:99px;background:var(--accent);color:#fff;font:700 11px/18px 'Archivo',sans-serif}
+</style>
+<script>
+(function(){
+  var page=document.getElementById('page-community'), head=page&&page.querySelector('.cc-head'); if(!head) return;
+  var box=document.createElement('div'); box.id='ccChats'; box.hidden=true; box.setAttribute('aria-label','Your chats'); head.after(box);
+  var busy=false, last='';
+  async function load(){
+    var u=typeof _demoUser!=='undefined'&&_demoUser;
+    if(!u||!u.id){box.hidden=true;box.innerHTML='';last='';return}
+    if(busy) return; busy=true;
+    try{
+      var data=await api('/api/messages/inbox')||[], map=new Map();
+      data.forEach(function(m){
+        var mine=m.sender_id===u.id, id=mine?m.receiver_id:m.sender_id; if(!id||id===u.id) return;
+        var p=map.get(id); if(!p){p={id:id,name:'',unread:0};map.set(id,p)}
+        p.name=p.name||(mine?m.receiver_name:m.sender_name)||'';
+        if(!mine&&m.read_at===null&&Date.parse(m.created_at)>_msgSeenAt(id)) p.unread++;
+      });
+      var list=[...map.values()], key=u.id+JSON.stringify(list);
+      if(key!==last){last=key; box.innerHTML=''; list.forEach(draw)}
+      box.hidden=!list.length;
+    }catch(e){console.error('Community chats:',e)}
+    busy=false;
+  }
+  function draw(p){
+    var name=p.name||'User', b=document.createElement('button'); b.type='button';
+    var a=document.createElement('i'); a.textContent=name.charAt(0).toUpperCase(); a.style.background=_nameColor(name);
+    var n=document.createElement('span'); n.textContent=name; b.append(a,n);
+    if(p.unread){var c=document.createElement('em');c.textContent=p.unread>99?'99+':p.unread;b.appendChild(c)}
+    b.onclick=function(){last='';showPage('messages');openChatView(null,p.id,name)};
+    box.appendChild(b);
+  }
+  function on(){return page.classList.contains('active')}
+  var was=false;
+  new MutationObserver(function(){if(on()&&!was)load(); was=on()}).observe(page,{attributes:true,attributeFilter:['class']});
+  setInterval(function(){if(on()&&!document.hidden)load()},20000);
+  if(on()){was=true;setTimeout(load,2000)}
 })();
 </script>
 </body>
