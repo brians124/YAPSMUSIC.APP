@@ -39359,5 +39359,48 @@ html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-art::after{c
 html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-play{right:6px;bottom:6px;top:auto;width:44px;height:44px;font-size:15px;background:#fff;color:#101010}
 html body .nrp-grid:is(.v-grid,.v-show) .nrp-card:nth-child(n) .nrp-badge{top:auto;bottom:8px;left:8px}
 </style>
+<style id="yai-gif-only-css">
+/* YAPS AI: clear header, only the GIF and a short instruction */
+html body #page-ai-dj#page-ai-dj#page-ai-dj .yai-head{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body #page-ai-dj#page-ai-dj#page-ai-dj .yai-head::before,html body #page-ai-dj#page-ai-dj#page-ai-dj .yai-head::after{display:none!important}
+html body #page-ai-dj#page-ai-dj#page-ai-dj .yai-live,html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiStatus,html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiOrb{display:none!important}
+html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiGift{flex-direction:column;gap:10px}
+html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiGift .gf{width:150px;height:158px}
+html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiGift .gf img{width:100%;height:100%;object-fit:contain}
+html body #page-ai-dj#page-ai-dj#page-ai-dj #yaiGift::after{content:"Type below or tap the mic. Ask for music, for example “Play party songs”.";max-width:320px;text-align:center;font-size:15px;line-height:1.5;color:var(--text)}
+</style>
+<!-- Christmas pack (1 Dec to 6 Jan) -->
+<script>
+(function(){
+var d=new Date(),m=d.getMonth(),day=d.getDate(),y=d.getFullYear();
+if(!(m===11||(m===0&&day<=6))||window.top!==window)return;
+var studio=!!document.querySelector('.deck'),ac,on=true;
+try{on=localStorage.getItem('yx-off')!=='1'}catch(e){}
+function el(t,a,h){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e}
+var css=el('style',{},'#yx-fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}#yx-fx i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:yxf linear infinite}@keyframes yxf{to{transform:translate(30px,105vh)}}#yx-fx b{position:absolute;top:env(safe-area-inset-top,0px);width:6px;height:9px;border-radius:50%;animation:yxb 1.6s ease-in-out infinite alternate}@keyframes yxb{to{opacity:.25}}#yx-btn{position:fixed;right:6px;top:42%;z-index:91;width:40px;height:40px;border-radius:50%;border:2px solid #ffd874;background:#a3132a;font:700 11px system-ui,sans-serif;color:#fff;padding:0;cursor:pointer}#yx-p{position:fixed;right:52px;top:22%;z-index:92;width:min(270px,calc(100vw - 66px));max-height:70vh;overflow:auto;background:#0d3b26;color:#fff;border:2px solid #ffd874;border-radius:14px;padding:14px;font:14px/1.4 system-ui,sans-serif;text-align:center}#yx-p[hidden]{display:none}#yx-p strong{display:block;font:italic 700 22px Georgia,serif;color:#ffd874}#yx-p input,#yx-p button{box-sizing:border-box;width:100%;margin-top:8px;padding:9px;border-radius:8px;border:0;font:600 14px system-ui,sans-serif}#yx-p input{background:#fff;color:#111}#yx-p button{background:#a3132a;color:#fff;cursor:pointer}@media(prefers-reduced-motion:reduce){#yx-fx i{display:none}#yx-fx b{animation:none}}');
+document.head.appendChild(css);
+var fx=el('div',{id:'yx-fx','aria-hidden':'true'}),c=['#ff3b4e','#ffd874','#2ee67a','#3fb6ff'],i,f,s;
+for(i=0;i<24;i++){f=el('i');s=3+Math.random()*4;f.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(8+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s';fx.appendChild(f)}
+for(i=0;i<22;i++){f=el('b');f.style.cssText='left:'+(i*4.6+1)+'%;background:'+c[i%4]+';box-shadow:0 0 8px '+c[i%4]+';animation-delay:'+(i%4)*.4+'s';fx.appendChild(f)}
+var n=Math.round((new Date(y,11,25)-new Date(y,m,day))/864e5);
+var msg=m===0?'Happy New Year '+y+'!':n>0?n+(n===1?' day':' days')+' to Christmas':n===0?'Merry Christmas today!':'Happy New Year '+(y+1)+' is coming';
+var btn=el('button',{id:'yx-btn',type:'button','aria-label':'Christmas menu'},'Xmas');
+var p=el('div',{id:'yx-p',role:'dialog','aria-label':'Christmas menu'},'<strong>Ssekukkulu ennungi!</strong><div>'+msg+'</div>'+(studio?'<button type="button" id="yx-j">Play Jingle Bells</button><button type="button" id="yx-s">Sleigh bells</button>':'')+'<input id="yx-n" maxlength="30" placeholder="Your name" aria-label="Your name"><button type="button" id="yx-w">Send greeting on WhatsApp</button><button type="button" id="yx-t"></button>');
+p.hidden=true;document.body.append(fx,btn,p);
+function q(id){return p.querySelector('#'+id)}
+function paint(){fx.style.display=on?'':'none';q('yx-t').textContent=on?'Turn off snow and lights':'Turn on snow and lights'}
+paint();
+btn.onclick=function(){p.hidden=!p.hidden};
+p.onkeydown=function(e){e.stopPropagation();if(e.key==='Escape')p.hidden=true};
+q('yx-t').onclick=function(){on=!on;try{localStorage.setItem('yx-off',on?'0':'1')}catch(e){}paint()};
+q('yx-w').onclick=function(){var w=q('yx-n').value.trim();var t='Merry Christmas and a Happy New Year'+(w?' from '+w:'')+'! '+location.href.split(/[?#]/)[0];window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+if(!studio){css.textContent+='#yx-mary{display:none;position:fixed;left:calc(var(--sidebar-w,0px) + 6px);bottom:calc(var(--mnav-h,0px) + var(--player-h,0px) + 6px);z-index:80;height:clamp(130px,30vh,300px);aspect-ratio:516/780;pointer-events:none;background:url(images/mary.webp) center bottom/contain no-repeat;transform:scaleX(-1);filter:drop-shadow(0 0 14px rgba(255,205,90,.4))}body:has(#page-home.active) #yx-mary{display:block}';document.body.appendChild(el('div',{id:'yx-mary','aria-hidden':'true'}))}
+if(!studio)return;
+function tone(freq,at,len,vol,type){var o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+len)}
+function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac.currentTime+.05}
+q('yx-j').onclick=function(){var t=start(),E=659,G=784,C=523,D=587,F=698;[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]].forEach(function(x){tone(x[0],t,x[1]*.25,.2,'triangle');t+=x[1]*.23})};
+q('yx-s').onclick=function(){var t=start();for(var k=0;k<8;k++)[2637,3520,4186].forEach(function(h){tone(h,t+k*.16+Math.random()*.02,.12,.05,'square')})};
+})();
+</script>
 </body>
 </html>
